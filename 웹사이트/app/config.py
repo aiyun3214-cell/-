@@ -59,6 +59,15 @@ REPORT_CELL_M = 150                    # 밀집 구역 격자 한 변(m)
 REPORT_CELL_MIN = 3                    # 밀집 구역으로 보는 최소 점포 수
 REPORT_NEAR_M = 100                    # 근접 경쟁 반경(m)
 REPORT_SAMPLE = ("12210545", "I21201")   # 랜딩 미리보기에 쓰는 동·업종(동구 동명동, 카페)
+REPORT_WALK_M_PER_MIN = 67             # 걸음 속도(분당 m, 시속 약 4km). 거리를 '걸어서 몇 분'으로 풀어 쓸 때 쓴다.
+# 보고서 지도 바탕 타일. 보는 사람의 브라우저가 직접 받아 온다(서버는 주소만 적는다).
+# 기본은 OpenStreetMap 표준 타일(키 없음, 출처 표기 필수, 많은 트래픽에는 쓰지 말라는 이용 정책).
+# 실제 서비스에서는 브이월드(인증키 무료 발급)로 바꾸는 것을 권한다. 예:
+#   SSG_MAP_TILE_URL=https://api.vworld.kr/req/wmts/1.0.0/<인증키>/white/{z}/{y}/{x}.png
+#   SSG_MAP_TILE_ATTR=© 국토교통부 브이월드
+# 비우면(SSG_MAP_TILE_URL=none) 바탕 지도 없이 점만 그린다.
+REPORT_TILE_URL = os.environ.get("SSG_MAP_TILE_URL") or "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+REPORT_TILE_ATTR = os.environ.get("SSG_MAP_TILE_ATTR") or "© OpenStreetMap contributors"
 # 콘텐츠 신청 가격(원, 건당). 시험용 임시값이며 실제 가격은 정해지지 않았다.
 # SSG_PRICE_POST(홍보 게시글), SSG_PRICE_REELS(트렌드 릴스)로 바꾼다.
 CONTENT_PRICES = {

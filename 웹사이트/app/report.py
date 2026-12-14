@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session
 
 from .config import (
     REPORT_CELL_M, REPORT_CELL_MIN, REPORT_INFLOW_RATIO, REPORT_LQ_HIGH, REPORT_LQ_LOW,
-    REPORT_NEAR_M, REPORT_SAMPLE,
+    REPORT_NEAR_M, REPORT_SAMPLE, REPORT_TILE_ATTR, REPORT_TILE_URL, REPORT_WALK_M_PER_MIN,
 )
 
 _CACHE: dict = {}          # {"key": 적재 시각, "stores": DataFrame, "pop": DataFrame}
@@ -219,7 +219,9 @@ def build(db: Session, dong: str, industry: str) -> dict:
                   "cell_min": REPORT_CELL_MIN, "near_m": REPORT_NEAR_M},
     }
     result["diagnosis"] = _diagnose(result)
-    result["map"] = _map(stores, d, same, geo["hotspots"], lat0)
+    result["map"] = _map(d, same, geo["hotspots"])
+    result["visual"] = _visual(result)
+    result["plain"] = _plain(result)
     return result
 
 
@@ -229,72 +231,197 @@ def _diagnose(r: dict) -> list[dict]:
     out = []
     lq = s["lq"]
     if lq >= REPORT_LQ_HIGH:
-        out.append({"title": f"{ind} 밀집 상권",
+        out.append({"tone": "hot", "title": f"{ind} 밀집 상권",
                     "body": f"{ind} 비중이 광주광역시 평균의 {lq:.1f}배입니다. 이미 {ind} 수요가 모이는 "
                             f"상권이지만 그만큼 같은 업종끼리의 경쟁도 강합니다."})
     elif lq < REPORT_LQ_LOW:
-        out.append({"title": f"{ind} 희소 상권",
+        out.append({"tone": "cool", "title": f"{ind} 희소 상권",
                     "body": f"{ind} 비중이 광주광역시 평균의 {lq:.1f}배에 그칩니다. 같은 업종 경쟁은 약하지만 "
                             f"{ind} 수요가 확인된 상권은 아닙니다."})
     else:
-        out.append({"title": f"{ind} 평균 상권",
+        out.append({"tone": "mid", "title": f"{ind} 평균 상권",
                     "body": f"{ind} 비중이 광주광역시 평균의 {lq:.1f}배로 평균 수준입니다."})
 
     rps, med = s["res_per_store"], s["city_res_per_store_median"]
     if rps is not None:
         if rps < med * REPORT_INFLOW_RATIO:
-            out.append({"title": "유입 의존형",
+            out.append({"tone": "hot", "title": "유입 의존형",
                         "body": f"{ind} 1곳당 주민이 {rps:,.0f}명으로 광주광역시 행정동 중앙값({med:,.0f}명)의 "
                                 f"{rps / med * 100:.0f}% 수준입니다. 주민만으로는 유지되기 어려운 점포 "
                                 f"수여서 외부에서 찾아오는 손님이 매출을 좌우합니다."})
         elif rps > med:
-            out.append({"title": "주거 배후형",
+            out.append({"tone": "cool", "title": "주거 배후형",
                         "body": f"{ind} 1곳당 주민이 {rps:,.0f}명으로 광주광역시 행정동 중앙값({med:,.0f}명)보다 "
                                 f"많습니다. 주민 수에 비해 {ind} 점포가 적은 편입니다."})
         else:
-            out.append({"title": "주민·유입 혼합형",
+            out.append({"tone": "mid", "title": "주민·유입 혼합형",
                         "body": f"{ind} 1곳당 주민이 {rps:,.0f}명으로 광주광역시 행정동 중앙값({med:,.0f}명)과 "
                                 f"비슷하거나 조금 적습니다."})
 
     hs = r["geo"]["hotspots"]
     if hs:
-        out.append({"title": f"{hs[0]['road']} 일대 집중",
+        out.append({"tone": "mid", "title": f"{hs[0]['road']} 일대 집중",
                     "body": f"{ind} {s['same']}곳 중 {sum(h['n'] for h in hs)}곳"
                             f"({sum(h['share'] for h in hs):.0f}%)이 밀집 구역 {len(hs)}곳"
                             f"(한 변 {REPORT_CELL_M}m)에 모여 있습니다. 가장 많은 곳은 "
                             f"{hs[0]['road']} 주변 {hs[0]['n']}곳입니다."})
     elif s["same"]:
-        out.append({"title": "분산 분포",
+        out.append({"tone": "cool", "title": "분산 분포",
                     "body": f"{ind} 점포가 한 구역에 {REPORT_CELL_MIN}곳 이상 모인 곳이 없습니다."})
     return out
 
 
-def _map(stores, d, same, hotspots, lat0, width=680, height=520, pad=28) -> dict:
-    """점포 좌표를 SVG 좌표로 바꾼다. 배경 지도 없이 점 분포로 길과 블록이 드러난다."""
-    lo_lat, hi_lat = d["lat"].quantile([0.005, 0.995])
-    lo_lon, hi_lon = d["lon"].quantile([0.005, 0.995])
-    x0, y0 = _xy(lo_lat, lo_lon, lat0)
-    x1, y1 = _xy(hi_lat, hi_lon, lat0)
-    mx, my = (x1 - x0) * 0.08 + 30, (y1 - y0) * 0.08 + 30
-    x0, x1, y0, y1 = x0 - mx, x1 + mx, y0 - my, y1 + my
-    scale = min((width - 2 * pad) / (x1 - x0), (height - 2 * pad) / (y1 - y0))
-    ox, oy = (width - (x1 - x0) * scale) / 2, (height - (y1 - y0) * scale) / 2
+_TILE = 256
+
+
+def _merc(lat, lon, z):
+    """위경도 → 웹 메르카토르 픽셀 좌표(줌 z). 바탕 지도 타일과 같은 좌표계다."""
+    n = _TILE * 2 ** z
+    lat = np.clip(np.asarray(lat, dtype=float), -85.0, 85.0)
+    x = (np.asarray(lon, dtype=float) + 180.0) / 360.0 * n
+    y = (1 - np.log(np.tan(np.radians(lat)) + 1 / np.cos(np.radians(lat))) / np.pi) / 2 * n
+    return x, y
+
+
+def _map(d, same, hotspots, width=720, height=500, pad=20) -> dict:
+    """점포 좌표를 SVG 좌표로 바꾸고, 그 범위를 덮는 바탕 지도 타일 목록을 만든다.
+
+    타일은 보는 사람의 브라우저가 받아 온다. 타일을 못 받으면 밝은 바탕에 점만 남는다.
+    상호는 넘기지 않는다(좌표만).
+    """
+    lo_lat, hi_lat = d["lat"].quantile([0.01, 0.99])
+    lo_lon, hi_lon = d["lon"].quantile([0.01, 0.99])
+    # 동 범위가 화면에 들어가는 가장 큰 정수 줌, 그 줌에서 남는 만큼 확대(k)
+    z = 17
+    while z > 10:
+        xa, ya = _merc([hi_lat, lo_lat], [lo_lon, hi_lon], z)
+        if (xa[1] - xa[0]) <= width - 2 * pad and (ya[1] - ya[0]) <= height - 2 * pad:
+            break
+        z -= 1
+    xa, ya = _merc([hi_lat, lo_lat], [lo_lon, hi_lon], z)
+    bw, bh = max(xa[1] - xa[0], 1.0), max(ya[1] - ya[0], 1.0)
+    k = min((width - 2 * pad) / bw, (height - 2 * pad) / bh, 2.0)
+    cx, cy = (xa[0] + xa[1]) / 2, (ya[0] + ya[1]) / 2
+    vx0, vy0 = cx - width / 2 / k, cy - height / 2 / k        # 화면 왼쪽 위의 월드 픽셀(줌 z)
 
     def proj(lat, lon):
-        x, y = _xy(lat, lon, lat0)
-        return round(ox + (x - x0) * scale, 1), round(height - oy - (y - y0) * scale, 1)
+        x, y = _merc(lat, lon, z)
+        return np.round((x - vx0) * k, 1), np.round((y - vy0) * k, 1)
 
     def pts(df):
-        out = (proj(a, b) for a, b in zip(df["lat"], df["lon"]))
-        return [p for p in out if 0 <= p[0] <= width and 0 <= p[1] <= height]
+        if df.empty:
+            return []
+        x, y = proj(df["lat"].to_numpy(), df["lon"].to_numpy())
+        keep = (x >= 0) & (x <= width) & (y >= 0) & (y <= height)
+        return [(float(a), float(b)) for a, b in zip(x[keep], y[keep])]
 
-    dong = d["adong_code"].iloc[0]
-    around = stores[(stores["adong_code"] != dong)
-                    & stores["lat"].between(lo_lat - 0.01, hi_lat + 0.01)
-                    & stores["lon"].between(lo_lon - 0.01, hi_lon + 0.01)]
-    bar_m = 200 if (x1 - x0) < 1500 else 500
-    return {"w": width, "h": height, "around": pts(around), "other": pts(d.drop(same.index)),
-            "same": pts(same),
-            "hotspots": [{"no": h["no"], "xy": proj(h["lat"], h["lon"]),
-                          "r": round(REPORT_CELL_M * 0.75 * scale, 1)} for h in hotspots],
-            "bar_px": round(bar_m * scale, 1), "bar_m": bar_m}
+    tiles = []
+    if REPORT_TILE_URL and REPORT_TILE_URL.lower() != "none":
+        size = round(_TILE * k, 2)
+        for tx in range(int(vx0 // _TILE), int((vx0 + width / k) // _TILE) + 1):
+            for ty in range(int(vy0 // _TILE), int((vy0 + height / k) // _TILE) + 1):
+                tiles.append({"x": round((tx * _TILE - vx0) * k, 2), "y": round((ty * _TILE - vy0) * k, 2),
+                              "s": size, "url": REPORT_TILE_URL.format(z=z, x=tx, y=ty)})
+
+    # 축척 막대: 화면 폭의 1/5 안쪽에서 보기 좋은 길이
+    m_per_px = 156543.03392 * math.cos(math.radians(float(d["lat"].mean()))) / 2 ** z / k
+    bar_m = next((m for m in (1000, 500, 300, 200, 100, 50) if m / m_per_px <= width / 5), 50)
+    hs = []
+    for h in hotspots:
+        x, y = proj(h["lat"], h["lon"])
+        hs.append({"no": h["no"], "xy": (float(x), float(y)), "r": round(max(REPORT_CELL_M * 0.75 / m_per_px, 14), 1)})
+    return {"w": width, "h": height, "tiles": tiles, "attr": REPORT_TILE_ATTR,
+            "other": pts(d.drop(same.index)), "same": pts(same), "hotspots": hs,
+            "heat_r": round(max(60 / m_per_px, 10), 1),   # 열지도 번짐 반경(약 60m)
+            "bar_px": round(bar_m / m_per_px, 1), "bar_m": bar_m}
+
+
+def _level(lq: float) -> dict:
+    """입지계수를 '경쟁 약함·보통·강함' 3단계와 게이지 위치(0~1)로 바꾼다. 기준은 REPORT_LQ_*."""
+    top = max(REPORT_LQ_HIGH * 2, 3.0)
+    if lq >= REPORT_LQ_HIGH:
+        word, tone = "강함", "hot"
+    elif lq < REPORT_LQ_LOW:
+        word, tone = "약함", "cool"
+    else:
+        word, tone = "보통", "mid"
+    pos = min(max(lq / top, 0.0), 1.0)
+
+    def pt(f, rad):   # 반원 게이지(중심 100,100) 위의 점. f=0 왼쪽 끝, 1 오른쪽 끝
+        a = math.pi * (1 - f)
+        return round(100 + rad * math.cos(a), 1), round(100 - rad * math.sin(a), 1)
+
+    def arc(f0, f1, rad=78):
+        (x0, y0), (x1, y1) = pt(f0, rad), pt(f1, rad)
+        return f"M{x0} {y0} A{rad} {rad} 0 0 1 {x1} {y1}"
+
+    lo, hi = REPORT_LQ_LOW / top, REPORT_LQ_HIGH / top
+    return {"word": word, "tone": tone, "pos": pos, "top": top,
+            "arcs": [("cool", arc(0, lo)), ("mid", arc(lo, hi)), ("hot", arc(hi, 1))],
+            "needle": pt(pos, 62), "ticks": [(pt(lo, 92), REPORT_LQ_LOW), (pt(hi, 92), REPORT_LQ_HIGH)]}
+
+
+def _visual(r: dict) -> dict:
+    """그림에만 쓰는 값(새 통계 없음): 게이지 위치, 상위 %, 걸어서 몇 분."""
+    s, g = r["summary"], r["geo"]
+    walk = None
+    if g["nn_median"] is not None:
+        sec = g["nn_median"] / REPORT_WALK_M_PER_MIN * 60
+        walk = f"{sec:.0f}초" if sec < 60 else f"{sec / 60:.0f}분"
+    rps, med = s["res_per_store"], s["city_res_per_store_median"]
+    return {
+        "level": _level(s["lq"]),
+        "top_pct": max(1, math.ceil(s["rank_same"] / s["n_dong"] * 100)) if s["n_dong"] else None,
+        "top_pct_total": max(1, math.ceil(s["rank_total"] / s["n_dong"] * 100)) if s["n_dong"] else None,
+        "walk": walk,
+        "near_dots": min(int(round(g["near_mean"])), 20) if g["near_mean"] is not None else None,
+        "rps_ratio": (rps / med) if rps is not None and med else None,
+    }
+
+
+def _j(word: str, p: str) -> str:
+    """받침에 맞춰 조사를 붙인다. p는 '은'·'는'·'이'·'가' 중 하나."""
+    c = word[-1] if word else ""
+    has = "가" <= c <= "힣" and (ord(c) - 0xAC00) % 28 != 0
+    pair = {"은": ("은", "는"), "는": ("은", "는"), "이": ("이", "가"), "가": ("이", "가")}[p]
+    return word + (pair[0] if has else pair[1])
+
+
+def _plain(r: dict) -> dict:
+    """섹션마다 붙이는 쉬운 한 줄 해설. 위에서 계산한 값만 옮겨 쓴다."""
+    s, m, g = r["summary"], r["meta"], r["geo"]
+    ind, dong = m["industry"]["name"], m["dong"]
+    v = r["visual"]
+    out = {}
+    lq = s["lq"]
+    out["head"] = (f"{_j(dong, '은')} 광주광역시 평균보다 {_j(ind, '가')} {lq:.1f}배 많이 모인 곳입니다." if lq >= 1.05 else
+                   f"{_j(dong, '은')} 광주광역시 평균보다 {_j(ind, '가')} 적은 편입니다(평균의 {lq:.1f}배)." if lq <= 0.95 else
+                   f"{dong}의 {ind} 비중은 광주광역시 평균과 비슷합니다.")
+    if s["res_per_store"] is not None:
+        out["compare"] = (f"{ind} 1곳이 나눠 갖는 주민은 {s['res_per_store']:,.0f}명으로, 광주광역시 보통 동네"
+                          f"({s['city_res_per_store_median']:,.0f}명)의 "
+                          + (f"{v['rps_ratio'] * 100:.0f}% 수준입니다." if v["rps_ratio"] < 1 else f"{v['rps_ratio']:.1f}배입니다."))
+    comp = r["composition"]
+    if comp:
+        c0 = comp[0]
+        out["composition"] = (f"가장 많은 업종은 {c0['name']}({c0['share']:.0f}%)입니다. "
+                              + ("광주광역시 평균보다 높습니다." if c0["share"] > c0["city"] * 1.1 else
+                                 "광주광역시 평균과 비슷합니다." if c0["share"] >= c0["city"] * 0.9 else "광주광역시 평균보다 낮습니다."))
+    subs = sorted([x for x in r["top_subs"] if x["city"]], key=lambda x: x["share"] / x["city"], reverse=True)
+    if subs and subs[0]["share"] / subs[0]["city"] >= 1.3:
+        out["top_subs"] = f"광주광역시 평균보다 특히 많은 업종은 {subs[0]['name']}({subs[0]['share'] / subs[0]['city']:.1f}배)입니다. 이 업종을 찾는 손님이 이 동네에 많이 옵니다."
+    out["ranking"] = f"광주광역시 {s['n_dong']}개 동 가운데 {_j(ind, '가')} {s['rank_same']}번째로 많습니다" + (
+        f"(상위 {v['top_pct']}%)." if v["top_pct"] is not None else ".")
+    hs = g["hotspots"]
+    if hs:
+        out["map"] = f"{_j(ind, '는')} {hs[0]['road']} 주변에 가장 많이 모여 있습니다. 지도에서 진한 주황색일수록 {_j(ind, '가')} 촘촘한 곳입니다."
+    elif s["same"]:
+        out["map"] = f"{_j(ind, '가')} 한곳에 몰리지 않고 동 전체에 흩어져 있습니다."
+    if g["nn_median"] is not None:
+        out["density"] = (f"보통 {ind} 바로 옆 {g['nn_median']:,.0f}m(걸어서 약 {v['walk']}) 거리에 다른 {_j(ind, '가')} 있고, "
+                          f"반경 {REPORT_NEAR_M}m 안에 평균 {g['near_mean']:.1f}곳이 더 있습니다. 손님이 쉽게 비교할 수 있는 거리입니다."
+                          if g["nn_median"] < REPORT_NEAR_M else
+                          f"가장 가까운 다른 {ind}까지 보통 {g['nn_median']:,.0f}m(걸어서 약 {v['walk']})입니다. 바로 옆 경쟁은 적은 편입니다.")
+    return out
+
+
