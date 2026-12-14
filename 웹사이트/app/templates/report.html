@@ -321,8 +321,8 @@
       </defs>
       <g clip-path="url(#mclip)">
       <rect width="{{ map.w }}" height="{{ map.h }}" fill="#f2f3f5"/>
-      {% for t in map.tiles %}<image href="{{ t.url }}" x="{{ t.x }}" y="{{ t.y }}" width="{{ t.s }}" height="{{ t.s }}" preserveAspectRatio="none"/>{% endfor %}
-      <rect width="{{ map.w }}" height="{{ map.h }}" fill="#fff" opacity=".18"/>
+      {% for t in map.tiles %}<image href="{{ t.url }}" x="{{ t.x }}" y="{{ t.y }}" width="{{ t.s }}" height="{{ t.s }}" preserveAspectRatio="none" style="filter:saturate(.35)"/>{% endfor %}
+      <rect width="{{ map.w }}" height="{{ map.h }}" fill="#fff" opacity=".35"/>
       <g fill="#ff7a1a" filter="url(#heat)">{% for p in map.same %}<circle cx="{{ p[0] }}" cy="{{ p[1] }}" r="{{ (map.heat_r * 0.55)|round(1) }}" opacity=".35"/>{% endfor %}</g>
       <g fill="#7d848e" opacity=".55">{% for p in map.other %}<circle cx="{{ p[0] }}" cy="{{ p[1] }}" r="1.5"/>{% endfor %}</g>
       <g fill="#257de0" stroke="#fff" stroke-width="1.2">{% for p in map.same %}<circle cx="{{ p[0] }}" cy="{{ p[1] }}" r="3.8"/>{% endfor %}</g>
