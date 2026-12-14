@@ -1,0 +1,449 @@
+{
+ "video_id": "Ry6ZmZmY8MY",
+ "title": "20년차 국밥집입니다",
+ "summary": "요리사가 완성 그릇을 카메라 앞에 내밀고, 조리대 작업과 손 클로즈업을 보여 주는 형식",
+ "same": [
+  "첫 화면에서 완성 그릇을 정면으로 내밀기",
+  "검정 모자·검정 장갑 차림",
+  "흰 큰 자막 + 노란 영문 보조 자막",
+  "조리대 뒤 상반신, 위에서 본 손과 늘어선 그릇",
+  "김 속에서 그릇을 내려놓는 중간 거리 장면"
+ ],
+ "different": [
+  "라멘 대신 돼지국밥",
+  "화상을 막기 위해 그릇 대신 나무 쟁반을 잡기"
+ ],
+ "people": [
+  {
+   "role": "사장님(출연)",
+   "count": "1명",
+   "need": "필수"
+  },
+  {
+   "role": "촬영 담당",
+   "count": "1명",
+   "need": "권장 (삼각대가 있으면 생략)"
+  },
+  {
+   "role": "뒤에서 일하는 직원",
+   "count": "1명",
+   "need": "선택 (원본에는 있음, 본인 동의 필요)"
+  }
+ ],
+ "backgrounds": [
+  {
+   "name": "나무 배식대",
+   "condition": "뒤가 나무벽처럼 어둡고 단순함",
+   "alternative": "어두운 벽 앞 나무 식탁",
+   "shots": "촬영 1"
+  },
+  {
+   "name": "주방 국솥 앞",
+   "condition": "솥에서 김이 보임",
+   "alternative": "조리대 앞",
+   "shots": "촬영 2"
+  },
+  {
+   "name": "조리대",
+   "condition": "뚝배기 4개를 놓고 위에서 내려다볼 수 있음",
+   "alternative": "큰 나무 도마를 깐 식탁",
+   "shots": "촬영 3"
+  }
+ ],
+ "props": [
+  "뚝배기 4개",
+  "나무 쟁반",
+  "국자",
+  "집게",
+  "삶은 고기",
+  "뜨거운 국물"
+ ],
+ "wardrobe": "검정 상의, 검정 챙 모자, 검정 위생장갑 (원본과 같은 차림)",
+ "prepare": [
+  "촬영 3 → 2 → 1 순서로 찍으면 국물이 식기 전에 끝납니다",
+  "고기를 미리 썰어 두기",
+  "촬영 1에 쓸 돼지국밥은 마지막에 담기"
+ ],
+ "shots": [
+  {
+   "id": "C1",
+   "title": "국밥 내려놓고 내밀기",
+   "type": "video",
+   "length_sec": 18,
+   "place": "나무 배식대",
+   "people": "사장님 (+뒤 직원)",
+   "camera": {
+    "position": "사장님 정면",
+    "height": "뚝배기보다 40cm 위에서 약간 내려다보기",
+    "distance": "약 90cm",
+    "mount": "삼각대 고정"
+   },
+   "layout": [
+    {
+     "label": "사장님 얼굴",
+     "x": 33,
+     "y": 12,
+     "w": 34,
+     "h": 18,
+     "kind": "subject"
+    },
+    {
+     "label": "상반신",
+     "x": 18,
+     "y": 30,
+     "w": 64,
+     "h": 28,
+     "kind": "subject"
+    },
+    {
+     "label": "뚝배기(쟁반)",
+     "x": 15,
+     "y": 58,
+     "w": 70,
+     "h": 24,
+     "kind": "subject"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "빈 배식대, 사장님이 쟁반을 들고 있음",
+     "action": "움직이지 않고 기다리기"
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "screen": "쟁반이 배식대에 닿음",
+     "action": "두 손으로 천천히 내려놓기"
+    },
+    {
+     "from": 6,
+     "to": 9,
+     "screen": "뚝배기가 점점 커짐",
+     "action": "쟁반을 카메라 쪽으로 20cm 밀기"
+    },
+    {
+     "from": 9,
+     "to": 12,
+     "screen": "뚝배기 뒤로 사장님 얼굴",
+     "action": "카메라를 보고 2초간 웃기"
+    },
+    {
+     "from": 12,
+     "to": 15,
+     "screen": "같은 자세",
+     "action": "“맛있게 드세요” 말하기"
+    },
+    {
+     "from": 15,
+     "to": 18,
+     "screen": "정지",
+     "action": "움직이지 않고 기다리기"
+    }
+   ],
+   "sound": "쟁반 놓는 소리와 “맛있게 드세요” 한마디",
+   "pass": [
+    "뚝배기 위로 김이 보인다",
+    "모자부터 쟁반까지 모두 화면 안에 있다",
+    "국물이 넘치지 않았다",
+    "목소리가 또렷하게 들린다"
+   ],
+   "caution": "끓는 뚝배기는 잡지 않고 쟁반 양끝만 잡습니다."
+  },
+  {
+   "id": "C2",
+   "title": "솥 앞에서 작업하는 상반신",
+   "type": "video",
+   "length_sec": 13,
+   "place": "주방 국솥 앞",
+   "people": "사장님",
+   "camera": {
+    "position": "앞쪽 비스듬히 45도",
+    "height": "가슴 높이",
+    "distance": "약 1.2m",
+    "mount": "삼각대 고정"
+   },
+   "layout": [
+    {
+     "label": "얼굴",
+     "x": 34,
+     "y": 14,
+     "w": 28,
+     "h": 16,
+     "kind": "subject"
+    },
+    {
+     "label": "상반신",
+     "x": 22,
+     "y": 30,
+     "w": 54,
+     "h": 30,
+     "kind": "subject"
+    },
+    {
+     "label": "솥과 김",
+     "x": 12,
+     "y": 60,
+     "w": 72,
+     "h": 28,
+     "kind": "subject"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "솥에서 김, 사장님은 솥을 봄",
+     "action": "기다리기"
+    },
+    {
+     "from": 3,
+     "to": 7,
+     "screen": "국자가 올라오며 김이 퍼짐",
+     "action": "크게 두 번 젓고 한 국자 뜨기"
+    },
+    {
+     "from": 7,
+     "to": 10,
+     "screen": "고개를 들어 카메라 쪽",
+     "action": "손은 계속 움직이며 한 번 쳐다보기"
+    },
+    {
+     "from": 10,
+     "to": 13,
+     "screen": "다시 솥",
+     "action": "계속 작업"
+    }
+   ],
+   "sound": "국물 끓는 소리, 국자 소리",
+   "pass": [
+    "얼굴이 김에 완전히 가리지 않는다",
+    "국자와 얼굴이 함께 보이는 순간이 있다"
+   ],
+   "caution": null
+  },
+  {
+   "id": "C3",
+   "title": "위에서 고기 담고 국물 붓기",
+   "type": "video",
+   "length_sec": 21,
+   "place": "조리대",
+   "people": "사장님 손",
+   "camera": {
+    "position": "바로 위에서 수직",
+    "height": "조리대 위 약 60cm",
+    "distance": "약 60cm",
+    "mount": "삼각대 팔 또는 촬영 담당이 두 손으로 고정"
+   },
+   "layout": [
+    {
+     "label": "빈 뚝배기 3개(비스듬히 한 줄)",
+     "x": 15,
+     "y": 10,
+     "w": 70,
+     "h": 28,
+     "kind": "prop"
+    },
+    {
+     "label": "고기를 담는 뚝배기",
+     "x": 12,
+     "y": 46,
+     "w": 70,
+     "h": 36,
+     "kind": "subject"
+    },
+    {
+     "label": "두 손",
+     "x": 55,
+     "y": 74,
+     "w": 32,
+     "h": 20,
+     "kind": "hand"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "늘어선 뚝배기, 앞 뚝배기는 비어 있음",
+     "action": "기다리기"
+    },
+    {
+     "from": 3,
+     "to": 9,
+     "screen": "두 손이 아래에서 들어오고 고기가 담김",
+     "action": "고기를 세 번에 나눠 올리기"
+    },
+    {
+     "from": 9,
+     "to": 14,
+     "screen": "국물 줄기와 김",
+     "action": "국자로 천천히 두 번 붓기"
+    },
+    {
+     "from": 14,
+     "to": 18,
+     "screen": "완성된 국밥",
+     "action": "손을 빼고 가만히 두기"
+    },
+    {
+     "from": 18,
+     "to": 21,
+     "screen": "정지",
+     "action": "기다리기"
+    }
+   ],
+   "sound": "집게 소리, 국물 붓는 소리",
+   "pass": [
+    "뚝배기 4개가 모두 보인다",
+    "손이나 휴대폰 그림자가 음식을 덮지 않는다",
+    "국물 줄기가 화면 안에 있다"
+   ],
+   "caution": null
+  }
+ ],
+ "edit": {
+  "duration_sec": 15.0,
+  "styles": {
+   "title": {
+    "font": "Pretendard ExtraBold",
+    "size": 96,
+    "color": "#FFFFFF",
+    "y": 400,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 9,
+    "box": null
+   },
+   "sub": {
+    "font": "Pretendard ExtraBold",
+    "size": 60,
+    "color": "#FFD400",
+    "y": 540,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 5,
+    "box": null
+   },
+   "bottom": {
+    "font": "Pretendard ExtraBold",
+    "size": 68,
+    "color": "#FFFFFF",
+    "y": 1400,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 6,
+    "box": null
+   }
+  },
+  "timeline": [
+   {
+    "start": 0.0,
+    "end": 2.5,
+    "source": "C1",
+    "source_at": 7.5,
+    "anchor": "쟁반을 밀기 시작",
+    "speed": 1.0,
+    "zoom": 1.15,
+    "focus": "뚝배기와 얼굴",
+    "captions": [
+     {
+      "text": "20년차 국밥집입니다",
+      "style": "title"
+     },
+     {
+      "text": "(Cheongnyeon Gukbap)",
+      "style": "sub"
+     }
+    ]
+   },
+   {
+    "start": 2.5,
+    "end": 5.5,
+    "source": "C2",
+    "source_at": 3.0,
+    "anchor": "국자가 솥에서 올라오기 시작",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "오늘도 솥 앞에서",
+      "style": "bottom"
+     }
+    ]
+   },
+   {
+    "start": 5.5,
+    "end": 8.0,
+    "source": "C3",
+    "source_at": 4.0,
+    "anchor": "첫 고기를 올리기 시작",
+    "speed": 1.5,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "고기 올리고",
+      "style": "bottom"
+     }
+    ]
+   },
+   {
+    "start": 8.0,
+    "end": 10.5,
+    "source": "C3",
+    "source_at": 10.0,
+    "anchor": "국물이 뚝배기에 닿음",
+    "speed": 0.5,
+    "zoom": 1.3,
+    "focus": "국물 줄기",
+    "captions": [
+     {
+      "text": "국물 붓고",
+      "style": "bottom"
+     }
+    ]
+   },
+   {
+    "start": 10.5,
+    "end": 12.5,
+    "source": "C1",
+    "source_at": 3.0,
+    "anchor": "쟁반이 배식대에 닿기 직전",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "청년국밥",
+      "style": "title"
+     }
+    ]
+   },
+   {
+    "start": 12.5,
+    "end": 15.0,
+    "source": "C1",
+    "source_at": 12.0,
+    "anchor": "“맛있게 드세요” 말하기 시작",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "청년국밥",
+      "style": "title"
+     },
+     {
+      "text": "돼지 · 순대 · 머리 · 따로국밥",
+      "style": "sub"
+     }
+    ]
+   }
+  ],
+  "audio": "현장음과 목소리를 살린다. 배경음악은 게시할 때 인스타그램 음원에서 고른다.",
+  "draft_sound": "live"
+ }
+}

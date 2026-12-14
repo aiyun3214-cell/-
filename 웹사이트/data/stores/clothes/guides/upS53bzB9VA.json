@@ -1,0 +1,577 @@
+{
+ "video_id": "upS53bzB9VA",
+ "title": "겨울 코디 BEST4",
+ "summary": "넓은 풍경 표지에 큰 제목을 얹고, 번호가 붙은 항목을 즐기는 모습과 함께 하나씩 보여 주는 형식",
+ "same": [
+  "표지: 앞에 큰 물체, 뒤에 공간 전체",
+  "작은 흰 문구 + 분홍 강조어 + BEST 숫자",
+  "번호. 이름을 화면 위쪽 가운데에",
+  "아래 가운데 가게 이름",
+  "사람이 입어 보는 넓은 샷"
+ ],
+ "different": [
+  "온천 대신 매장의 겨울 코디"
+ ],
+ "people": [
+  {
+   "role": "사장님(모델)",
+   "count": "1명",
+   "need": "필수"
+  },
+  {
+   "role": "촬영 담당",
+   "count": "1명",
+   "need": "권장 (삼각대가 있으면 생략)"
+  }
+ ],
+ "backgrounds": [
+  {
+   "name": "매장 전체가 보이는 자리",
+   "condition": "행거와 거울이 함께 보임",
+   "alternative": "가게 입구에서",
+   "shots": "촬영 1~5"
+  }
+ ],
+ "props": [
+  "겨울 코디 4벌",
+  "거울"
+ ],
+ "wardrobe": "겨울 코디 4벌",
+ "prepare": [
+  "매장 조명을 모두 켜기",
+  "코디 4벌을 순서대로 걸기"
+ ],
+ "shots": [
+  {
+   "id": "C1",
+   "title": "표지: 매장 전체",
+   "type": "video",
+   "length_sec": 13,
+   "place": "매장",
+   "people": "사장님",
+   "camera": {
+    "position": "입구에서",
+    "height": "가슴 높이",
+    "distance": "약 3m",
+    "mount": "삼각대 고정"
+   },
+   "layout": [
+    {
+     "label": "제목 자리",
+     "x": 10,
+     "y": 19,
+     "w": 80,
+     "h": 14,
+     "kind": "text"
+    },
+    {
+     "label": "앞: 행거",
+     "x": 4,
+     "y": 55,
+     "w": 55,
+     "h": 40,
+     "kind": "prop"
+    },
+    {
+     "label": "뒤: 사장님",
+     "x": 55,
+     "y": 36,
+     "w": 32,
+     "h": 46,
+     "kind": "subject"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "시작 자세",
+     "action": "움직이지 않고 기다리기"
+    },
+    {
+     "from": 3,
+     "to": 7,
+     "screen": "매장 전체",
+     "action": "행거를 한 손으로 쓸며 걷기"
+    },
+    {
+     "from": 7,
+     "to": 10,
+     "screen": "돌아봄",
+     "action": "카메라를 보고 웃기"
+    },
+    {
+     "from": 10,
+     "to": 13,
+     "screen": "정지",
+     "action": "움직이지 않고 기다리기"
+    }
+   ],
+   "sound": "말하지 않아도 됩니다 (음악은 편집에서)",
+   "pass": [
+    "위쪽에 제목 넣을 자리가 있다"
+   ],
+   "caution": null
+  },
+  {
+   "id": "C2",
+   "title": "1번 코디",
+   "type": "video",
+   "length_sec": 15,
+   "place": "거울 앞",
+   "people": "사장님",
+   "camera": {
+    "position": "비스듬히",
+    "height": "허리 높이",
+    "distance": "약 2.2m",
+    "mount": "삼각대 고정"
+   },
+   "layout": [
+    {
+     "label": "이름 자리",
+     "x": 15,
+     "y": 22,
+     "w": 70,
+     "h": 8,
+     "kind": "text"
+    },
+    {
+     "label": "전신",
+     "x": 28,
+     "y": 30,
+     "w": 44,
+     "h": 62,
+     "kind": "subject"
+    },
+    {
+     "label": "거울·행거",
+     "x": 2,
+     "y": 30,
+     "w": 22,
+     "h": 55,
+     "kind": "prop"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "시작 자세",
+     "action": "움직이지 않고 기다리기"
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "screen": "거울을 봄",
+     "action": "거울을 보며 옷매무새 고치기"
+    },
+    {
+     "from": 6,
+     "to": 9,
+     "screen": "돌아섬",
+     "action": "카메라 쪽으로 돌아서기"
+    },
+    {
+     "from": 9,
+     "to": 12,
+     "screen": "자세",
+     "action": "한 바퀴 돌기"
+    },
+    {
+     "from": 12,
+     "to": 15,
+     "screen": "정지",
+     "action": "움직이지 않고 기다리기"
+    }
+   ],
+   "sound": "말하지 않아도 됩니다 (음악은 편집에서)",
+   "pass": [
+    "전신이 보인다"
+   ],
+   "caution": null
+  },
+  {
+   "id": "C3",
+   "title": "2번 코디",
+   "type": "video",
+   "length_sec": 15,
+   "place": "거울 앞",
+   "people": "사장님",
+   "camera": {
+    "position": "비스듬히",
+    "height": "허리 높이",
+    "distance": "약 2.2m",
+    "mount": "삼각대 고정"
+   },
+   "layout": [
+    {
+     "label": "이름 자리",
+     "x": 15,
+     "y": 22,
+     "w": 70,
+     "h": 8,
+     "kind": "text"
+    },
+    {
+     "label": "전신",
+     "x": 28,
+     "y": 30,
+     "w": 44,
+     "h": 62,
+     "kind": "subject"
+    },
+    {
+     "label": "거울·행거",
+     "x": 2,
+     "y": 30,
+     "w": 22,
+     "h": 55,
+     "kind": "prop"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "시작 자세",
+     "action": "움직이지 않고 기다리기"
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "screen": "거울을 봄",
+     "action": "거울을 보며 옷매무새 고치기"
+    },
+    {
+     "from": 6,
+     "to": 9,
+     "screen": "돌아섬",
+     "action": "카메라 쪽으로 돌아서기"
+    },
+    {
+     "from": 9,
+     "to": 12,
+     "screen": "자세",
+     "action": "한 바퀴 돌기"
+    },
+    {
+     "from": 12,
+     "to": 15,
+     "screen": "정지",
+     "action": "움직이지 않고 기다리기"
+    }
+   ],
+   "sound": "말하지 않아도 됩니다 (음악은 편집에서)",
+   "pass": [
+    "전신이 보인다"
+   ],
+   "caution": null
+  },
+  {
+   "id": "C4",
+   "title": "3번 코디",
+   "type": "video",
+   "length_sec": 15,
+   "place": "거울 앞",
+   "people": "사장님",
+   "camera": {
+    "position": "비스듬히",
+    "height": "허리 높이",
+    "distance": "약 2.2m",
+    "mount": "삼각대 고정"
+   },
+   "layout": [
+    {
+     "label": "이름 자리",
+     "x": 15,
+     "y": 22,
+     "w": 70,
+     "h": 8,
+     "kind": "text"
+    },
+    {
+     "label": "전신",
+     "x": 28,
+     "y": 30,
+     "w": 44,
+     "h": 62,
+     "kind": "subject"
+    },
+    {
+     "label": "거울·행거",
+     "x": 2,
+     "y": 30,
+     "w": 22,
+     "h": 55,
+     "kind": "prop"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "시작 자세",
+     "action": "움직이지 않고 기다리기"
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "screen": "거울을 봄",
+     "action": "거울을 보며 옷매무새 고치기"
+    },
+    {
+     "from": 6,
+     "to": 9,
+     "screen": "돌아섬",
+     "action": "카메라 쪽으로 돌아서기"
+    },
+    {
+     "from": 9,
+     "to": 12,
+     "screen": "자세",
+     "action": "한 바퀴 돌기"
+    },
+    {
+     "from": 12,
+     "to": 15,
+     "screen": "정지",
+     "action": "움직이지 않고 기다리기"
+    }
+   ],
+   "sound": "말하지 않아도 됩니다 (음악은 편집에서)",
+   "pass": [
+    "전신이 보인다"
+   ],
+   "caution": null
+  },
+  {
+   "id": "C5",
+   "title": "4번 코디",
+   "type": "video",
+   "length_sec": 15,
+   "place": "거울 앞",
+   "people": "사장님",
+   "camera": {
+    "position": "비스듬히",
+    "height": "허리 높이",
+    "distance": "약 2.2m",
+    "mount": "삼각대 고정"
+   },
+   "layout": [
+    {
+     "label": "이름 자리",
+     "x": 15,
+     "y": 22,
+     "w": 70,
+     "h": 8,
+     "kind": "text"
+    },
+    {
+     "label": "전신",
+     "x": 28,
+     "y": 30,
+     "w": 44,
+     "h": 62,
+     "kind": "subject"
+    },
+    {
+     "label": "거울·행거",
+     "x": 2,
+     "y": 30,
+     "w": 22,
+     "h": 55,
+     "kind": "prop"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "시작 자세",
+     "action": "움직이지 않고 기다리기"
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "screen": "거울을 봄",
+     "action": "거울을 보며 옷매무새 고치기"
+    },
+    {
+     "from": 6,
+     "to": 9,
+     "screen": "돌아섬",
+     "action": "카메라 쪽으로 돌아서기"
+    },
+    {
+     "from": 9,
+     "to": 12,
+     "screen": "자세",
+     "action": "한 바퀴 돌기"
+    },
+    {
+     "from": 12,
+     "to": 15,
+     "screen": "정지",
+     "action": "움직이지 않고 기다리기"
+    }
+   ],
+   "sound": "말하지 않아도 됩니다 (음악은 편집에서)",
+   "pass": [
+    "전신이 보인다"
+   ],
+   "caution": null
+  }
+ ],
+ "edit": {
+  "duration_sec": 15.0,
+  "styles": {
+   "small": {
+    "font": "Pretendard ExtraBold",
+    "size": 56,
+    "color": "#FFFFFF",
+    "y": 400,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 6,
+    "box": null
+   },
+   "accent": {
+    "font": "Pretendard ExtraBold",
+    "size": 96,
+    "color": "#FFFFFF",
+    "y": 500,
+    "x": "center",
+    "outline": "#FF2D55",
+    "outline_px": 12,
+    "box": null
+   },
+   "name": {
+    "font": "Pretendard ExtraBold",
+    "size": 70,
+    "color": "#FFFFFF",
+    "y": 520,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 7,
+    "box": null
+   },
+   "handle": {
+    "font": "Pretendard ExtraBold",
+    "size": 40,
+    "color": "#FFFFFF",
+    "y": 1470,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 2,
+    "box": null
+   }
+  },
+  "timeline": [
+   {
+    "start": 0.0,
+    "end": 3.0,
+    "source": "C1",
+    "source_at": 3.0,
+    "anchor": "걷기 시작",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "금남로 겨울 코디 ❄",
+      "style": "small"
+     },
+     {
+      "text": "새 옷가게 BEST4",
+      "style": "accent"
+     },
+     {
+      "text": "금남로4가",
+      "style": "handle"
+     }
+    ]
+   },
+   {
+    "start": 3.0,
+    "end": 6.0,
+    "source": "C2",
+    "source_at": 6.0,
+    "anchor": "카메라 쪽으로 돌아서기",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "1. 코디 1",
+      "style": "name"
+     },
+     {
+      "text": "금남로4가",
+      "style": "handle"
+     }
+    ]
+   },
+   {
+    "start": 6.0,
+    "end": 9.0,
+    "source": "C3",
+    "source_at": 6.0,
+    "anchor": "카메라 쪽으로 돌아서기",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "2. 코디 2",
+      "style": "name"
+     },
+     {
+      "text": "금남로4가",
+      "style": "handle"
+     }
+    ]
+   },
+   {
+    "start": 9.0,
+    "end": 12.0,
+    "source": "C4",
+    "source_at": 6.0,
+    "anchor": "카메라 쪽으로 돌아서기",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "3. 코디 3",
+      "style": "name"
+     },
+     {
+      "text": "금남로4가",
+      "style": "handle"
+     }
+    ]
+   },
+   {
+    "start": 12.0,
+    "end": 15.0,
+    "source": "C5",
+    "source_at": 6.0,
+    "anchor": "카메라 쪽으로 돌아서기",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "4. 코디 4",
+      "style": "name"
+     },
+     {
+      "text": "금남로4가",
+      "style": "handle"
+     }
+    ]
+   }
+  ],
+  "audio": "현장음은 지우고, 게시할 때 인스타그램 음원에서 박자가 있는 곡을 고른다."
+ }
+}

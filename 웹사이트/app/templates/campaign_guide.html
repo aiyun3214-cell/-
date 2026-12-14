@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% import "_steps.html" as st %}
+{% block title %}촬영 안내 - 소성공인{% endblock %}
+{% block content %}
+<section class="hero small">
+  <h1>이렇게 찍어 주세요</h1>
+  <p>휴대폰 하나면 됩니다. 아래 순서대로 짧게 찍어 주세요.</p>
+</section>
+{{ st.steps(4) }}
+{{ st.picked(c, gu_name, platform_names) }}
+<section class="card">
+  <h2>찍기 전에</h2>
+  <ul class="guide-list">
+    <li><b>세로로</b> 휴대폰을 세워서 찍습니다. 인스타그램 릴스에 맞는 화면입니다.</li>
+    <li><b>밝은 곳에서</b> 창가나 조명 아래에서 찍고, 빛을 등지지 않습니다.</li>
+    <li><b>흔들리지 않게</b> 두 손으로 잡거나 어딘가에 기대어 찍습니다.</li>
+    <li><b>렌즈를 닦고</b> 찍습니다. 화면이 뿌옇게 나오는 가장 흔한 이유입니다.</li>
+  </ul>
+</section>
+<section class="card">
+  <h2>찍을 장면</h2>
+  <p>한 장면에 3~5초씩, 모두 합쳐 15~30초면 충분합니다. 한 번에 이어 찍어도 되고 장면마다 따로 찍어도 됩니다.</p>
+  <ol class="guide-list">
+    <li><b>가게 앞</b> 간판과 입구가 보이게 한 번.</li>
+    <li><b>대표 상품</b> {{ c.industry_name }}에서 가장 자신 있는 것을 가까이에서.</li>
+    <li><b>만드는 모습</b> 준비하거나 만드는 손을 가까이에서.</li>
+    <li><b>가게 안</b> 자리와 분위기가 보이게 천천히 한 바퀴.</li>
+    <li><b>마무리</b> 완성된 상품이나 손님에게 건네는 장면.</li>
+  </ol>
+  <p class="hint">손님 얼굴이 나오면 미리 허락을 받아 주세요. 다른 가게 간판이나 음악이 크게 들어가지 않게 해 주세요.</p>
+</section>
+<section class="card">
+  <h2>파일</h2>
+  <p>mp4 또는 mov 파일로, 한 개에 300MB까지 올릴 수 있습니다. 휴대폰 기본 카메라로 찍으면 그대로 됩니다.</p>
+  <div class="actions">
+    <a class="btn" href="/app/c/{{ c.id }}/upload">다 찍었어요, 올리기</a>
+    <a class="btn ghost" href="/ranking">요즘 뜨는 형식 참고하기</a>
+  </div>
+</section>
+<p><a href="/app/c/{{ c.id }}/video">← 만드는 방법 다시 고르기</a></p>
+{% endblock %}

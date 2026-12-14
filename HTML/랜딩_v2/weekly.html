@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이번 주 서비스 · 소성공인</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+.tabs{margin-top:24px;display:flex;gap:8px;flex-wrap:wrap}
+.tabs button,.ptabs button{background:transparent;color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:10px 18px;font-size:14px;cursor:pointer;font-family:inherit}
+.tabs button[aria-selected="true"],.ptabs button[aria-pressed="true"]{background:#fff;color:#000;border-color:#fff;font-weight:600}
+.ptabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.ptabs button{padding:8px 14px;font-size:13px}
+.pane{margin-top:18px}
+.flow{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mute)}
+.flow span{border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.flow b{color:var(--cyan)}
+.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:16px;align-items:start}
+.timeline{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+.tl-h{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--faint);flex-wrap:wrap}
+.tl-h b{color:#fff;font-size:15px}
+.kpis.wk{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.kpis .v.sm{font-size:20px}
+.neg{color:var(--warn)} .pos{color:var(--cyan)}
+/* 시안 */
+.og{margin:18px 0 8px;font-size:13px;color:var(--cyan-l);font-weight:600;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.og span{color:var(--faint);font-weight:400}
+.opts{display:flex;flex-direction:column;gap:10px}
+label.opt{display:grid;grid-template-columns:22px minmax(0,1fr) 230px;gap:12px;border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:rgba(255,255,255,.02);cursor:pointer;transition:border-color .15s}
+label.opt:hover{border-color:rgba(255,255,255,.3)}
+label.opt.on{border-color:rgba(0,210,255,.65);background:linear-gradient(135deg,rgba(0,210,255,.10),rgba(11,37,81,.30))}
+label.opt.nogo{opacity:.6}
+label.opt input{width:18px;height:18px;accent-color:#00d2ff;margin:2px 0 0}
+label.opt h4{margin:0;font-size:15px;line-height:1.4}
+label.opt .meta{margin-top:5px;display:flex;gap:6px;flex-wrap:wrap;font-size:12px}
+label.opt .meta span{border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:rgba(255,255,255,.75)}
+label.opt .why{margin:7px 0 0;font-size:13px;color:var(--mute);line-height:1.6}
+.pl{border-left:1px solid var(--line);padding-left:12px;font-size:13px;display:grid;grid-template-columns:auto 1fr;gap:5px 10px;align-content:start}
+.pl dt{color:var(--faint)} .pl dd{margin:0;text-align:right;font-weight:600}
+.pl .tg{grid-column:1/-1;justify-self:end;font-size:11px;border-radius:999px;padding:2px 9px;font-weight:600}
+.tg.ok{background:rgba(0,210,255,.15);color:var(--cyan-l)} .tg.over{background:rgba(255,170,90,.15);color:var(--warn)} .tg.zero{background:rgba(255,255,255,.08);color:#fff}
+.sumbar{margin-top:14px;border-radius:16px;padding:14px 16px;border:1px solid rgba(0,210,255,.35);background:rgba(0,210,255,.05);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;font-size:13px}
+.sumbar div b{display:block;font-size:18px;margin-top:2px;letter-spacing:-.01em}
+.sumbar .note{grid-column:1/-1;color:var(--mute);line-height:1.6}
+details.stock{margin-top:12px;font-size:13px}
+details.stock summary{cursor:pointer;color:var(--mute)}
+.st-short{color:var(--warn);font-weight:600}.st-waste{color:var(--cyan);font-weight:600}.st-extra{color:var(--cyan-l)}.st-ok{color:var(--faint)}
+/* 할 일 */
+.acts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.act{border-radius:16px;padding:14px 16px;border:1px solid var(--line);background:rgba(255,255,255,.02);display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:start}
+.act .no{width:26px;height:26px;border-radius:50%;background:var(--cyan);color:#000;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+.act h4{margin:0;font-size:15px;line-height:1.4}
+.act .meta{margin-top:5px;display:flex;gap:6px;flex-wrap:wrap;font-size:12px}
+.act .meta span{border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:rgba(255,255,255,.75)}
+.act .why{margin:7px 0 0;font-size:13px;color:var(--mute);line-height:1.6}
+.act .copy{margin-top:8px;font-size:13px;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.18);border-radius:10px;padding:8px 10px;line-height:1.55;white-space:pre-line}
+.act .st{font-size:12px;font-weight:600;white-space:nowrap;align-self:center}
+.lastline{margin-top:12px;font-size:14px;line-height:1.7;color:rgba(255,255,255,.85)}
+.j{font-weight:700} .j.below{color:var(--warn)} .j.in{color:var(--cyan-l)} .j.above{color:var(--cyan)}
+.persona{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.persona .av{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--navy));flex:none}
+.persona .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.persona .chips span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:rgba(255,255,255,.8)}
+.stepper{margin-top:16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.stepper button.wk{min-width:44px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:#fff;border-radius:10px;padding:8px 10px;font-size:13px;cursor:pointer;font-family:inherit}
+.stepper button.wk[aria-current="step"]{background:var(--cyan);color:#000;border-color:var(--cyan);font-weight:700}
+.stepper .sp{flex:1}
+.memo{margin-top:12px;border-left:3px solid var(--cyan);padding:6px 12px;font-size:14px;color:rgba(255,255,255,.85);line-height:1.6}
+.picked{margin:10px 0 0;padding:0;list-style:none;font-size:13px;display:flex;flex-direction:column;gap:4px}
+.picked li::before{content:"✓ ";color:var(--cyan)}
+.result{font-size:24px;font-weight:700;letter-spacing:-.02em;margin-top:8px}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.cmp div{border:1px solid var(--line);border-radius:14px;padding:14px}
+.cmp b{display:block;font-size:22px;margin-top:4px}
+.invt{table-layout:fixed}
+.invt input{width:100%;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:7px 8px;color:#fff;font-size:14px;font-family:inherit}
+.invt td,.invt th{padding:6px 4px}
+.invt th:first-child,.invt td:first-child{width:28%}
+.lsteps{list-style:none;margin:0 0 16px;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+.lsteps button{display:flex;align-items:center;gap:8px;background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 7px;color:rgba(255,255,255,.6);font:inherit;font-size:13px;cursor:pointer}
+.lsteps button:disabled{cursor:default;opacity:.55}
+.lsteps i{font-style:normal;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.lsteps li[aria-current="step"] button{border-color:var(--cyan);color:#fff;font-weight:600}
+.lsteps li[aria-current="step"] i{background:var(--cyan);color:#000}
+.lsteps li.done i{background:rgba(0,210,255,.2);color:var(--cyan-l)}
+.lcard{max-width:820px;display:flex;flex-direction:column;gap:14px}
+#pc.lcard{max-width:none;display:block}
+.lh{margin:0;font-size:22px;letter-spacing:-.02em}
+.lbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+#pc .lbtns{margin-top:18px}
+.card.photo{border:1px solid var(--line);border-radius:18px;padding:18px;background:rgba(255,255,255,.02);display:flex;flex-direction:column;gap:10px}
+.notice.warn{border-color:rgba(255,170,90,.5);color:var(--warn)}
+.invt input.unsure{border-color:rgba(255,170,90,.6)}
+.invt input.badin{border-color:var(--warn);background:rgba(255,170,90,.08)}
+.invt .chk{display:inline-block;margin-top:4px;font-size:11px;color:var(--warn);border:1px solid rgba(255,170,90,.45);border-radius:999px;padding:1px 8px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+label.btn{cursor:pointer}
+#ph-read:disabled{opacity:.4;cursor:default}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.thumbs figure{position:relative;margin:0;width:110px;height:110px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#111}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs .x{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff;font-size:15px;line-height:1;cursor:pointer}
+.thumbs.sm figure{width:64px;height:64px;border-radius:10px}
+.thumbs.reading figure{width:150px;height:150px}
+.scan{position:absolute;left:0;right:0;height:3px;background:var(--cyan);box-shadow:0 0 14px var(--cyan);animation:scan 1.4s ease-in-out infinite alternate}
+@keyframes scan{from{top:4%}to{top:94%}}
+@media (prefers-reduced-motion:reduce){.scan{animation:none;top:50%}}
+.rsteps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.rsteps li{color:var(--faint);padding-left:26px;position:relative}
+.rsteps li::before{content:"";position:absolute;left:0;top:3px;width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.2)}
+.rsteps li.now{color:#fff}.rsteps li.now::before{border-color:var(--cyan);border-right-color:transparent;animation:spin .8s linear infinite}
+.rsteps li.ok{color:var(--cyan-l)}.rsteps li.ok::before{content:"✓";border:0;background:var(--cyan);color:#000;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.flagset{display:flex;gap:8px 14px;flex-wrap:wrap}
+.field label.check{display:flex;margin:0;color:rgba(255,255,255,.85);font-size:14px}
+.field .check input{width:auto;padding:0}
+@media (max-width:1100px){.timeline{grid-template-columns:1fr}}
+@media (max-width:960px){.two{grid-template-columns:1fr}.sumbar{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){
+  label.opt{grid-template-columns:22px minmax(0,1fr)}.pl{grid-column:2;border-left:0;border-top:1px solid var(--line);padding:8px 0 0}
+  .act{grid-template-columns:26px 1fr}.act .st,.act .go{grid-column:2}.cmp{grid-template-columns:1fr}
+  .invt{font-size:12px}.invt input{padding:6px 4px;font-size:13px}.invt td{padding:5px 2px}.invt th{font-size:11px;padding:5px 2px}}
+</style>
+</head>
+<body data-page="weekly" data-title="이번 주 서비스">
+<header id="top"></header>
+<main id="main">
+  <div class="wrap">
+    <div class="eyebrow">이번 주 서비스 · 라이트·기본 플랜</div>
+    <h1 class="page">매출과 재고를 넣으면<br><span class="shiny">이번 주 손님 서비스 시안이 나옵니다.</span></h1>
+    <p class="lead">월요일에 지난주 매출과 주요 재료 몇 가지의 남은 양만 적어 주세요. 버려질 재료로 주는 서비스부터, 이번 주가 흑자로 예상되면 조금 손해를 보더라도 손님을 데려오는 서비스까지 여러 시안을 내 드립니다. 시안마다 <b>손님이 안 늘면 얼마 손해인지, 몇 명 오면 본전인지</b>가 옆에 붙어 있어요. 고른 시안은 인스타·블로그 글, 배달앱 공지, 매장 안내문으로 바로 이어집니다.</p>
+    <div class="flow" aria-label="흐름"><span>① 지난주 매출·손님·배달</span><b>→</b><span>② 재료 남은 양·며칠 안</span><b>→</b><span>③ 서비스 시안 + 손해·이익</span><b>→</b><span>④ 사장님이 고르기</span><b>→</b><span>⑤ 알리기: 글·공지·안내문·릴스</span></div>
+
+    <div class="tabs" role="tablist" aria-label="보기 선택">
+      <button type="button" role="tab" id="t-sim" aria-selected="true" aria-controls="p-sim">시뮬레이션: 업종 4곳 × 9주</button>
+      <button type="button" role="tab" id="t-live" aria-selected="false" aria-controls="p-live">내 가게에서 쓰기</button>
+    </div>
+
+    <section class="pane" id="p-sim" role="tabpanel" aria-labelledby="t-sim">
+      <div class="card glass">
+        <div class="ptabs" id="ptabs" aria-label="가상 가게 고르기"></div>
+        <div class="persona">
+          <span class="av" aria-hidden="true"></span>
+          <div>
+            <b style="font-size:17px" id="p-name"></b>
+            <div class="chips" id="p-chips"></div>
+          </div>
+        </div>
+        <p class="faint" style="margin:12px 0 0;line-height:1.6" id="p-note"></p>
+        <div class="stepper" id="stepper" aria-label="주차 선택"></div>
+      </div>
+      <div class="timeline">
+        <section class="card glass"><div class="tl-h"><span class="tag free">월요일 아침</span><b id="mon-h"></b></div><div id="mon"></div></section>
+        <section class="card glass"><div class="tl-h"><span class="tag free">일요일 저녁</span><b id="sun-h"></b></div><div id="sun"></div></section>
+      </div>
+      <section class="card glass chart" style="margin-top:16px">
+        <h2 style="margin:0;font-size:17px" id="chart-h"></h2>
+        <div id="chart" style="margin-top:12px"></div>
+        <div class="legend"><span><i style="background:rgba(164,244,253,.22);border:1px solid rgba(164,244,253,.5)"></i>예상 범위(평소 4주 최저~최고)</span><span><i style="background:var(--cyan)"></i>실제 매출</span><span><i style="background:rgba(255,255,255,.45)"></i>단체·행사 주(예상 계산에서 뺌)</span><span>아래 숫자: 나간 서비스 개수 · 서비스에 든 돈</span></div>
+        <div id="cmp" style="margin-top:16px"></div>
+      </section>
+    </section>
+
+    <section class="pane" id="p-live" role="tabpanel" aria-labelledby="t-live" hidden><div id="live"></div></section>
+
+    <p class="src" style="margin-top:22px">예상 매출: 가게의 최근 평소 주(최대 4주, 단체·행사 주 제외) 하루 매출 × 이번 주 영업일. 범위는 그 주들의 최저~최고. 기록이 없을 때만 업종별 연매출 ÷ 52(농식품부 2025년 외식업체 경영실태조사, 2024년 실적: 한식 2억 9,106만 · 비알코올 음료점 1억 9,033만 · 제과점 2억 5,843만 · 주점 2억 199만 원)를 씁니다.<br>
+    예상 순이익 = 예상 매출 × (1 − 재료비 비율) − 한 주 고정비. 고정비를 안 적으면 업종 평균 영업이익률로 어림합니다. 업종별 값(같은 조사, KOSIS): 매출 대비 식재료비·영업이익률 일반음식점업 40.9%·8.8% · 비알코올 음료점업 38.9%·9.1% · 기타 음식점업(제과점 포함) 41.8%·8.9% · 주점업 38.9%·7.7%(사업실적, DT_114054_028). 객단가 한식 15,439원 · 비알코올 음료점 5,856원 · 제과점 8,185원 · 주점 23,307원(DT_114054_022). 식재료비·이익률은 업종 중분류까지만 공개돼 제과점은 기타 음식점업 값을 씁니다.<br>
+    시안: ① 버려질 재료(남은 양 − 평소 하루 사용량 × 남은 날)는 추가 비용 0원. ② 넉넉한 재료와 손님 유치 시안은 원래 왔을 손님에게 나가는 몫까지 넣은 <b>최대 손해</b>로 계산합니다. 손해 한도는 예상 순이익의 10%(가정값)이고, 예상 순이익이 적자인 주에는 돈 드는 시안을 권하지 않습니다. 본전 손님 = 추가 비용 ÷ 손님 1명이 남기는 돈(객단가 × (1 − 재료비 비율)). 「본전 2배」 줄은 그만큼 왔을 때의 계산일 뿐 예상이 아닙니다. 홀 테이블당 2.2명, 2인 이상 테이블 40%, 한산한 시간 손님 비율, 메뉴 가격·덤 원가, 손해 한도 10%는 가정값입니다. 배달앱 리뷰를 조건으로 한 서비스는 권하지 않습니다.<br>
+    동네 숫자: 소진공 상가정보 2026-09 · 소상공인365 유동인구 2026-09(팀 계산). 릴스 이용 연령: 컨슈머인사이트. 가상 가게 4곳의 매출·손님·재고·고정비·메모는 지어낸 값입니다. 서비스로 손님이 얼마나 느는지는 약속하지 않습니다.</p>
+  </div>
+</main>
+<footer class="foot"><div class="wrap"><span>© 소성공인 · 팀 개치네쒜 × 오셜</span><a href="app.html">내 가게로</a></div></footer>
+<script src="assets/app.js"></script>
+<script src="assets/weekly.js"></script>
+<script src="assets/weekly-sim.js"></script>
+<script>
+SSG.ready(function () {
+  var W = WEEKLY, SIMD = WEEKLY_SIM, e = SSG.esc;
+
+  function dlabel(iso, plus) { var p = iso.split('-').map(Number), d = new Date(p[0], p[1] - 1, p[2] + (plus || 0)); return (d.getMonth() + 1) + '/' + d.getDate(); }
+  function range(iso) { return dlabel(iso) + '~' + dlabel(iso, 6); }
+  function postUrl(a) { return a.kind === '릴스' ? 'reels.html' : 'posts.html?from=weekly&ch=' + encodeURIComponent(a.ch) + '&note=' + encodeURIComponent(a.note || ''); }
+
+  /* ---------- 시안 목록 + 손해·이익 ---------- */
+  var GROUPS = [
+    ['남는 재료', '버려질 재료로 주는 서비스 · 추가 비용 0원'],
+    ['넉넉한 재료', '상하진 않지만 많이 남은 재료 · 쓴 만큼 원가'],
+    ['손님 유치', '조금 손해를 보더라도 손님을 데려오는 시안']
+  ];
+  function plHtml(o, sv) {
+    var tag = o.cost === 0 ? '<span class="tg zero">추가 비용 0원</span>' : o.nogo ? '<span class="tg over">적자 예상 주 · 권하지 않음</span>' : o.ok ? '<span class="tg ok">손해 한도 안</span>' : '<span class="tg over">손해 한도 넘음</span>';
+    if (o.cost === 0) return '<dl class="pl">' + tag +
+      '<dt>손님 안 늘어도</dt><dd>0원</dd>' +
+      '<dt>버리면 잃을 원가</dt><dd class="pos">' + W.signed(o.saved) + ' 살림</dd>' +
+      '<dt>나가는 양</dt><dd>' + o.n + '개 · 하루 ' + o.perDay + '개</dd></dl>';
+    return '<dl class="pl">' + tag +
+      '<dt>손님 안 늘면</dt><dd class="neg">' + W.signed(-o.cost) + '</dd>' +
+      '<dt>본전</dt><dd>손님 ' + o.be + '명 더</dd>' +
+      '<dt>' + (o.be * 2) + '명 더 오면</dt><dd class="pos">' + W.signed(o.gain2) + '</dd>' +
+      '<dt>나가는 양</dt><dd>' + o.n + (o.unit && !o.item ? '건' : '개') + '</dd></dl>';
+  }
+  function optsHtml(p, editable) {
+    var sv = p.sv, h = '';
+    GROUPS.forEach(function (g) {
+      var L = sv.list.filter(function (o) { return o.group === g[0]; });
+      if (!L.length) return;
+      h += '<div class="og">' + g[0] + ' <span>' + g[1] + '</span></div><div class="opts">';
+      L.forEach(function (o) {
+        var on = p.ids.indexOf(o.id) >= 0;
+        h += '<label class="opt' + (on ? ' on' : '') + (o.nogo ? ' nogo' : '') + '"><input type="checkbox" data-opt="' + e(o.id) + '"' + (on ? ' checked' : '') + (editable ? '' : ' disabled') + '>' +
+          '<div><h4>' + e(o.title) + '</h4><div class="meta"><span>홀: ' + e(o.hall) + '</span><span>배달: ' + e(o.deliv) + '</span><span>' + o.win + '일</span></div>' +
+          '<p class="why">' + e(o.why) + '</p></div>' + plHtml(o, sv) + '</label>';
+      });
+      h += '</div>';
+    });
+    if (!sv.list.some(function (o) { return o.group === '남는 재료'; })) h = '<p class="faint" style="margin:14px 0 0">이번 주는 버려질 재료가 없어요. 돈이 드는 시안만 있습니다. 고르지 않고 가도 됩니다.</p>' + h;
+    sv.short.forEach(function (x) {
+      h += '<p class="notice" style="margin:10px 0 0">' + e(x.it.name) + ': 남은 ' + Math.round(x.left) + '개, 이번 주 쓸 양 약 ' + Math.round(x.use) + '개 → 서비스로 쓰지 마세요. ' + Math.ceil(-x.surplus) + '개 이상 발주가 필요해요.</p>';
+    });
+    h += '<details class="stock"><summary>재료별 판단 보기</summary><table style="margin-top:6px"><thead><tr><th>재료</th><th class="r">남은</th><th class="r">며칠 안</th><th class="r">이번 주 쓸 양</th><th>판단</th></tr></thead><tbody>' +
+      p.st.map(function (x) { return '<tr><td>' + e(x.it.name) + '</td><td class="r">' + Math.round(x.left) + '</td><td class="r">' + (x.daysLeft > 60 ? '오래감' : x.daysLeft + '일') + '</td><td class="r">' + Math.round(x.use) + '</td><td class="st-' + x.status + '">' + W.STATUS[x.status] + '</td></tr>'; }).join('') +
+      '</tbody></table></details>';
+    return h;
+  }
+  function sumHtml(p) {
+    var sv = p.sv, s = p.sum, how = sv.net.how === 'fixed' ? '매출 − 재료비 − 고정비' : '업종 평균 이익률 ' + (p.prof.opRate * 100).toFixed(1) + '%로 어림';
+    return '<div class="sumbar" aria-live="polite">' +
+      '<div>이번 주 예상 순이익<b class="' + (sv.net.v > 0 ? '' : 'neg') + '">' + W.won(sv.net.v) + '</b><span class="faint">' + how + '</span></div>' +
+      '<div>손해 한도 (10%)<b>' + (sv.allow > 0 ? W.wonFull(Math.round(sv.allow / 100) * 100) : '0원') + '</b><span class="faint">' + (sv.net.v > 0 ? '이만큼까지는 감수' : '적자 예상 · 돈 드는 시안 쉼') + '</span></div>' +
+      '<div>고른 시안 ' + s.sel.length + '개 · 손님 안 늘면<b class="' + (s.cost ? 'neg' : '') + '">' + (s.cost ? W.signed(-s.cost) : '0원') + '</b><span class="faint">' + (s.saved ? '버릴 재료 ' + W.won(s.saved) + ' 살림' : '&nbsp;') + '</span></div>' +
+      '<div>본전<b>' + (s.be ? '손님 ' + s.be + '명 더' : '추가 비용 없음') + '</b><span class="faint">1명이 남기는 돈 ' + W.wonFull(Math.round(sv.margin / 10) * 10) + '</span></div>' +
+      '<p class="note">' + (s.over ? '<b class="neg">고른 시안의 손해가 한도를 넘었어요.</b> 손님이 하나도 안 늘면 이번 주 순이익은 ' + W.won(s.netAfter) + '만 남아요. ' : s.cost ? '손님이 하나도 안 늘어도 이번 주 순이익은 ' + W.won(s.netAfter) + ' 남아 흑자예요. ' : '') +
+      (sv.net.v <= 0 ? '이번 주는 예상 순이익이 적자라 버려질 재료로 주는 서비스만 권합니다.' : '체크를 바꾸면 합계와 아래 할 일이 바로 바뀝니다.') + '</p></div>';
+  }
+
+  function actsHtml(p, simWeek, live) {
+    var usedP = 0, usedR = 0;
+    return '<ol class="acts">' + p.acts.map(function (a, i) {
+      var st = '';
+      if (simWeek) {
+        var ok = a.kind === '릴스' ? (usedR < simWeek.reels && ++usedR) : a.kind === '게시글' ? (usedP < simWeek.posts && ++usedP) : simWeek.served > 0;
+        st = ok ? '<span class="st pos">✓ 했음</span>' : '<span class="st faint">못 함</span>';
+      } else if (live) {
+        if (a.copy) st = '<button type="button" class="btn ghost sm go" data-copy="' + e(a.copy) + '">문구 복사</button>';
+        else st = a.locked ? '<a class="btn ghost sm go" href="plans.html">유료 플랜에서</a>' : '<a class="btn sm go" href="' + postUrl(a) + '">' + (a.kind === '릴스' ? '릴스 만들기' : '글 만들기') + ' →</a>';
+      }
+      return '<li class="act"><span class="no">' + (i + 1) + '</span><div><h4>' + e(a.title) + '</h4>' +
+        '<div class="meta"><span>' + e(a.kind) + '</span><span>' + e(a.ch) + '</span><span>' + e(a.when) + '</span></div>' +
+        '<p class="why">' + e(a.why) + '</p>' + (a.copy ? '<div class="copy">' + e(a.copy) + '</div>' : '') + '</div>' + st + '</li>';
+    }).join('') + '</ol>';
+  }
+
+  function monHtml(p, simWeek, live) {
+    var f = p.f, h = '<div class="kpis wk" style="margin-top:14px">';
+    h += f ? '<div class="kpi glass"><div class="k">이번 주 예상 매출</div><div class="v">' + W.won(f.avg) + '</div><div class="faint">' + W.won(f.lo) + ' ~ ' + W.won(f.hi) + ' · 평소 ' + f.n + '주 기준</div></div>'
+           : '<div class="kpi glass"><div class="k">이번 주 예상 매출</div><div class="v sm">기록 2주부터</div><div class="faint">그전엔 ' + e(p.prof.annualName) + ' 평균 주 ' + W.won(p.prof.annual / 52) + '으로 어림</div></div>';
+    h += '<div class="kpi glass"><div class="k">시안</div><div class="v sm">' + p.sv.list.length + '개</div><div class="faint">0원 시안 ' + p.sv.list.filter(function (o) { return !o.cost; }).length + '개 · 한도 안 ' + p.sv.list.filter(function (o) { return o.cost && o.ok && !o.nogo; }).length + '개</div></div>';
+    h += '<div class="kpi glass"><div class="k">처음 골라 둔 것</div><div class="v sm">' + (p.sv.pick.length ? p.sv.pick.length + '개' : '없음') + '</div><div class="faint">' + (p.sv.bad ? '지난주가 낮아 유치 시안 포함' : '버려질 재료 우선') + '</div></div></div>';
+    if (p.last) {
+      var jd = p.sig.judge;
+      h += '<p class="lastline">지난주 ' + W.won(p.last.sales) + ' → ' + (jd ? '<span class="j ' + jd + '">' + W.JUDGE[jd] + '</span>' : '<span class="faint">아직 비교할 기록이 없어요</span>');
+      var parts = [];
+      if (p.sig.salesChg != null) parts.push('하루 매출 ' + W.pct(p.sig.salesChg));
+      if (p.sig.custChg != null) parts.push('손님 ' + W.pct(p.sig.custChg));
+      if (p.sig.aovChg != null) parts.push('1명이 쓴 돈 ' + W.pct(p.sig.aovChg));
+      if (parts.length) h += ' <span class="faint">(평소 대비 ' + parts.join(' · ') + ')</span>';
+      if (p.last.flags && (p.last.flags.group || p.last.flags.event)) h += '<br><span class="faint">지난주는 단체·행사가 있어 예상 계산에서 뺍니다.</span>';
+      h += '</p>';
+    }
+    h += '<h3 style="margin:20px 0 0;font-size:15px">서비스 시안 ' + (simWeek ? '<span class="faint" style="font-weight:400">· 체크 = 사장님이 고른 것 (눌러서 바꿔 볼 수 있어요)</span>' : '<span class="faint" style="font-weight:400">· 골라 주세요</span>') + '</h3>';
+    h += sumHtml(p) + optsHtml(p, true);
+    h += '<h3 style="margin:22px 0 10px;font-size:15px">고른 시안 알리기 · 이번 주 할 일</h3>' + actsHtml(p, simWeek, live);
+    return h;
+  }
+
+  /* ---------- 시뮬레이션 ---------- */
+  var P = SIMD.PERSONAS[0], step = P.WEEKS.length, chosen = {};   // chosen[페르소나:주] = 바꿔 본 체크
+  function nxt(k) { return k < P.WEEKS.length ? P.WEEKS[k] : P.THIS_WEEK; }
+  function simPlan(k, pick) {
+    var nx = nxt(k);
+    return W.plan(P.WEEKS.slice(0, k), P.ITEMS, nx.inv, { member: P.persona, paid: true, days: nx.days, fixedWeek: P.fixedWeek,
+      holiday: !!(nx.flags ? nx.flags.holiday : nx.holiday), pick: pick });
+  }
+  function curPick(k) { var key = P.id + ':' + k; return chosen[key] || (k < P.WEEKS.length ? P.WEEKS[k].pick : null); }
+  function renderPersona() {
+    document.getElementById('ptabs').innerHTML = SIMD.PERSONAS.map(function (x) {
+      return '<button type="button" data-p="' + x.id + '" aria-pressed="' + (x === P) + '">' + e(x.label) + ' · ' + e(x.persona.store) + '</button>'; }).join('');
+    var prof = W.ind(P.persona.industry);
+    document.getElementById('p-name').innerHTML = e(P.persona.store) + ' 사장님 <span class="tag lock">가상 가게</span>';
+    document.getElementById('p-chips').innerHTML = P.chips.concat(['재료비 ' + (prof.foodRatio * 100).toFixed(1) + '% · 객단가 ' + W.wonFull(prof.aov) + ' (경영실태조사)', '고정비 주 ' + W.won(P.fixedWeek) + ' (가정)'])
+      .map(function (t) { return '<span>' + e(t) + '</span>'; }).join('');
+    var a = W.AREA[P.persona.dong];
+    document.getElementById('p-note').innerHTML = '매출·손님·배달·재고·고정비·메모는 <b>지어낸 가상 기록</b>입니다. 매출 크기는 ' + e(prof.annualName) + ' 평균(연 ' + W.won(prof.annual) + ', 주 약 ' + W.won(prof.annual / 52) + ') 근처로 잡았어요. ' +
+      (a ? e(P.persona.dong) + '은 점포 ' + a.stores.toLocaleString('ko-KR') + '곳(광주 ' + a.storesRank + '위), 지나가는 20~30대 ' + a.young + '%(광주 ' + W.YOUNG_GJ + '%)로 상권 보고서와 같은 공공데이터 값입니다. ' : '') +
+      '시안과 할 일은 실제 서비스와 같은 규칙(assets/weekly.js)으로 계산합니다.';
+    document.getElementById('chart-h').textContent = P.persona.store + ' 9주: 실제 매출, 예상 범위, 나간 서비스';
+  }
+  function renderSim() {
+    var n = P.WEEKS.length, b = '';
+    for (var k = 0; k <= n; k++) b += '<button type="button" class="wk" data-k="' + k + '"' + (k === step ? ' aria-current="step"' : '') + '>' + (k < n ? (k + 1) + '주' : '이번 주') + '</button>';
+    document.getElementById('stepper').innerHTML = b + '<span class="sp"></span><button type="button" class="btn ghost sm" data-mv="-1">← 이전 주</button><button type="button" class="btn sm" data-mv="1">다음 주 →</button>';
+    var wk = step < n ? P.WEEKS[step] : null, nx = nxt(step), p = simPlan(step, curPick(step));
+    document.getElementById('mon-h').textContent = (wk ? (step + 1) + '주차 ' : '이번 주 ') + range(nx.start) + ' 알림';
+    document.getElementById('mon').innerHTML = monHtml(p, wk, false);
+    var sun = document.getElementById('sun');
+    if (wk) {
+      var f = W.forecast(P.WEEKS.slice(0, step), wk.days), jd = W.judge(f, wk), fl = [], orig = simPlan(step, wk.pick);
+      if (wk.flags.rain) fl.push('비·눈 많이 온 날'); if (wk.flags.group || wk.flags.event) fl.push('단체·행사'); if (wk.flags.holiday) fl.push('쉬는 날 있었음');
+      document.getElementById('sun-h').textContent = dlabel(nx.start, 6) + ' 사장님 입력';
+      sun.innerHTML = '<p class="faint" style="margin:12px 0 0">사장님이 고른 시안</p>' +
+        (orig.sum.sel.length ? '<ul class="picked">' + orig.sum.sel.map(function (o) { return '<li>' + e(o.title) + (o.cost ? ' <span class="faint">(최대 ' + W.wonFull(o.cost) + ')</span>' : '') + '</li>'; }).join('') + '</ul>' : '<p style="margin:6px 0 0;font-size:13px">고르지 않음</p>') +
+        '<table style="margin-top:12px"><tbody>' +
+        '<tr><th>매출</th><td class="r"><b>' + wk.sales.toLocaleString('ko-KR') + '원</b></td></tr>' +
+        '<tr><th>손님 · 배달</th><td class="r">' + wk.customers + '명 · ' + wk.delivery + '건</td></tr>' +
+        '<tr><th>1명이 쓴 돈</th><td class="r">' + Math.round(wk.sales / wk.customers).toLocaleString('ko-KR') + '원</td></tr>' +
+        '<tr><th>영업일</th><td class="r">' + wk.days + '일</td></tr>' +
+        '<tr><th>나간 서비스</th><td class="r"><b>' + wk.served + '개</b></td></tr>' +
+        '<tr><th>버린 재료</th><td class="r">' + e(wk.wasted || '없음') + '</td></tr>' +
+        '<tr><th>올린 것</th><td class="r">글 ' + wk.posts + ' · 릴스 ' + wk.reels + '</td></tr>' +
+        '<tr><th>특이사항</th><td class="r">' + (fl.join(', ') || '없음') + '</td></tr></tbody></table>' +
+        '<div class="result">' + (jd ? '<span class="j ' + jd + '">' + W.JUDGE[jd] + '</span>' : '<span class="faint" style="font-size:16px">예상은 기록 2주부터</span>') + '</div>' +
+        (f ? '<div class="faint">예상 ' + W.won(f.lo) + ' ~ ' + W.won(f.hi) + ' · 실제 ' + W.won(wk.sales) + '</div>' : '') +
+        '<div class="memo">' + e(wk.memo) + '</div>';
+    } else {
+      document.getElementById('sun-h').textContent = dlabel(nx.start, 6) + ' 입력 예정';
+      var tot = P.WEEKS.reduce(function (s, w) { return s + w.served; }, 0), spent = 0, zero = 0;
+      P.WEEKS.forEach(function (w, i) { var q = simPlan(i, w.pick); spent += q.sum.cost; zero += q.sum.sel.filter(function (o) { return !o.cost; }).length; });
+      sun.innerHTML = '<p class="muted" style="margin:14px 0 0;line-height:1.7">이번 주는 아직 끝나지 않았어요. 일요일 저녁에 매출, 손님 수, 배달 주문, 나간 서비스 개수를 적으면 다음 주 시안이 바로 나옵니다.</p>' +
+        '<p class="faint" style="line-height:1.6">8주 동안 나간 서비스 ' + tot + '개. 고른 시안 중 0원(버려질 재료)이 ' + zero + '번, 돈 드는 시안의 최대 손해를 다 더하면 ' + W.wonFull(spent) + '입니다(실제로 나간 돈은 이보다 적거나 같아요).</p>';
+    }
+    renderChart(); renderCmp(P.WEEKS.slice(0, step));
+  }
+  document.getElementById('ptabs').addEventListener('click', function (ev) {
+    var t = ev.target.closest('button[data-p]'); if (!t) return;
+    P = SIMD.PERSONAS.filter(function (x) { return x.id === t.dataset.p; })[0]; step = P.WEEKS.length;
+    renderPersona(); renderSim();
+  });
+  document.getElementById('stepper').addEventListener('click', function (ev) {
+    var t = ev.target.closest('button'); if (!t) return;
+    if (t.dataset.k != null) step = +t.dataset.k;
+    if (t.dataset.mv) step = Math.min(P.WEEKS.length, Math.max(0, step + (+t.dataset.mv)));
+    renderSim();
+  });
+  document.getElementById('mon').addEventListener('change', function (ev) {
+    var c = ev.target.closest('[data-opt]'); if (!c) return;
+    chosen[P.id + ':' + step] = Array.prototype.map.call(document.querySelectorAll('#mon [data-opt]:checked'), function (x) { return x.dataset.opt; });
+    var y = window.scrollY; renderSim(); window.scrollTo(0, y);
+  });
+  function renderChart() {
+    var n = P.WEEKS.length + 1, vals = P.WEEKS.map(function (w) { return w.sales; });
+    for (var q = 2; q < n; q++) { var ff = W.forecast(P.WEEKS.slice(0, q), nxt(q).days); if (ff) vals.push(ff.hi, ff.lo); }
+    var min = Math.floor(Math.min.apply(null, vals) / 500000) * 500000 - 500000, max = Math.ceil(Math.max.apply(null, vals) / 500000) * 500000;
+    var Wd = 720, H = 260, pad = 34, bw = (Wd - pad * 2) / n;
+    var y = function (v) { return H - 48 - (v - min) / (max - min) * (H - 68); };
+    var s = '<svg viewBox="0 0 ' + Wd + ' ' + H + '" role="img" aria-label="주별 실제 매출, 예상 범위, 나간 서비스">';
+    for (var g = min; g <= max; g += 1000000) s += '<line x1="' + pad + '" x2="' + (Wd - 6) + '" y1="' + y(g) + '" y2="' + y(g) + '" stroke="rgba(255,255,255,.07)"/><text x="' + (pad - 4) + '" y="' + (y(g) + 4) + '" fill="rgba(255,255,255,.4)" font-size="10" text-anchor="end">' + g / 10000 + '</text>';
+    for (var k = 0; k < n; k++) {
+      var x = pad + k * bw, wk = P.WEEKS[k], nx = nxt(k), f = W.forecast(P.WEEKS.slice(0, k), nx.days), cx = x + bw / 2;
+      if (k === step) s += '<rect x="' + (x + 2) + '" y="4" width="' + (bw - 4) + '" height="' + (H - 8) + '" fill="rgba(0,210,255,.06)" rx="6"/>';
+      if (f) s += '<rect x="' + (x + bw * .15) + '" y="' + y(f.hi) + '" width="' + bw * .7 + '" height="' + Math.max(2, y(f.lo) - y(f.hi)) + '" fill="rgba(164,244,253,.18)" stroke="rgba(164,244,253,.5)"' + (wk ? '' : ' stroke-dasharray="4 3"') + ' rx="3"/>';
+      if (wk) {
+        var grp = wk.flags.group || wk.flags.event, c = simPlan(k, wk.pick).sum.cost;
+        s += '<circle cx="' + cx + '" cy="' + y(wk.sales) + '" r="6" fill="' + (grp ? 'rgba(255,255,255,.45)' : '#00d2ff') + '"/>';
+        s += '<text x="' + cx + '" y="' + (y(wk.sales) - 10) + '" fill="#fff" font-size="10" text-anchor="middle">' + Math.round(wk.sales / 10000) + '</text>';
+        s += '<text x="' + cx + '" y="' + (H - 32) + '" fill="' + (wk.served ? 'rgba(164,244,253,.9)' : 'rgba(255,255,255,.35)') + '" font-size="10" text-anchor="middle">서비스 ' + wk.served + '</text>';
+        s += '<text x="' + cx + '" y="' + (H - 20) + '" fill="rgba(255,255,255,.45)" font-size="9" text-anchor="middle">' + (c ? '−' + (c / 10000).toFixed(1) + '만' : '0원') + '</text>';
+      }
+      s += '<text x="' + cx + '" y="' + (H - 5) + '" fill="rgba(255,255,255,.6)" font-size="11" text-anchor="middle">' + (wk ? (k + 1) + '주' : '이번 주') + '</text>';
+    }
+    document.getElementById('chart').innerHTML = s + '<text x="4" y="12" fill="rgba(255,255,255,.4)" font-size="10">만 원</text></svg>';
+  }
+  function renderCmp(hist) {
+    var c = W.compare(hist), el = document.getElementById('cmp');
+    if (!c.ready) { el.innerHTML = '<p class="faint" style="margin:0">「서비스를 낸 주 / 안 낸 주」 비교는 각각 2주 이상 쌓이면 보여 드려요(지금 낸 주 ' + c.yes + ' · 안 낸 주 ' + c.no + ').</p>'; return; }
+    el.innerHTML = '<h3 style="margin:0;font-size:15px">기록으로 본 「서비스를 낸 주 / 안 낸 주」 하루 매출</h3><div class="cmp"><div><span class="faint">낸 주 (' + c.yes + '주)</span><b>' + W.won(c.yesPd) + '</b></div><div><span class="faint">안 낸 주 (' + c.no + '주)</span><b>' + W.won(c.noPd) + '</b></div></div>' +
+      '<p class="faint" style="margin:10px 0 0;line-height:1.6">차이 ' + W.pct(c.diff) + '. 주 수가 적고 날씨·휴무·홍보 같은 다른 이유가 섞여 있어, 서비스 때문이라고 단정할 수 없습니다. 단체·행사 주는 뺐습니다.</p>';
+  }
+
+  /* ---------- 내 가게에서 쓰기 ---------- */
+  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function lastMonday() { var d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7) - 7); return iso(d); }
+  function hist() { return (SSG.get('weekly') || []).slice().sort(function (a, b) { return a.start < b.start ? -1 : 1; }); }
+  function demoFor(m) { return SIMD.PERSONAS.filter(function (x) { return x.persona.industry === m.industry; })[0] || SIMD.PERSONAS[0]; }
+  function items(m) { return SSG.get('inv_items') || demoFor(m).ITEMS.map(function (x) { return Object.assign({}, x); }); }
+  function postsIn(start) {
+    var p = start.split('-').map(Number), s = new Date(p[0], p[1] - 1, p[2]), en = new Date(p[0], p[1] - 1, p[2] + 7);
+    return SSG.posts().filter(function (x) { var q = String(x.date).split('/').map(Number); var d = new Date(s.getFullYear(), q[0] - 1, q[1]); return d >= s && d < en; }).length;
+  }
+  function gate(title, body, btns) { return '<div class="gate glass">' + SSG.SYM.replace('width="28" height="28"', 'class="sym"') + '<h2>' + title + '</h2><p>' + body + '</p><div class="row">' + btns + '</div></div>'; }
+
+  /* 화면설계서 v0.3 흐름: ① 지난주 매출 → ② 남은 재고(EV_STOCK_01 시작 → 02 직접 입력 / 03 사진 판독 확인) → ③ 서비스 시안(EV_PLAN_01) → ④ 알리기(EV_NOTICE_01) */
+  var livePick = null, liveStep = null, liveErr = '', livePhotos = [], readTimer = null;   // livePhotos: 이 브라우저 안에서만 보는 미리보기 [{name,url}]
+  var CAM = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-3px"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+  var STEPS = [['sales', '지난주 매출'], ['stock', '남은 재고'], ['plan', '서비스 시안'], ['notice', '알리기']];
+  function today0() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function expFromDays(days) { if (!days || days > 60) return ''; var d = today0(); d.setDate(d.getDate() + days - 1); return (d.getMonth() + 1) + '/' + d.getDate(); }
+  /* 사용 기한 → 오늘 포함 남은 날. 빈칸 = 오래감(99). 읽을 수 없으면 null */
+  function expDays(s) {
+    s = String(s || '').trim(); if (!s) return 99;
+    var m = s.match(/^(?:(\d{4})[-./])?(\d{1,2})\s*[\/.\-월]\s*(\d{1,2})\s*일?$/); if (!m) return null;
+    var t = today0(), y = m[1] ? +m[1] : t.getFullYear(), d = new Date(y, +m[2] - 1, +m[3]);
+    if (d.getMonth() !== +m[2] - 1) return null;
+    if (!m[1] && d < t && (t - d) / 864e5 > 180) d.setFullYear(y + 1);   // 12월에 1/5 → 내년
+    return Math.max(1, Math.round((d - t) / 864e5) + 1);
+  }
+  function invView(INV, it) { var v = INV[it.id] || {}; return { left: v.left != null ? v.left : '', unit: v.unit || it.unit || '개', exp: v.exp != null ? v.exp : expFromDays(v.days) }; }
+  function stepsHtml(cur) {
+    var ix = STEPS.map(function (s) { return s[0]; }).indexOf(cur === 'direct' || cur === 'photo' || cur === 'reading' ? 'stock' : cur);
+    return '<ol class="lsteps" aria-label="진행 단계">' + STEPS.map(function (s, i) {
+      return '<li' + (i === ix ? ' aria-current="step"' : '') + (i < ix ? ' class="done"' : '') + '><button type="button" data-go="' + s[0] + '"' + (i > ix ? ' disabled' : '') + '><i>' + (i < ix ? '✓' : i + 1) + '</i>' + s[1] + '</button></li>';
+    }).join('') + '</ol>';
+  }
+
+  function renderLive() {
+    var el = document.getElementById('live'), m = SSG.member();
+    clearTimeout(readTimer);
+    if (!m) { el.innerHTML = gate('가입하면 내 가게로 쓸 수 있어요', '가입은 무료예요. 「이번 주 서비스」는 라이트·기본 플랜에서 열립니다. 시뮬레이션은 누구나 볼 수 있어요.', '<a class="btn" href="signup.html">무료로 가입</a><a class="btn ghost" href="login.html">로그인</a>'); return; }
+    if (!SSG.isPaid()) {
+      el.innerHTML = gate('라이트·기본 플랜에서 열려요', '무료 플랜은 상권 보고서 열람만 됩니다. 라이트(월 4,900원)부터 매주 매출·재고로 손님 서비스 시안을 받고, 알리는 글까지 바로 만들 수 있어요.', '<a class="btn" href="plans.html">요금제 보기</a><button type="button" class="btn ghost" id="see-sim">시뮬레이션 보기</button>');
+      document.getElementById('see-sim').addEventListener('click', function () { select('sim'); }); return;
+    }
+    var D = demoFor(m), H = hist(), last = H[H.length - 1], start = lastMonday(), ex = H.filter(function (w) { return w.start === start; })[0];
+    var IT = items(m), INV = SSG.get('inv_now') || {}, NOW = SSG.get('week_now') || { days: 6, holiday: false };
+    if (!liveStep) liveStep = !ex ? 'sales' : !Object.keys(INV).length ? 'stock' : 'plan';
+    var body = '', err = liveErr; liveErr = '';
+    var opt = function (sel) { return [7, 6, 5, 4, 3, 2, 1].map(function (d) { return '<option' + (d == sel ? ' selected' : '') + '>' + d + '</option>'; }).join(''); };
+    var errHtml = err ? '<p class="notice warn" role="alert" style="margin:0">' + e(err) + '</p>' : '';
+
+    if (liveStep === 'sales') {
+      var pre = ex || { sales: last ? last.sales : '', customers: last ? last.customers : '', delivery: last ? last.delivery : '', days: last ? last.days : 6, posts: postsIn(start), reels: 0, served: 0, flags: {} };
+      body = '<form class="card glass form lcard" id="wf" novalidate>' +
+        '<h2 class="lh">지난주 장사를 적어 주세요</h2><p class="faint" style="margin:0">' + range(start) + ' · 지난주 값이 미리 들어가 있어요. 바뀐 것만 고치면 됩니다. 카드·배달앱 매출 자동 불러오기는 준비 중입니다.</p>' +
+        '<div class="grid2"><div class="field"><label for="w-sales">매출 (원)</label><input id="w-sales" type="number" inputmode="numeric" min="0" step="10000" value="' + e(pre.sales) + '" placeholder="예: 4800000"><div class="err">매출을 숫자로 적어 주세요.</div></div>' +
+        '<div class="field"><label for="w-cust">손님 수 <span class="opt">선택</span></label><input id="w-cust" type="number" min="0" value="' + e(pre.customers || '') + '" placeholder="영수증 건수"></div></div>' +
+        '<div class="grid2"><div class="field"><label for="w-deliv">배달 주문 <span class="opt">선택</span></label><input id="w-deliv" type="number" min="0" value="' + e(pre.delivery || '') + '"></div>' +
+        '<div class="field"><label for="w-days">영업일</label><select id="w-days">' + opt(pre.days) + '</select></div></div>' +
+        '<div class="grid2"><div class="field"><label for="w-served">나간 서비스 (개)</label><input id="w-served" type="number" min="0" value="' + e(pre.served || 0) + '"></div>' +
+        '<div class="field"><label for="w-fixed">한 주 고정비 (원) <span class="opt">선택</span></label><input id="w-fixed" type="number" min="0" step="10000" value="' + e(SSG.get('fixed_week') || '') + '" placeholder="임대료·인건비·공과금 등 ÷ 4"></div></div>' +
+        '<p class="faint" style="margin:-4px 0 0;font-size:12px">고정비를 적으면 예상 순이익과 손해 한도가 내 가게 기준으로 나와요. 안 적으면 업종 평균 영업이익률(' + (W.ind(m.industry).opRate * 100).toFixed(1) + '%)로 어림합니다.</p>' +
+        '<div class="field"><label>특이사항</label><div class="flagset"><label class="check"><input type="checkbox" id="f-rain"' + (pre.flags.rain ? ' checked' : '') + '>비·눈 많이 온 날</label><label class="check"><input type="checkbox" id="f-group"' + (pre.flags.group ? ' checked' : '') + '>단체 예약·행사</label><label class="check"><input type="checkbox" id="f-hol"' + (pre.flags.holiday ? ' checked' : '') + '>쉬는 날 있었음</label></div></div>' +
+        '<div class="grid2"><div class="field"><label for="n-days">이번 주 영업일</label><select id="n-days">' + opt(NOW.days) + '</select></div><div class="field"><label>&nbsp;</label><label class="check"><input type="checkbox" id="n-hol"' + (NOW.holiday ? ' checked' : '') + '>이번 주 쉬는 날 있음</label></div></div>' +
+        '<div class="lbtns"><button class="btn" type="submit">다음: 남은 재고</button><a class="btn ghost" href="app.html">← 내 가게</a></div>' +
+        '<div class="lbtns sm"><button type="button" class="btn ghost sm" id="w-demo">예시 기록 넣기(' + e(D.persona.store) + ' 8주)</button><button type="button" class="btn ghost sm" id="w-clear">기록 지우기</button></div></form>';
+    }
+
+    else if (liveStep === 'stock') {   // EV_STOCK_01 재고 입력 시작
+      body = '<div class="card glass lcard"><h2 class="lh">남은 재고 알려 주기</h2><p class="muted" style="margin:0">직접 적거나, 재고표·메모 사진을 올려 채울 수 있습니다.</p>' + errHtml +
+        '<div class="lbtns"><button type="button" class="btn" data-go="direct">직접 입력</button></div>' +
+        '<div class="card photo"><b>사진으로 채우기</b><p class="faint" style="margin:0;font-size:13px">재고표·손 메모·진열대를 찍으면 AI(GPT)가 품목·수량·사용 기한을 읽어 표를 채워요. 사진 3장까지, JPG·PNG.</p>' +
+        '<div class="lbtns"><label class="btn ghost" for="ph-cam">' + CAM + ' 사진 찍기</label><input id="ph-cam" class="vh" type="file" accept="image/jpeg,image/png" capture="environment">' +
+        '<label class="btn ghost" for="ph">앨범에서 고르기</label><input id="ph" class="vh" type="file" accept="image/jpeg,image/png" multiple></div>' +
+        (livePhotos.length ? '<div class="thumbs">' + livePhotos.map(function (ph, i) { return '<figure><img src="' + ph.url + '" alt="' + e(ph.name) + '"><button type="button" class="x" data-rm="' + i + '" aria-label="' + e(ph.name) + ' 빼기">×</button></figure>'; }).join('') + '<span class="faint">' + livePhotos.length + ' / 3장</span></div>' : '') +
+        '<div class="lbtns"><button type="button" class="btn" id="ph-read"' + (livePhotos.length ? '' : ' disabled') + '>읽기</button></div>' +
+        '<p class="faint" style="margin:0;font-size:13px;line-height:1.6">손님 전화번호나 카드 정보가 보이지 않게 찍어 주세요. 사진은 글자를 읽기 위해 외부 AI(OpenAI)로 보내며, 이 사이트에는 저장하지 않습니다.</p>' +
+        '<p class="faint" style="margin:0;font-size:12px">이 시안에서는 사진을 밖으로 보내지 않고(미리보기만 이 브라우저 안에서), 예시 판독 결과를 보여 줍니다. 사진을 읽지 못하거나 하루 판독 횟수를 넘으면 직접 입력으로 안내합니다.</p></div>' +
+        '<div class="lbtns"><button type="button" class="btn ghost sm" data-go="sales">← 지난주 매출</button>' + (Object.keys(INV).length ? '<button type="button" class="btn ghost sm" data-go="plan">저장된 재고로 시안 보기 →</button>' : '') + '</div></div>';
+    }
+
+    else if (liveStep === 'reading') {   // 사진 → AI(GPT) 판독 중
+      body = '<div class="card glass lcard"><h2 class="lh">AI가 사진을 읽고 있어요</h2><p class="muted" style="margin:0">보통 몇 초 걸려요. 다 읽으면 확인 화면으로 넘어갑니다.</p>' +
+        '<div class="thumbs reading">' + livePhotos.map(function (ph) { return '<figure><img src="' + ph.url + '" alt="' + e(ph.name) + '"><i class="scan" aria-hidden="true"></i></figure>'; }).join('') + '</div>' +
+        '<ol class="rsteps" id="rsteps"><li>사진 받기 · ' + livePhotos.length + '장</li><li>AI(GPT)가 글자·숫자 읽기</li><li>품목 · 수량 · 단위 · 사용 기한으로 정리</li><li>흐린 칸 표시</li></ol>' +
+        '<p class="faint" style="margin:0;font-size:12px">시안: 실제로 보내지 않고 예시 결과를 만듭니다. 실제 서비스에서는 사진을 OpenAI로 보내 읽고, 사진은 저장하지 않습니다.</p>' +
+        '<div class="lbtns"><button type="button" class="btn ghost" data-go="stock">취소</button></div></div>';
+    }
+
+    else if (liveStep === 'direct' || liveStep === 'photo') {   // EV_STOCK_02 직접 입력 / EV_STOCK_03 사진 판독 결과 확인
+      var photo = liveStep === 'photo', rows;
+      if (photo) {   // 예시 판독: 업종 예시 가게의 이번 주 재고, 하나는 흐려서 빈칸
+        rows = D.ITEMS.map(function (it, i) { var v = D.THIS_WEEK.inv[it.id] || {}; return { id: it.id, name: it.name, left: i === 1 ? '' : v.left, unit: it.unit || '개', exp: expFromDays(v.days), unsure: i === 1 }; });
+      } else rows = IT.map(function (it) { var v = invView(INV, it); return { id: it.id, name: it.name, left: v.left, unit: v.unit, exp: v.exp }; });
+      rows = rows.concat([{}, {}]);
+      var srcIt = photo ? D.ITEMS : IT;
+      body = '<form class="card glass lcard" id="sf" novalidate>' +
+        (photo ? '<h2 class="lh">사진에서 읽은 재고를 확인해 주세요</h2><p class="muted" style="margin:0">흐린 칸은 비워 두었어요. 값을 고친 뒤 저장해 주세요.</p>' +
+          (livePhotos.length ? '<div class="thumbs sm">' + livePhotos.map(function (ph) { return '<figure><img src="' + ph.url + '" alt="' + e(ph.name) + '"></figure>'; }).join('') + '<span class="faint">읽은 사진 ' + livePhotos.length + '장 · 저장하면 지워져요</span></div>' : '') +
+          '<div class="field" style="max-width:260px"><label for="ph-kind">사진 종류 (AI가 본 것)</label><select id="ph-kind"><option>손으로 쓴 메모</option><option>화면·출력물</option><option>진열대</option></select></div>' +
+          '<p class="notice" style="margin:0">예시 결과입니다(' + e(D.persona.store) + ' 재고). AI 실제 호출은 시험 예정이에요.</p>'
+          : '<h2 class="lh">남은 재고를 적어 주세요</h2><p class="muted" style="margin:0">저장 버튼을 누르기 전에는 아무것도 저장되지 않습니다.</p>') + errHtml +
+        '<table class="invt"><thead><tr><th>품목</th><th>남은 수량</th><th>단위</th><th>사용 기한</th></tr></thead><tbody>' +
+        rows.map(function (r, i) {
+          return '<tr data-id="' + e(r.id || '') + '"><td><input aria-label="품목" data-f="name" value="' + e(r.name || '') + '" placeholder="' + (r.name == null ? '품목 추가' : '') + '"></td>' +
+            '<td><input aria-label="남은 수량" data-f="left" inputmode="decimal" value="' + e(r.left == null ? '' : r.left) + '"' + (r.unsure ? ' class="unsure"' : '') + '>' + (r.unsure ? '<span class="chk">확인 필요 · 숫자가 흐림</span>' : '') + '</td>' +
+            '<td><input aria-label="단위" data-f="unit" value="' + e(r.unit || '') + '" placeholder="개"></td>' +
+            '<td><input aria-label="사용 기한" data-f="exp" value="' + e(r.exp || '') + '" placeholder="예: 12/5"></td></tr>';
+        }).join('') + '</tbody></table>' +
+        '<p class="faint" style="margin:0;font-size:13px">필요 없는 줄은 품목 이름과 수량을 지우면 저장되지 않습니다. 사용 기한이 없으면 비워 두세요(오래가는 재료).</p>' +
+        '<details class="stock"><summary>원가·평소 사용량 (처음 한 번만)</summary><p class="faint" style="margin:6px 0;font-size:12px">시안의 손해·본전 계산에 써요. 새로 넣은 품목은 저장한 뒤 여기서 채워 주세요.</p><table class="invt"><thead><tr><th>품목</th><th>1인분 원가 (원)</th><th>평소 한 주 사용량</th></tr></thead><tbody>' +
+        srcIt.map(function (it) { return '<tr data-id="' + e(it.id) + '"><td>' + e(it.name) + '</td><td><input aria-label="' + e(it.name) + ' 1인분 원가" type="number" data-f="cost" value="' + e(it.cost) + '"></td><td><input aria-label="' + e(it.name) + ' 평소 한 주 사용량" type="number" data-f="weekUse" value="' + e(it.weekUse) + '"></td></tr>'; }).join('') +
+        '</tbody></table></details>' +
+        '<div class="lbtns"><button class="btn" type="submit">확인하고 저장</button><button type="button" class="btn ghost" data-go="stock">취소</button></div></form>';
+    }
+
+    else {   // plan / notice
+      body = '<div class="card glass lcard" id="pc"><div class="tl-h"><span class="tag free">이번 주</span><b>' + e(m.store) + ' · ' + (liveStep === 'plan' ? '서비스 시안 · 골라 주세요' : '고른 시안 알리기 · 이번 주 할 일') + '</b></div><div id="live-plan"></div>' +
+        '<div class="lbtns">' + (liveStep === 'plan' ? '<button type="button" class="btn" data-go="notice">고른 시안 알리기 →</button><button type="button" class="btn ghost" data-go="stock">← 재고 고치기</button>'
+          : '<button type="button" class="btn ghost" data-go="plan">← 시안 다시 고르기</button><a class="btn ghost" href="app.html">내 가게로</a>') + '</div></div>' +
+        '<section class="card glass" style="margin-top:16px"><h3 style="margin:0;font-size:15px">지금까지 기록</h3><div id="live-hist"></div></section>';
+    }
+    el.innerHTML = stepsHtml(liveStep) + body;
+
+    el.querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { liveStep = b.dataset.go; renderLive(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }); });
+
+    if (liveStep === 'sales') {
+      document.getElementById('wf').addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var sv = +document.getElementById('w-sales').value, fd = document.getElementById('w-sales').closest('.field');
+        fd.classList.toggle('bad', !(sv > 0)); if (!(sv > 0)) { document.getElementById('w-sales').focus(); return; }
+        var g = function (id) { return +document.getElementById(id).value || 0; };
+        var old = ex || {};
+        var rec = { start: start, sales: sv, customers: g('w-cust'), delivery: g('w-deliv'), days: g('w-days'), served: g('w-served'), posts: old.posts != null ? old.posts : postsIn(start), reels: old.reels || 0,
+          flags: { rain: document.getElementById('f-rain').checked, group: document.getElementById('f-group').checked, holiday: document.getElementById('f-hol').checked } };
+        SSG.set('weekly', hist().filter(function (w) { return w.start !== start; }).concat([rec]));
+        SSG.set('fixed_week', g('w-fixed') || ''); SSG.set('week_now', { days: g('n-days'), holiday: document.getElementById('n-hol').checked });
+        livePick = null; liveStep = 'stock'; renderLive();
+      });
+      document.getElementById('w-demo').addEventListener('click', function () {
+        var p = start.split('-').map(Number);
+        SSG.set('weekly', D.WEEKS.map(function (w, i) { var d = new Date(p[0], p[1] - 1, p[2] - 7 * (D.WEEKS.length - 1 - i));
+          return { start: iso(d), sales: w.sales, customers: w.customers, delivery: w.delivery, days: w.days, served: w.served, posts: w.posts, reels: w.reels, flags: w.flags }; }));
+        var inv = {}; Object.keys(D.THIS_WEEK.inv).forEach(function (k) { var v = D.THIS_WEEK.inv[k]; inv[k] = { left: v.left, days: v.days, unit: '개', exp: expFromDays(v.days) }; });
+        SSG.set('inv_items', D.ITEMS); SSG.set('inv_now', inv); SSG.set('fixed_week', D.fixedWeek); SSG.set('week_now', { days: 6, holiday: false }); livePick = null; liveStep = 'plan'; renderLive();
+      });
+      document.getElementById('w-clear').addEventListener('click', function () { SSG.set('weekly', []); SSG.set('inv_now', {}); SSG.set('inv_items', null); SSG.set('week_now', null); livePick = null; liveStep = 'sales'; renderLive(); });
+    }
+
+    if (liveStep === 'stock') {
+      var addPh = function (ev) {
+        var f = Array.prototype.slice.call(ev.target.files || []);
+        if (f.some(function (x) { return !/^image\/(jpeg|png)$/.test(x.type); })) { liveErr = 'JPG·PNG 사진만 읽을 수 있어요. 직접 입력으로 적어 주셔도 됩니다.'; renderLive(); return; }
+        if (livePhotos.length + f.length > 3) { liveErr = '사진은 3장까지 올릴 수 있어요. 3장만 남겼어요.'; }
+        f.slice(0, 3 - livePhotos.length).forEach(function (x) { livePhotos.push({ name: x.name, url: URL.createObjectURL(x) }); });
+        renderLive();
+      };
+      document.getElementById('ph').addEventListener('change', addPh);
+      document.getElementById('ph-cam').addEventListener('change', addPh);
+      el.querySelectorAll('[data-rm]').forEach(function (b) { b.addEventListener('click', function () { var x = livePhotos.splice(+b.dataset.rm, 1)[0]; URL.revokeObjectURL(x.url); renderLive(); }); });
+      document.getElementById('ph-read').addEventListener('click', function () {
+        if (!livePhotos.length) { liveErr = '읽을 사진을 골라 주세요. 사진이 없으면 「직접 입력」으로 적어 주세요.'; renderLive(); return; }
+        liveStep = 'reading'; renderLive();
+      });
+    }
+
+    if (liveStep === 'reading') {
+      var li = document.querySelectorAll('#rsteps li'), k = 0;
+      var tick = function () { if (k > 0) li[k - 1].className = 'ok'; if (k < li.length) { li[k].className = 'now'; k++; readTimer = setTimeout(tick, 700); } else readTimer = setTimeout(function () { liveStep = 'photo'; renderLive(); }, 400); };
+      tick();
+    }
+
+    if (liveStep === 'direct' || liveStep === 'photo') {
+      document.getElementById('sf').addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var base = (liveStep === 'photo' ? D.ITEMS : IT), byId = {}, cost = {};
+        base.forEach(function (it) { byId[it.id] = it; });
+        document.querySelectorAll('#sf details.stock tbody tr').forEach(function (tr) { cost[tr.dataset.id] = { cost: tr.querySelector('[data-f=cost]').value, weekUse: tr.querySelector('[data-f=weekUse]').value }; });
+        var its = [], inv = {}, problem = null, firstBad = null;
+        document.querySelectorAll('#sf > table.invt tbody tr').forEach(function (tr, i) {
+          var g = function (f) { return tr.querySelector('[data-f=' + f + ']'); }, name = g('name').value.trim(), q = g('left').value.trim().replace(/,/g, ''), ex2 = g('exp').value.trim();
+          [g('left'), g('exp')].forEach(function (x) { x.classList.remove('badin'); });
+          if (!name && !q) return;   // 빈 줄은 저장 안 함
+          var fail = function (inp, msg) { inp.classList.add('badin'); if (!problem) { problem = msg; firstBad = inp; } };
+          if (!name) return fail(g('name'), (i + 1) + '번째 줄: 품목 이름을 적어 주세요.');
+          if (q === '' || !/^\d+(\.\d+)?$/.test(q)) return fail(g('left'), name + ': 남은 수량을 숫자로 적어 주세요.');
+          var dd = expDays(ex2); if (dd == null) return fail(g('exp'), name + ': 사용 기한은 「12/5」처럼 적어 주세요.');
+          var id = tr.dataset.id || ('u' + Date.now().toString(36) + i), src = byId[id] || {}, c = cost[id] || {};
+          its.push({ id: id, name: name, cost: c.cost !== undefined ? +c.cost || 0 : (src.cost || 0), weekUse: c.weekUse !== undefined ? +c.weekUse || 0 : (src.weekUse || 0), gift: src.gift, unit: g('unit').value.trim() || '개' });
+          inv[id] = { left: +q, days: dd, unit: g('unit').value.trim() || '개', exp: ex2 };
+        });
+        if (problem) { var pe = document.querySelector('#sf .notice.warn'); if (pe) pe.remove(); document.querySelector('#sf .invt').insertAdjacentHTML('beforebegin', '<p class="notice warn" role="alert" style="margin:0">' + e(problem) + ' 저장하지 않았어요.</p>'); firstBad.focus(); return; }
+        if (!its.length) { liveErr = '저장할 품목이 없어요. 한 줄 이상 적어 주세요.'; renderLive(); return; }
+        SSG.set('inv_items', its); SSG.set('inv_now', inv); livePhotos.forEach(function (x) { URL.revokeObjectURL(x.url); }); livePhotos = []; livePick = null; liveStep = 'plan'; renderLive();
+      });
+    }
+
+    if (liveStep === 'plan' || liveStep === 'notice') {
+      var draw = function () {
+        var H2 = hist(), inv2 = {};
+        Object.keys(INV).forEach(function (k) { var v = INV[k]; inv2[k] = { left: v.left, days: v.exp ? (expDays(v.exp) || v.days || 99) : (v.days || 99) }; });
+        var p = W.plan(H2, IT, inv2, { member: m, paid: true, days: NOW.days || 6, holiday: !!NOW.holiday, fixedWeek: +SSG.get('fixed_week') || 0, pick: livePick });
+        document.getElementById('live-plan').innerHTML = liveStep === 'plan' ? monPlan(p) : '<p class="muted" style="margin:12px 0 14px">고른 시안 ' + p.sum.sel.length + '개 · ' + (p.sum.sel.map(function (o) { return e(o.title); }).join(' / ') || '서비스 없이 가요') + '</p>' + actsHtml(p, null, true);
+        document.getElementById('live-hist').innerHTML = H2.length ? '<table><thead><tr><th>주</th><th class="r">매출</th><th class="r">손님</th><th class="r">배달</th><th class="r">서비스</th></tr></thead><tbody>' +
+          H2.slice().reverse().map(function (w) { return '<tr><td>' + range(w.start) + (w.flags.group || w.flags.event ? ' <span class="tag lock">단체</span>' : '') + '</td><td class="r">' + W.won(w.sales) + '</td><td class="r">' + (w.customers || '–') + '</td><td class="r">' + (w.delivery || '–') + '</td><td class="r">' + (w.served || 0) + '</td></tr>'; }).join('') + '</tbody></table>' : '<p class="faint">아직 없어요.</p>';
+      };
+      draw();
+      var lp = document.getElementById('live-plan');
+      lp.addEventListener('click', function (ev) {
+        var b = ev.target.closest('[data-copy]'); if (!b) return;
+        try { navigator.clipboard.writeText(b.dataset.copy).then(function () { b.textContent = '복사했어요'; }, function () { b.textContent = '복사 안 됨'; }); } catch (x) { b.textContent = '복사 안 됨'; }
+      });
+      lp.addEventListener('change', function (ev) {
+        if (!ev.target.closest('[data-opt]')) return;
+        livePick = Array.prototype.map.call(lp.querySelectorAll('[data-opt]:checked'), function (x) { return x.dataset.opt; }); draw();
+      });
+    }
+  }
+  /* EV_PLAN_01: 예상 매출·지난주 판단 + 합계 + 시안 (할 일은 다음 화면) */
+  function monPlan(p) { var h = monHtml(p, null, true); return h.slice(0, h.indexOf('<h3 style="margin:22px 0 10px')); }
+
+  function select(which) {
+    ['sim', 'live'].forEach(function (k) { document.getElementById('t-' + k).setAttribute('aria-selected', k === which); document.getElementById('p-' + k).hidden = k !== which; });
+    if (which === 'live') renderLive();
+    try { history.replaceState(null, '', which === 'live' ? '#live' : '#sim'); } catch (x) {}
+  }
+  document.getElementById('t-sim').addEventListener('click', function () { select('sim'); });
+  document.getElementById('t-live').addEventListener('click', function () { select('live'); });
+  renderPersona(); renderSim();
+  if (location.hash === '#live') select('live');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+{
+ "video_id": "RNm82-sjiys",
+ "title": "국밥집 사장님 챌린지 도전",
+ "summary": "어두운 벽 앞에서 후드를 쓴 댄서가 크게 등장해 전신으로 춤추고, 위 띠 제목·가운데 두 줄 가사·아래 댓글 카드를 보여 주는 형식",
+ "same": [
+  "위 검정 띠의 노랑+흰 두 줄 제목",
+  "어두운 회색 벽, 옆에서 비치는 빛",
+  "후드를 쓰고 첫 순간 크게 등장",
+  "가운데 작은 노랑·흰 두 줄 자막",
+  "아래 어두운 카드 상자"
+ ],
+ "different": [
+  "점프 대신 두 팔을 크게 펼치며 등장(안전)",
+  "다른 사람 댓글 대신 가게 정보 카드"
+ ],
+ "people": [
+  {
+   "role": "춤추는 사람(사장님)",
+   "count": "1명",
+   "need": "필수"
+  },
+  {
+   "role": "촬영 담당",
+   "count": "1명",
+   "need": "필수"
+  }
+ ],
+ "backgrounds": [
+  {
+   "name": "어두운 회색 벽",
+   "condition": "무늬가 없고 바닥이 보임",
+   "alternative": "영업 후 셔터 앞",
+   "shots": "촬영 1"
+  }
+ ],
+ "props": [
+  "옆에서 비출 조명 1개",
+  "원본을 틀어 둘 두 번째 화면"
+ ],
+ "wardrobe": "후드 집업, 통 넓은 바지, 흰 운동화, 필요하면 마스크",
+ "prepare": [
+  "원본을 보며 10분 연습",
+  "촬영할 때 원곡을 다른 기기로 틀기",
+  "조명을 벽 왼쪽 45도에 놓아 그림자 만들기"
+ ],
+ "shots": [
+  {
+   "id": "C1",
+   "title": "등장부터 끝까지 한 번에",
+   "type": "video",
+   "length_sec": 22,
+   "place": "어두운 벽",
+   "people": "사장님",
+   "camera": {
+    "position": "정면",
+    "height": "허리 높이",
+    "distance": "약 2.5m",
+    "mount": "삼각대 고정"
+   },
+   "layout": [
+    {
+     "label": "위 검정 띠(편집)",
+     "x": 0,
+     "y": 0,
+     "w": 100,
+     "h": 22,
+     "kind": "text"
+    },
+    {
+     "label": "전신(팔 벌려도 안 잘리게)",
+     "x": 12,
+     "y": 28,
+     "w": 76,
+     "h": 66,
+     "kind": "subject"
+    },
+    {
+     "label": "아래 카드 자리",
+     "x": 10,
+     "y": 74,
+     "w": 80,
+     "h": 9,
+     "kind": "text"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "벽만 보임",
+     "action": "화면 밖에서 원곡을 틀고 기다리기"
+    },
+    {
+     "from": 3,
+     "to": 5,
+     "screen": "크게 등장",
+     "action": "옆에서 들어오며 두 팔을 크게 펼치기"
+    },
+    {
+     "from": 5,
+     "to": 10,
+     "screen": "팔을 뻗고 서기",
+     "action": "한쪽 팔씩 뻗는 동작"
+    },
+    {
+     "from": 10,
+     "to": 15,
+     "screen": "몸 비틀기",
+     "action": "몸을 비틀며 반대 팔 뻗기"
+    },
+    {
+     "from": 15,
+     "to": 19,
+     "screen": "양팔 벌려 서기",
+     "action": "두 팔을 벌리고 박자 타기"
+    },
+    {
+     "from": 19,
+     "to": 22,
+     "screen": "정지",
+     "action": "마지막 자세 유지"
+    }
+   ],
+   "sound": "원곡을 작게 틀어 둠",
+   "pass": [
+    "벽 말고 다른 것이 보이지 않는다",
+    "팔과 발이 잘리지 않는다",
+    "몸의 윤곽에 빛이 닿아 보인다"
+   ],
+   "caution": null
+  }
+ ],
+ "edit": {
+  "duration_sec": 16.0,
+  "styles": {
+   "band1": {
+    "font": "Pretendard ExtraBold",
+    "size": 100,
+    "color": "#FFC400",
+    "y": 180,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 0,
+    "box": null
+   },
+   "band2": {
+    "font": "Pretendard ExtraBold",
+    "size": 100,
+    "color": "#FFFFFF",
+    "y": 320,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 0,
+    "box": null
+   },
+   "en": {
+    "font": "Pretendard ExtraBold",
+    "size": 40,
+    "color": "#E8F26B",
+    "y": 1010,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 3,
+    "box": null
+   },
+   "ko": {
+    "font": "Pretendard ExtraBold",
+    "size": 44,
+    "color": "#FFFFFF",
+    "y": 1070,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 3,
+    "box": null
+   },
+   "card": {
+    "font": "Pretendard ExtraBold",
+    "size": 38,
+    "color": "#FFFFFF",
+    "y": 1420,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 0,
+    "box": "#222222"
+   }
+  },
+  "timeline": [
+   {
+    "start": 0.0,
+    "end": 2.0,
+    "source": "C1",
+    "source_at": 3.0,
+    "anchor": "화면 안으로 들어옴",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "Welcome",
+      "style": "en"
+     },
+     {
+      "text": "어서 오세요",
+      "style": "ko"
+     },
+     {
+      "text": "청년국밥 · 20년째 운영",
+      "style": "card"
+     }
+    ]
+   },
+   {
+    "start": 2.0,
+    "end": 7.0,
+    "source": "C1",
+    "source_at": 5.0,
+    "anchor": "팔 뻗기 시작",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "Hot soup, right here",
+      "style": "en"
+     },
+     {
+      "text": "뜨끈한 국밥 여기 있어요",
+      "style": "ko"
+     },
+     {
+      "text": "돼지국밥 · 순대국밥",
+      "style": "card"
+     }
+    ]
+   },
+   {
+    "start": 7.0,
+    "end": 12.0,
+    "source": "C1",
+    "source_at": 10.0,
+    "anchor": "몸 비틀기 시작",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "Pick your bowl",
+      "style": "en"
+     },
+     {
+      "text": "골라서 드세요",
+      "style": "ko"
+     },
+     {
+      "text": "머리국밥 · 따로국밥",
+      "style": "card"
+     }
+    ]
+   },
+   {
+    "start": 12.0,
+    "end": 16.0,
+    "source": "C1",
+    "source_at": 15.0,
+    "anchor": "양팔 벌리기",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "Cheongnyeon Gukbap",
+      "style": "en"
+     },
+     {
+      "text": "청년국밥",
+      "style": "ko"
+     },
+     {
+      "text": "2탄도 기대해 주세요",
+      "style": "card"
+     }
+    ]
+   }
+  ],
+  "audio": "녹음된 원곡은 박자 기준으로만 쓰고 지운다. 게시할 때 인스타그램 음원에서 같은 곡을 고른다.",
+  "top_band_px": 422,
+  "persistent": [
+   {
+    "text": "국밥집 사장님의",
+    "style": "band1"
+   },
+   {
+    "text": "챌린지 도전",
+    "style": "band2"
+   }
+  ]
+ }
+}

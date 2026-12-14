@@ -1,0 +1,566 @@
+{
+ "video_id": "upS53bzB9VA",
+ "title": "뜨끈뜨끈 겨울 국밥 BEST4",
+ "summary": "김이 오르는 넓은 풍경 표지에 큰 제목을 얹고, 번호가 붙은 장소를 즐기는 모습과 함께 하나씩 보여 주는 형식",
+ "same": [
+  "표지: 앞에 큰 물체, 뒤에 김과 풍경",
+  "작은 흰 문구 + 분홍 강조어 + BEST 숫자",
+  "번호. 이름을 화면 위쪽 가운데에",
+  "아래 가운데 계정명",
+  "사람이 즐기는 모습이 담긴 넓은 샷"
+ ],
+ "different": [
+  "온천 5곳 대신 국밥 4가지"
+ ],
+ "people": [
+  {
+   "role": "손님 역(직원 또는 가족)",
+   "count": "1명",
+   "need": "필수 (원본처럼 즐기는 사람이 필요, 촬영·게시 동의)"
+  },
+  {
+   "role": "촬영 담당(사장님)",
+   "count": "1명",
+   "need": "필수"
+  }
+ ],
+ "backgrounds": [
+  {
+   "name": "창가 식탁",
+   "condition": "자연광, 창밖 풍경이나 나무 벽",
+   "alternative": "나무 벽 앞 식탁",
+   "shots": "촬영 1~5"
+  }
+ ],
+ "props": [
+  "네 가지 국밥",
+  "김치·깍두기 등 실제 반찬",
+  "수저",
+  "앞에 크게 놓을 빈 뚝배기 하나"
+ ],
+ "wardrobe": "손님 역은 밝은 단색 상의",
+ "prepare": [
+  "김이 가장 잘 보이게 가게 문을 닫고 찬 곳에서 담기",
+  "뒤가 어두운 쪽을 향해 찍으면 김이 잘 보입니다"
+ ],
+ "shots": [
+  {
+   "id": "C1",
+   "title": "표지: 김 오르는 네 그릇",
+   "type": "video",
+   "length_sec": 12,
+   "place": "창가 식탁",
+   "people": "손님 역 (뒤)",
+   "camera": {
+    "position": "식탁 앞쪽에서",
+    "height": "뚝배기보다 30cm 위",
+    "distance": "약 70cm",
+    "mount": "삼각대 고정"
+   },
+   "layout": [
+    {
+     "label": "제목 자리",
+     "x": 10,
+     "y": 19,
+     "w": 80,
+     "h": 14,
+     "kind": "text"
+    },
+    {
+     "label": "뒤: 손님 역",
+     "x": 55,
+     "y": 38,
+     "w": 35,
+     "h": 22,
+     "kind": "subject"
+    },
+    {
+     "label": "네 그릇과 김",
+     "x": 5,
+     "y": 55,
+     "w": 90,
+     "h": 22,
+     "kind": "subject"
+    },
+    {
+     "label": "앞: 큰 뚝배기",
+     "x": 25,
+     "y": 73,
+     "w": 45,
+     "h": 18,
+     "kind": "prop"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "김이 오르는 식탁",
+     "action": "기다리기"
+    },
+    {
+     "from": 3,
+     "to": 9,
+     "screen": "손님 역이 뒤에서 미소",
+     "action": "손님 역은 천천히 고개를 돌려 그릇 보기"
+    },
+    {
+     "from": 9,
+     "to": 12,
+     "screen": "정지",
+     "action": "그대로"
+    }
+   ],
+   "sound": "소리는 쓰지 않음",
+   "pass": [
+    "김이 뚜렷하게 보인다",
+    "위쪽에 제목을 넣을 빈 곳이 있다"
+   ],
+   "caution": null
+  },
+  {
+   "id": "C2",
+   "title": "1번: 돼지국밥",
+   "type": "video",
+   "length_sec": 13,
+   "place": "창가 식탁",
+   "people": "손님 역",
+   "camera": {
+    "position": "손님 역 맞은편 비스듬히",
+    "height": "어깨 높이",
+    "distance": "약 1m",
+    "mount": "삼각대 고정"
+   },
+   "layout": [
+    {
+     "label": "이름 자리",
+     "x": 15,
+     "y": 22,
+     "w": 70,
+     "h": 10,
+     "kind": "text"
+    },
+    {
+     "label": "손님 역 상반신",
+     "x": 22,
+     "y": 33,
+     "w": 56,
+     "h": 35,
+     "kind": "subject"
+    },
+    {
+     "label": "돼지국밥",
+     "x": 18,
+     "y": 66,
+     "w": 64,
+     "h": 18,
+     "kind": "subject"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "국밥 앞에 앉아 있음",
+     "action": "기다리기"
+    },
+    {
+     "from": 3,
+     "to": 7,
+     "screen": "숟가락을 들어 올림",
+     "action": "고기를 크게 떠서 카메라 쪽으로 한 번 보이기"
+    },
+    {
+     "from": 7,
+     "to": 10,
+     "screen": "맛보고 웃음",
+     "action": "한 입 먹고 고개 끄덕이기"
+    },
+    {
+     "from": 10,
+     "to": 13,
+     "screen": "정지",
+     "action": "그대로"
+    }
+   ],
+   "sound": "수저 소리",
+   "pass": [
+    "음식과 사람이 함께 보인다",
+    "돼지국밥임을 알 수 있게 건더기가 위에 있다",
+    "김이 보인다"
+   ],
+   "caution": null
+  },
+  {
+   "id": "C3",
+   "title": "2번: 순대국밥",
+   "type": "video",
+   "length_sec": 13,
+   "place": "창가 식탁",
+   "people": "손님 역",
+   "camera": {
+    "position": "손님 역 맞은편 비스듬히",
+    "height": "어깨 높이",
+    "distance": "약 1m",
+    "mount": "삼각대 고정"
+   },
+   "layout": [
+    {
+     "label": "이름 자리",
+     "x": 15,
+     "y": 22,
+     "w": 70,
+     "h": 10,
+     "kind": "text"
+    },
+    {
+     "label": "손님 역 상반신",
+     "x": 22,
+     "y": 33,
+     "w": 56,
+     "h": 35,
+     "kind": "subject"
+    },
+    {
+     "label": "순대국밥",
+     "x": 18,
+     "y": 66,
+     "w": 64,
+     "h": 18,
+     "kind": "subject"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "국밥 앞에 앉아 있음",
+     "action": "기다리기"
+    },
+    {
+     "from": 3,
+     "to": 7,
+     "screen": "숟가락을 들어 올림",
+     "action": "순대를 떠서 호호 불기"
+    },
+    {
+     "from": 7,
+     "to": 10,
+     "screen": "맛보고 웃음",
+     "action": "한 입 먹고 고개 끄덕이기"
+    },
+    {
+     "from": 10,
+     "to": 13,
+     "screen": "정지",
+     "action": "그대로"
+    }
+   ],
+   "sound": "수저 소리",
+   "pass": [
+    "음식과 사람이 함께 보인다",
+    "순대국밥임을 알 수 있게 건더기가 위에 있다",
+    "김이 보인다"
+   ],
+   "caution": null
+  },
+  {
+   "id": "C4",
+   "title": "3번: 머리국밥",
+   "type": "video",
+   "length_sec": 13,
+   "place": "창가 식탁",
+   "people": "손님 역",
+   "camera": {
+    "position": "손님 역 맞은편 비스듬히",
+    "height": "어깨 높이",
+    "distance": "약 1m",
+    "mount": "삼각대 고정"
+   },
+   "layout": [
+    {
+     "label": "이름 자리",
+     "x": 15,
+     "y": 22,
+     "w": 70,
+     "h": 10,
+     "kind": "text"
+    },
+    {
+     "label": "손님 역 상반신",
+     "x": 22,
+     "y": 33,
+     "w": 56,
+     "h": 35,
+     "kind": "subject"
+    },
+    {
+     "label": "머리국밥",
+     "x": 18,
+     "y": 66,
+     "w": 64,
+     "h": 18,
+     "kind": "subject"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "국밥 앞에 앉아 있음",
+     "action": "기다리기"
+    },
+    {
+     "from": 3,
+     "to": 7,
+     "screen": "숟가락을 들어 올림",
+     "action": "머리고기를 떠서 올리기"
+    },
+    {
+     "from": 7,
+     "to": 10,
+     "screen": "맛보고 웃음",
+     "action": "한 입 먹고 고개 끄덕이기"
+    },
+    {
+     "from": 10,
+     "to": 13,
+     "screen": "정지",
+     "action": "그대로"
+    }
+   ],
+   "sound": "수저 소리",
+   "pass": [
+    "음식과 사람이 함께 보인다",
+    "머리국밥임을 알 수 있게 건더기가 위에 있다",
+    "김이 보인다"
+   ],
+   "caution": null
+  },
+  {
+   "id": "C5",
+   "title": "4번: 따로국밥",
+   "type": "video",
+   "length_sec": 13,
+   "place": "창가 식탁",
+   "people": "손님 역",
+   "camera": {
+    "position": "손님 역 맞은편 비스듬히",
+    "height": "어깨 높이",
+    "distance": "약 1m",
+    "mount": "삼각대 고정"
+   },
+   "layout": [
+    {
+     "label": "이름 자리",
+     "x": 15,
+     "y": 22,
+     "w": 70,
+     "h": 10,
+     "kind": "text"
+    },
+    {
+     "label": "손님 역 상반신",
+     "x": 22,
+     "y": 33,
+     "w": 56,
+     "h": 35,
+     "kind": "subject"
+    },
+    {
+     "label": "따로국밥",
+     "x": 18,
+     "y": 66,
+     "w": 64,
+     "h": 18,
+     "kind": "subject"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "국밥 앞에 앉아 있음",
+     "action": "기다리기"
+    },
+    {
+     "from": 3,
+     "to": 7,
+     "screen": "숟가락을 들어 올림",
+     "action": "밥을 국에 말기"
+    },
+    {
+     "from": 7,
+     "to": 10,
+     "screen": "맛보고 웃음",
+     "action": "한 입 먹고 고개 끄덕이기"
+    },
+    {
+     "from": 10,
+     "to": 13,
+     "screen": "정지",
+     "action": "그대로"
+    }
+   ],
+   "sound": "수저 소리",
+   "pass": [
+    "음식과 사람이 함께 보인다",
+    "따로국밥임을 알 수 있게 건더기가 위에 있다",
+    "김이 보인다"
+   ],
+   "caution": null
+  }
+ ],
+ "edit": {
+  "duration_sec": 15.0,
+  "styles": {
+   "small": {
+    "font": "Pretendard ExtraBold",
+    "size": 56,
+    "color": "#FFFFFF",
+    "y": 400,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 6,
+    "box": null
+   },
+   "accent": {
+    "font": "Pretendard ExtraBold",
+    "size": 96,
+    "color": "#FFFFFF",
+    "y": 500,
+    "x": "center",
+    "outline": "#FF2D55",
+    "outline_px": 12,
+    "box": null
+   },
+   "name": {
+    "font": "Pretendard ExtraBold",
+    "size": 70,
+    "color": "#FFFFFF",
+    "y": 520,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 7,
+    "box": null
+   },
+   "handle": {
+    "font": "Pretendard ExtraBold",
+    "size": 40,
+    "color": "#FFFFFF",
+    "y": 1470,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 2,
+    "box": null
+   }
+  },
+  "timeline": [
+   {
+    "start": 0.0,
+    "end": 3.0,
+    "source": "C1",
+    "source_at": 3.0,
+    "anchor": "김이 가장 많은 구간",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "뜨끈뜨끈 겨울 국밥 ♨",
+      "style": "small"
+     },
+     {
+      "text": "청년국밥 BEST4",
+      "style": "accent"
+     },
+     {
+      "text": "청년국밥",
+      "style": "handle"
+     }
+    ]
+   },
+   {
+    "start": 3.0,
+    "end": 6.0,
+    "source": "C2",
+    "source_at": 4.0,
+    "anchor": "숟가락을 올리기 시작",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "1. 돼지국밥",
+      "style": "name"
+     },
+     {
+      "text": "청년국밥",
+      "style": "handle"
+     }
+    ]
+   },
+   {
+    "start": 6.0,
+    "end": 9.0,
+    "source": "C3",
+    "source_at": 4.0,
+    "anchor": "숟가락을 올리기 시작",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "2. 순대국밥",
+      "style": "name"
+     },
+     {
+      "text": "청년국밥",
+      "style": "handle"
+     }
+    ]
+   },
+   {
+    "start": 9.0,
+    "end": 12.0,
+    "source": "C4",
+    "source_at": 4.0,
+    "anchor": "숟가락을 올리기 시작",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "3. 머리국밥",
+      "style": "name"
+     },
+     {
+      "text": "청년국밥",
+      "style": "handle"
+     }
+    ]
+   },
+   {
+    "start": 12.0,
+    "end": 15.0,
+    "source": "C5",
+    "source_at": 4.0,
+    "anchor": "밥을 말기 시작",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "4. 따로국밥",
+      "style": "name"
+     },
+     {
+      "text": "청년국밥",
+      "style": "handle"
+     }
+    ]
+   }
+  ],
+  "audio": "현장음은 작게. 게시할 때 인스타그램 음원에서 잔잔한 곡을 고른다."
+ }
+}

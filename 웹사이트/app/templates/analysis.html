@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block title %}상권분석 - 소성공인{% endblock %}
+{% block content %}
+<section class="hero small">
+  <h1>상권분석</h1>
+  <p>구와 업종을 고르면 점포 수, 업종 구성, 경쟁 강도를 보여 드립니다. 범위는 광주광역시 5개 구입니다.</p>
+</section>
+
+<section class="card">
+  <form method="get" action="/analysis" class="form inline" id="analysis-form">
+    <label>구
+      <select name="gu" required>
+        <option value="">선택</option>
+        <optgroup label="광주광역시">
+        {% for g in gus %}<option value="{{ g.code }}" {% if gu == g.code %}selected{% endif %}>{{ g.name }}</option>{% endfor %}
+        </optgroup>
+      </select>
+    </label>
+    <label>업종 대분류
+      <select name="large" id="sel-large">
+        <option value="">전체</option>
+        {% for l in cat.large %}<option value="{{ l.code }}" {% if sel.large == l.code %}selected{% endif %}>{{ l.name }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>중분류
+      <select name="mid" id="sel-mid">
+        <option value="">전체</option>
+        {% for x in cat.mid if x.large == sel.large %}<option value="{{ x.code }}" {% if sel.mid == x.code %}selected{% endif %}>{{ x.name }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>소분류
+      <select name="sub" id="sel-sub">
+        <option value="">전체</option>
+        {% for x in cat.sub if x.mid == sel.mid %}<option value="{{ x.code }}" {% if sel.sub == x.code %}selected{% endif %}>{{ x.name }}{% if x.analyzable %} *{% endif %}</option>{% endfor %}
+      </select>
+    </label>
+    <button type="submit" class="btn">분석하기</button>
+  </form>
+  <p class="hint">* 표시 업종(14종)은 경쟁 강도와 입지 계수를 함께 볼 수 있습니다.</p>
+  <script type="application/json" id="cat-data">{{ cat_json|safe }}</script>
+</section>
+
+{% if error %}<p class="errors">{{ error }}</p>{% endif %}
+
+{% if result and report_industry %}
+<section class="card">
+  <h2>동 단위 상권 분석 보고서</h2>
+  <p>{{ result.overview.gu_name }}의 행정동을 고르면 {{ sel.label }} 보고서를 만들어 드립니다. PDF로 저장할 수 있습니다.</p>
+  <form method="get" action="/report" class="form inline">
+    <input type="hidden" name="industry" value="{{ report_industry }}">
+    <label>행정동
+      <select name="dong" required>
+        <option value="">선택</option>
+        {% for d in report_dongs %}<option value="{{ d.code }}">{{ d.name }}</option>{% endfor %}
+      </select>
+    </label>
+    <button type="submit" class="btn">보고서 보기</button>
+  </form>
+  {% if not result.unlocked %}<p class="hint">요약 1쪽은 바로 볼 수 있고, 상세 보고서는 회원가입 후 볼 수 있습니다.</p>{% endif %}
+</section>
+{% elif result %}
+<section class="card"><p class="hint">업종을 고르면 동 단위 상권 분석 보고서를 만들 수 있습니다.</p></section>
+{% endif %}
+
+{% if result %}
+  {% set gu_name = result.overview.gu_name %}
+  {{ m.free_summary(gu_name, result.overview, result.selected, result.large_composition,
+                    result.food_mid_composition, result.competition, sel, result.comp_available) }}
+
+  <h2 class="section-title">상세 분석 보고서</h2>
+  {% if not result.unlocked %}
+  <section class="card locked">
+    <h3>상세 분석 보고서는 회원가입 후 볼 수 있습니다</h3>
+    <p>가입하면 아래 내용을 {{ gu_name }} 기준으로 볼 수 있습니다.</p>
+    <ul>
+      <li>행정동별 점포 수와 업종 다양성 순위</li>
+      <li>점포가 몰린 250m 구역 순위와 좌표</li>
+      <li>업종 소분류 전체 구성과 구별 비교</li>
+      <li>경쟁 강도 분포(구·행정동별 중앙값)와 입지 계수(창업 관심 업종 14종)</li>
+    </ul>
+    <a class="btn" href="/signup">회원가입하고 상세 보고서 보기</a>
+  </section>
+  {% else %}
+  {% set d = result.detail %}
+  <section class="card">
+    <h2>행정동별 점포 수 상위 ({{ sel.label }})</h2>
+    <table>
+      <thead><tr><th>행정동</th><th class="r">점포 수</th><th class="r">동 전체 점포</th><th class="r">동 안 비중</th></tr></thead>
+      <tbody>
+      {% for r in d.top_dongs %}<tr><td>{{ r.name }}</td><td class="r">{{ r.n|num }}</td><td class="r">{{ r.total|num }}</td><td class="r">{{ r.share|dec }}%</td></tr>
+      {% else %}<tr><td colspan="4">해당 업종 점포가 없습니다.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>업종 다양성 ({{ gu_name }} 행정동)</h2>
+    <p class="muted">중분류 기준 Shannon 엔트로피입니다. 값이 클수록 업종이 골고루 섞여 있습니다. 순위는 점포 {{ d.diversity_min_stores }}곳 이상인 동만 광주광역시 전체에서 매깁니다.</p>
+    <table>
+      <thead><tr><th>행정동</th><th class="r">점포 수</th><th class="r">다양성</th><th class="r">광주광역시 순위</th></tr></thead>
+      <tbody>
+      {% for r in d.diversity %}<tr><td>{{ r.name }}</td><td class="r">{{ r.n_stores|num }}</td><td class="r">{{ r.entropy|dec(2) }}</td><td class="r">{{ r.rank_city if r.rank_city is not none else '-' }}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>점포가 몰린 구역 (약 250m 격자, {{ sel.label }})</h2>
+    <table>
+      <thead><tr><th class="r">순위</th><th>행정동</th><th>중심 좌표(위도, 경도)</th><th class="r">점포 수</th>{% if sel.level != 'sub' %}<th>많은 업종(상위 3)</th>{% endif %}</tr></thead>
+      <tbody>
+      {% for r in d.hotspots %}<tr><td class="r">{{ loop.index }}</td><td>{{ r.dong }}</td><td>{{ '%.4f'|format(r.lat) }}, {{ '%.4f'|format(r.lon) }}</td><td class="r">{{ r.n|num }}</td>{% if sel.level != 'sub' %}<td>{{ r.top_subs|join(', ') }}</td>{% endif %}</tr>
+      {% else %}<tr><td colspan="5">해당 업종 점포가 없습니다.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  {% if d.children %}
+  <section class="card">
+    <h2>{{ sel.label }} {{ d.children_level }} 구성 ({{ gu_name }})</h2>
+    <table>
+      <thead><tr><th>{{ d.children_level }}</th><th class="r">점포 수</th><th class="r">비중</th></tr></thead>
+      <tbody>{% for r in d.children %}<tr><td>{{ r.name }}</td><td class="r">{{ r.n|num }}</td><td class="r">{{ r.share|dec }}%</td></tr>{% endfor %}</tbody>
+    </table>
+  </section>
+  {% endif %}
+
+  <section class="card">
+    <h2>구별 비교 ({{ sel.label }})</h2>
+    <table>
+      <thead><tr><th>구</th><th class="r">점포 수</th><th class="r">구 안 비중</th></tr></thead>
+      <tbody>{% for r in d.gu_compare %}<tr {% if r.selected %}class="hl"{% endif %}><td>{{ r.name }}</td><td class="r">{{ r.count|num }}</td><td class="r">{{ r.share|dec }}%</td></tr>{% endfor %}</tbody>
+    </table>
+  </section>
+
+  {% if d.competition %}
+  {% set c = d.competition %}
+  <section class="card">
+    <h2>경쟁 강도 상세: {{ sel.label }}</h2>
+    <p class="muted">반경 300m 안의 같은 업종 다른 점포 수입니다. 등급은 점포 수 기준 상대 위치이며, 수요 대비 포화를 뜻하지 않습니다.</p>
+    <table>
+      <thead><tr><th>범위</th><th class="r">점포 수</th><th class="r">중앙값</th><th class="r">평균</th><th class="r">상위 10%</th><th class="r">5개 이상 비중</th><th class="r">하나도 없는 비중</th><th>등급</th><th class="r">입지 계수</th></tr></thead>
+      <tbody>
+        {% if c.city %}<tr><td>광주광역시 전체</td><td class="r">{{ c.city.n_stores|num }}</td><td class="r">{{ c.city.median|med }}</td><td class="r">{{ c.city.mean|dec }}</td><td class="r">{{ c.city.p90|med }}</td><td class="r">{{ (c.city.share_ge5*100)|dec(0) }}%</td><td class="r">{{ (c.city.share_zero*100)|dec(0) }}%</td><td>{{ c.city.grade }}</td><td class="r">-</td></tr>{% endif %}
+        {% for r in c.gus %}<tr {% if r.selected %}class="hl"{% endif %}><td>{{ r.name }}</td><td class="r">{{ r.n_stores|num }}</td><td class="r">{{ r.median|med }}</td><td class="r">{{ r.mean|dec }}</td><td class="r">{{ r.p90|med }}</td><td class="r">{{ (r.share_ge5*100)|dec(0) }}%</td><td class="r">{{ (r.share_zero*100)|dec(0) }}%</td><td>{{ r.grade }}</td><td class="r">{{ r.lq|dec(2) }}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+    <p class="muted">입지 계수 = (구 안 이 업종 비중) / (광주광역시 전체 이 업종 비중). 1보다 크면 그 구에 상대적으로 많습니다. 수요가 있다는 뜻은 아닙니다.</p>
+    <h3>{{ gu_name }} 행정동별 중앙값</h3>
+    <table>
+      <thead><tr><th>행정동</th><th class="r">점포 수</th><th class="r">중앙값</th><th>등급</th></tr></thead>
+      <tbody>{% for r in c.dongs %}<tr><td>{{ r.name }}</td><td class="r">{{ r.n_stores|num }}</td><td class="r">{{ r.median|med }}</td><td>{{ r.grade }}</td></tr>
+      {% else %}<tr><td colspan="4">이 구에는 해당 업종 점포가 없습니다.</td></tr>{% endfor %}</tbody>
+    </table>
+  </section>
+  {% else %}
+  <section class="card"><p class="muted">경쟁 강도 상세와 입지 계수는 창업 관심 업종 14종의 소분류를 선택했을 때 제공합니다.</p></section>
+  {% endif %}
+  {% endif %}
+
+  {{ m.limitations(limitations) }}
+{% endif %}
+{% endblock %}

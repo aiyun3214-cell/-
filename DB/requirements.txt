@@ -1,0 +1,2 @@
+supabase==2.34.1       # Supabase 접속
+python-dotenv==1.2.4   # .env 읽기

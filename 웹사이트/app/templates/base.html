@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}소성공인{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="alternate icon" type="image/png" href="/static/icon-192.png">
+  <link rel="apple-touch-icon" href="/static/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/">
+    <svg width="30" height="30" viewBox="11 11.5 42 42" aria-hidden="true"><circle cx="32" cy="20.5" r="6.2" fill="#00d2ff"></circle><path d="M18 47.5 32 33.5l14 14" fill="none" stroke="#fff" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    소성공인
+  </a>
+  <nav>
+    <a class="opt" href="/ranking#ranking">트렌드 랭킹</a>
+    <a href="/analysis">상권분석</a>
+    {% if me %}
+    <a href="/app">내 페이지</a>
+    <form method="post" action="/logout" class="nav-form"><button type="submit" class="cta">로그아웃</button></form>
+    {% else %}
+    <a href="/login">로그인</a>
+    <a class="cta" href="/signup">회원가입</a>
+    {% endif %}
+  </nav>
+</header>
+<main>
+{% block content %}{% endblock %}
+</main>
+<footer class="site-footer">
+  <p>© 소성공인 · 팀 개치네쒜 × 오셜</p>
+  <p>자료: 소상공인시장진흥공단 상가(상권)정보, 기준 {{ data.get('base_month', '-') }} · 광주광역시 5개 구 점포 {{ data.get('store_rows', '0')|num }}곳</p>
+</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

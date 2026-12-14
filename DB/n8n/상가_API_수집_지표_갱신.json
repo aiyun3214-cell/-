@@ -1,0 +1,327 @@
+{
+  "name": "상가 API 수집 · 지표 갱신 (매달 · 달라진 것만 저장)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 상가 API 수집 · 지표 갱신 (매달)\n소상공인시장진흥공단 **상가(상권)정보 API**(공공데이터포털)로 광주 96개 동의 점포를 받아 **DB와 비교하고, 달라진 것만** 저장합니다(새 점포·바뀐 점포 저장, 사라진 점포 삭제). 이어서 점포로 **상권 지표 6개 표**를 다시 계산해 역시 달라진 것만 저장합니다. 계산식은 `data/compute_metrics.py`와 같습니다.\n\n- API는 개인 이름 상호를 `***`로 가려 줍니다. **이미 있는 점포의 이름은 DB 값을 지키고**, 새 점포는 가린 이름 그대로 저장합니다.\n- 점포 수가 5% 넘게 바뀌면 API가 일부만 준 것으로 보고 **쓰기 전에 멈춥니다**.\n- 인구·유동인구는 이 워크플로가 하지 않습니다: 인구(연령별)는 `인구_월간_갱신`, 유동인구는 소상공인365 파일(자동 수집 불가)입니다.\n\n**처음 한 번 할 일**: 인증 정보 `공공데이터포털 인증키`(Query Auth, 이름 `serviceKey`), `Supabase secret 키` → '.. 목록 만들기'의 `base` 주소 → 수동 시험",
+        "height": 440,
+        "width": 700
+      },
+      "id": "d83478cb-f54f-5d03-a7f5-4f4be15ba25a",
+      "name": "설명",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -140,
+        -420
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "f12488ab-49fa-5f52-9a4b-40ebc93b4cac",
+      "name": "수동 시험",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "months",
+              "monthsInterval": 1,
+              "triggerAtDayOfMonth": 3,
+              "triggerAtHour": 5
+            }
+          ]
+        }
+      },
+      "id": "6dcddaee-e167-5856-8752-7a0c87ef8285",
+      "name": "매달 실행",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// DB에서 읽을 표와 쪽(1,000행씩) 목록. 프로젝트 주소는 여기 한 곳에서만 고친다.\nconst base = 'https://여기에_프로젝트참조.supabase.co';\nconst T = [\n  ['dong_population', 'select=adong_code,sigungu_code,adong_name&order=adong_code', 1],\n  ['metric_diversity', 'select=adong_code,n_stores&order=adong_code', 1],\n  ['stores', 'select=*&order=store_id', 80],\n  ['store_road', 'select=*&order=store_id', 80],\n  ['metric_store_grid', 'select=*&order=store_id', 80],\n  ['metric_grid', 'select=*&order=grid_id', 4],\n  ['metric_competition', 'select=*&order=store_id', 28],\n  ['metric_comp_summary', 'select=*&order=scope_type,scope_code,sub_code', 2],\n  ['metric_diversity_full', 'select=*&order=adong_code', 1],\n  ['metric_lq', 'select=*&order=sigungu_code,sub_code', 1],\n];\nconst out = [];\nfor (const [table, query, pages] of T) for (let p = 0; p < pages; p++) {\n  const real = table === 'metric_diversity_full' ? 'metric_diversity' : table;\n  out.push({ json: { base, table, page: p, url: `${base}/rest/v1/${real}?${query}&limit=1000&offset=${p * 1000}` } });\n}\nreturn out;"
+      },
+      "id": "e26fb5f4-24e6-5342-ba6c-6a3d0a990916",
+      "name": "DB 읽을 목록 만들기",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        90
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Prefer",
+              "value": "count=exact"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 60000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "ac0df6e3-a7e8-5076-aa0d-4bc55f408b49",
+      "name": "DB 읽기",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        520,
+        90
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "ssg-supabase-secret",
+          "name": "Supabase secret 키"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// DB에서 받은 쪽을 표별로 합친다. 쪽이 모자라 일부만 읽었으면 멈춘다(그대로 두면 멀쩡한 점포를 '사라졌다'고 지우게 된다).\n// 빈 쪽은 건너뛰고, 쪽 수가 모자랄 때만 오류를 낸다.\nconst plan = $('DB 읽을 목록 만들기').all();\nconst D = {}, total = {};\n$input.all().forEach((it, i) => {\n  const p = plan[i].json, r = it.json;\n  // 200 = 전부, 206 = 일부(쪽을 나눠 받을 때 정상), 416 = 이 쪽에는 행이 없음(마지막 쪽 뒤)\n  if (r.statusCode === 416) { (D[p.table] = D[p.table] || []); return; }\n  if (![200, 206].includes(r.statusCode) || !Array.isArray(r.body)) throw new Error(`${p.table} 읽기 실패(HTTP ${r.statusCode}). 인증 정보와 주소를 확인하세요.`);\n  (D[p.table] = D[p.table] || []).push(...r.body);\n  const m = /\\/(\\d+)$/.exec((r.headers && r.headers['content-range']) || '');\n  if (m) total[p.table] = Number(m[1]);\n});\nfor (const t of Object.keys(D)) {\n  if (total[t] != null && total[t] !== D[t].length) throw new Error(`${t}: DB에 ${total[t]}행이 있는데 ${D[t].length}행만 읽었습니다(읽을 쪽 수가 모자랍니다). 'DB 읽을 목록 만들기'의 쪽 수를 늘리세요.`);\n}\nconst dongs = D.dong_population;\nif (!dongs || dongs.length !== 96) throw new Error(`dong_population 이 ${dongs ? dongs.length : 0}행입니다(기대 96).`);\nconst prev = Object.fromEntries(D.metric_diversity.map((r) => [r.adong_code, r.n_stores]));\nconst base = plan[0].json.base;\nconst out = [];\nfor (const d of dongs) {\n  const pages = Math.max(1, Math.ceil(((prev[d.adong_code] || 0) * 1.3) / 1000));   // 점포가 30%까지 늘어도 읽을 만큼\n  for (let p = 1; p <= pages; p++) {\n    out.push({ json: { base, dong: d.adong_code, page: p,\n      url: `https://apis.data.go.kr/B553077/api/open/sdsc2/storeListInDong?divId=adongCd&key=${d.adong_code}&type=json&numOfRows=1000&pageNo=${p}` } });\n  }\n}\nreturn out;"
+      },
+      "id": "c759c31c-d03a-5dd9-9549-632ae58c320b",
+      "name": "상가 API 요청 목록 만들기",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        90
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "options": {
+          "timeout": 90000,
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 200
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "d42f8fa3-ab78-5e28-aa93-e8ce15996f58",
+      "name": "상가 API 호출",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1300,
+        90
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 4000,
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "ssg-data-go-kr",
+          "name": "공공데이터포털 인증키"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// ① API 응답을 stores·store_road 행으로 바꾸고 DB와 비교한다. ② 점포에서 지표 6개를 다시 계산하고 DB와 비교한다.\n// ③ 달라진 것만 쓰는 요청 목록을 만든다. (이 노드는 아무것도 쓰지 않는다)\nconst MAX_CHANGE_RATIO = 0.05;   // 점포 수가 이만큼(5%) 넘게 바뀌면 API가 일부만 준 것으로 보고 멈춘다. 일부러 크게 바뀐 달이면 올린다.\nconst SUBS14 = ['I21201', 'I20101', 'I20107', 'I21006', 'I21007', 'I21001', 'I21104', 'S20701', 'S20702', 'S20703', 'G20405', 'P10603', 'R10307', 'P10501'];\nconst RADIUS = 300, GRID = 250, LAT_REF = 35.15, M_PER_DEG = 111194.9, DIV_MIN = 300, LOW = 33, HIGH = 67;\nconst KX = M_PER_DEG * Math.cos((LAT_REF * Math.PI) / 180), KY = M_PER_DEG;\n\n// ── DB 현재 값 ──\nconst dbPlan = $('DB 읽을 목록 만들기').all();\nconst dbRes = $('DB 읽기').all();\nconst DB = {};\ndbRes.forEach((it, i) => { (DB[dbPlan[i].json.table] = DB[dbPlan[i].json.table] || []).push(...(Array.isArray(it.json.body) ? it.json.body : [])); });\nconst base = dbPlan[0].json.base;\n\n// ── API 응답 ──\nconst apiPlan = $('상가 API 요청 목록 만들기').all();\nconst apiRes = $input.all();\nlet stdrYm = null; const apiItems = {}, apiTotal = {};\napiRes.forEach((it, i) => {\n  const p = apiPlan[i].json, r = it.json;\n  const body = r.body && (typeof r.body === 'string' ? JSON.parse(r.body) : r.body);\n  const h = body && body.header;\n  if (!h || (h.resultCode !== '00' && h.resultCode !== '03')) throw new Error(`상가 API 오류(동 ${p.dong}, ${p.page}쪽): ${JSON.stringify(h || r.body).slice(0, 200)}`);\n  if (stdrYm && h.stdrYm && h.stdrYm !== stdrYm) throw new Error(`기준월이 쪽마다 다릅니다(${stdrYm} / ${h.stdrYm}). 갱신 도중에 API 자료가 바뀐 것 같습니다. 다시 실행하세요.`);\n  stdrYm = stdrYm || h.stdrYm;\n  if (p.page === 1) apiTotal[p.dong] = body.body.totalCount;\n  (apiItems[p.dong] = apiItems[p.dong] || []).push(...((body.body && body.body.items) || []));\n});\nfor (const [dong, n] of Object.entries(apiTotal)) {\n  if ((apiItems[dong] || []).length !== n) throw new Error(`동 ${dong}: API 전체 ${n}건인데 ${(apiItems[dong] || []).length}건만 받았습니다(쪽 수 부족 또는 응답 누락).`);\n}\nif (!/^\\d{6}$/.test(stdrYm || '')) throw new Error('API 기준월(stdrYm)을 읽지 못했습니다.');\nconst baseMonth = `${stdrYm.slice(0, 4)}-${stdrYm.slice(4, 6)}`;\n\n// ── API → 행 ──\nconst road = (adr) => { const t = String(adr || '').split(/\\s+/).filter(Boolean); return t.length >= 4 ? t[2] : (t.length ? t[t.length - 1] : null); };\nconst nz = (s) => (s == null || s === '' ? null : s);\nconst seen = new Set(); const stores = [], roads = [];\nfor (const items of Object.values(apiItems)) for (const i of items) {\n  if (seen.has(i.bizesId)) continue; seen.add(i.bizesId);\n  stores.push({ store_id: i.bizesId, region: '광주', sigungu_code: i.signguCd, sigungu_name: i.signguNm, adong_code: i.adongCd, adong_name: i.adongNm,\n    large_code: i.indsLclsCd, large_name: i.indsLclsNm, mid_code: i.indsMclsCd, mid_name: i.indsMclsNm,\n    sub_code: i.indsSclsCd, sub_name: String(i.indsSclsNm || '').replace(/,/g, ';'),     // DB의 CSV 값은 쉼표 대신 ';'\n    name: String(i.bizesNm || '').replace(/,/g, ';'), branch: nz(String(i.brchNm || '').replace(/,/g, ';')), lat: Number(i.lat), lon: Number(i.lon) });\n  roads.push({ store_id: i.bizesId, road: road(i.rdnmAdr) });\n}\n// 길이·좌표 점검(DB 칸 크기)\nconst LIM = { store_id: 30, region: 10, sigungu_code: 5, sigungu_name: 20, adong_code: 10, adong_name: 30, large_code: 4, large_name: 20, mid_code: 6, mid_name: 40, sub_code: 8, sub_name: 60, name: 200, branch: 100 };\nfor (const s of stores) {\n  for (const [k, n] of Object.entries(LIM)) if (s[k] != null && String(s[k]).length > n) throw new Error(`${s.store_id} ${k} 가 ${n}자를 넘습니다: ${String(s[k]).slice(0, 40)}`);\n  if (!isFinite(s.lat) || !isFinite(s.lon) || s.lat < 33 || s.lat > 36.5 || s.lon < 125.5 || s.lon > 128) throw new Error(`${s.store_id} 좌표가 이상합니다(${s.lat}, ${s.lon}).`);\n}\nconst dbStores = new Map(DB.stores.map((r) => [r.store_id, r]));\nif (Math.abs(stores.length - dbStores.size) / dbStores.size > MAX_CHANGE_RATIO) {\n  throw new Error(`점포 수가 ${dbStores.size} → ${stores.length}(${(100 * (stores.length - dbStores.size) / dbStores.size).toFixed(1)}%)로 5%를 넘게 바뀌었습니다. API가 일부만 준 것이 아닌지 확인하세요(맞다면 MAX_CHANGE_RATIO 를 올리세요).`);\n}\n\n// ── 비교 도구 ──\nconst same = (a, b) => (a == null || a === '' ? b == null || b === '' : typeof a === 'number' && typeof b === 'number' ? Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a)) : a === b);\nfunction diff(newRows, dbRows, keyOf, cols) {\n  const old = new Map(dbRows.map((r) => [keyOf(r), r]));\n  const up = [], keys = new Set();\n  for (const r of newRows) {\n    const k = keyOf(r); keys.add(k);\n    const o = old.get(k);\n    if (!o) { up.push({ r, kind: 'new' }); continue; }\n    if (cols.some((c) => !same(r[c], o[c]))) up.push({ r, kind: 'changed' });\n  }\n  const gone = dbRows.filter((r) => !keys.has(keyOf(r)));\n  return { up, gone };\n}\n\n// ── stores · store_road ──\nconst SCOLS = ['region', 'sigungu_code', 'sigungu_name', 'adong_code', 'adong_name', 'large_code', 'large_name', 'mid_code', 'mid_name', 'sub_code', 'sub_name', 'name', 'branch', 'lat', 'lon'];\nfor (const s of stores) {          // API는 개인 이름 상호를 '***'로 가린다. 이미 있는 점포는 DB의 이름을 지키고, 새 점포는 가린 이름 그대로 넣는다.\n  const o = dbStores.get(s.store_id);\n  if (o && s.name.includes('***')) s.name = o.name;\n}\nconst dS = diff(stores, DB.stores, (r) => r.store_id, SCOLS);\nconst dR = diff(roads, DB.store_road, (r) => r.store_id, ['road']);\n\n// ── 지표 계산 (data/compute_metrics.py 와 같은 식) ──\nconst xy = (s) => [s.lon * KX, s.lat * KY];\nconst grids = {}; const storeGrid = [];\nfor (const s of stores) {\n  const [x, y] = xy(s);\n  const gx = Math.floor(x / GRID), gy = Math.floor(y / GRID), gid = `${gx}_${gy}`;\n  storeGrid.push({ store_id: s.store_id, grid_id: gid });\n  const g = (grids[gid] = grids[gid] || { gx, gy, c: {} });\n  g.c[s.adong_code] = (g.c[s.adong_code] || 0) + 1;\n}\nconst gridRows = Object.entries(grids).map(([gid, g]) => {\n  const modal = Object.entries(g.c).sort((a, b) => (b[1] - a[1]) || (a[0] < b[0] ? -1 : 1))[0][0];\n  return { grid_id: gid, center_lat: Math.round(((g.gy + 0.5) * GRID / KY) * 1e6) / 1e6, center_lon: Math.round(((g.gx + 0.5) * GRID / KX) * 1e6) / 1e6, adong_code: modal };\n});\nconst comp = [];\nfor (const code of SUBS14) {\n  const sub = stores.filter((s) => s.sub_code === code);\n  if (!sub.length) continue;\n  const pts = sub.map(xy), cell = new Map();\n  pts.forEach(([x, y], i) => { const k = `${Math.floor(x / RADIUS)},${Math.floor(y / RADIUS)}`; (cell.get(k) || cell.set(k, []).get(k)).push(i); });\n  const r2 = RADIUS * RADIUS;\n  pts.forEach(([x, y], i) => {\n    const cx = Math.floor(x / RADIUS), cy = Math.floor(y / RADIUS);\n    let n = -1;\n    for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (const j of (cell.get(`${cx + dx},${cy + dy}`) || [])) {\n      const ddx = pts[j][0] - x, ddy = pts[j][1] - y;\n      if (ddx * ddx + ddy * ddy <= r2) n++;\n    }\n    comp.push({ store_id: sub[i].store_id, sub_code: code, neighbors: n });\n  });\n}\nconst median = (v) => { const a = v.slice().sort((p, q) => p - q), n = a.length; return n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2; };\nconst pctLinear = (v, q) => { const a = v.slice().sort((p, r) => p - r), k = (a.length - 1) * q / 100, f = Math.floor(k), c = Math.min(f + 1, a.length - 1); return a[f] + (a[c] - a[f]) * (k - f); };\nconst pool = comp.map((c) => c.neighbors).sort((a, b) => a - b), npool = pool.length;\nconst lower = (a, x) => { let lo = 0, hi = a.length; while (lo < hi) { const m = (lo + hi) >> 1; if (a[m] < x) lo = m + 1; else hi = m; } return lo; };\nconst upper = (a, x) => { let lo = 0, hi = a.length; while (lo < hi) { const m = (lo + hi) >> 1; if (a[m] <= x) lo = m + 1; else hi = m; } return lo; };\nconst info = new Map(stores.map((s) => [s.store_id, [s.sigungu_code, s.adong_code]]));\nconst bySub = {};\nfor (const c of comp) {\n  const [gu, dong] = info.get(c.store_id);\n  const d = (bySub[c.sub_code] = bySub[c.sub_code] || {});\n  for (const k of [`city|GJ`, `gu|${gu}`, `dong|${dong}`]) (d[k] = d[k] || []).push(c.neighbors);\n}\nconst r1 = (x) => Math.round(x * 10) / 10;\nconst summary = [];\nfor (const sub of Object.keys(bySub).sort()) for (const [k, v] of Object.entries(bySub[sub])) {\n  const [stype, scode] = k.split('|');\n  const med = median(v), pct = r1((lower(pool, med) + upper(pool, med)) * (50 / npool));\n  summary.push({ scope_type: stype, scope_code: scode, sub_code: sub, n_stores: v.length, median: med, mean: v.reduce((a, b) => a + b, 0) / v.length,\n    p90: pctLinear(v, 90), share_ge5: v.filter((x) => x >= 5).length / v.length, share_zero: v.filter((x) => x === 0).length / v.length,\n    percentile: pct, grade: pct < LOW ? '낮음' : pct >= HIGH ? '높음' : '보통' });\n}\nconst dm = {};\nfor (const s of stores) (dm[s.adong_code] = dm[s.adong_code] || []).push(s.mid_code);\nconst divRows = Object.entries(dm).map(([dong, mids]) => {\n  const c = {}; for (const m of mids) c[m] = (c[m] || 0) + 1;\n  const n = mids.length; let ent = 0; for (const k of Object.values(c)) ent -= (k / n) * Math.log(k / n);\n  return { adong_code: dong, n_stores: n, n_mid: Object.keys(c).length, entropy: ent, rank_city: null };\n});\nconst elig = divRows.filter((r) => r.n_stores >= DIV_MIN);\nfor (const r of elig) r.rank_city = 1 + elig.filter((o) => o.entropy > r.entropy).length;\nfor (const r of divRows) r.entropy = Math.round(r.entropy * 1e4) / 1e4;\ndivRows.sort((a, b) => (a.adong_code < b.adong_code ? -1 : 1));\nconst guTot = {}, subTot = {}, cnt = {};\nfor (const s of stores) { guTot[s.sigungu_code] = (guTot[s.sigungu_code] || 0) + 1; subTot[s.sub_code] = (subTot[s.sub_code] || 0) + 1;\n  if (SUBS14.includes(s.sub_code)) cnt[`${s.sigungu_code}|${s.sub_code}`] = (cnt[`${s.sigungu_code}|${s.sub_code}`] || 0) + 1; }\nconst lqRows = Object.entries(cnt).sort().map(([k, n]) => { const [g, c] = k.split('|'); return { sigungu_code: g, sub_code: c, lq: Math.round(((n / guTot[g]) / (subTot[c] / stores.length)) * 1e4) / 1e4 }; });\n\nconst dSG = diff(storeGrid, DB.metric_store_grid, (r) => r.store_id, ['grid_id']);\nconst dG = diff(gridRows, DB.metric_grid, (r) => r.grid_id, ['center_lat', 'center_lon', 'adong_code']);\nconst dC = diff(comp, DB.metric_competition, (r) => r.store_id, ['sub_code', 'neighbors']);\nconst dCS = diff(summary, DB.metric_comp_summary, (r) => `${r.scope_type}|${r.scope_code}|${r.sub_code}`, ['n_stores', 'median', 'mean', 'p90', 'share_ge5', 'share_zero', 'percentile', 'grade']);\nconst dD = diff(divRows, DB.metric_diversity_full, (r) => r.adong_code, ['n_stores', 'n_mid', 'entropy', 'rank_city']);\nconst dL = diff(lqRows, DB.metric_lq, (r) => `${r.sigungu_code}|${r.sub_code}`, ['lq']);\n\n// ── 쓰기 요청 목록 ──\nconst ops = [];\nconst post = (table, conflict, rows, note) => { for (let i = 0; i < rows.length; i += 1000) ops.push({ base, op: 'POST', table, url: `${base}/rest/v1/${table}?on_conflict=${conflict}`, rows: rows.slice(i, i + 1000), note }); };\nconst delIn = (table, col, keys) => { for (let i = 0; i < keys.length; i += 100) ops.push({ base, op: 'DELETE', table, url: `${base}/rest/v1/${table}?${col}=in.(${keys.slice(i, i + 100).join(',')})`, rows: null, note: '삭제' }); };\nconst delEach = (table, goneRows, cols) => { for (const r of goneRows) ops.push({ base, op: 'DELETE', table, url: `${base}/rest/v1/${table}?${cols.map((c) => `${c}=eq.${encodeURIComponent(r[c])}`).join('&')}`, rows: null, note: '삭제' }); };\npost('stores', 'store_id', dS.up.map((x) => x.r), '점포');\npost('store_road', 'store_id', dR.up.map((x) => x.r), '도로명');\npost('metric_grid', 'grid_id', dG.up.map((x) => x.r), '격자');\npost('metric_store_grid', 'store_id', dSG.up.map((x) => x.r), '점포 격자');\npost('metric_competition', 'store_id', dC.up.map((x) => x.r), '점포별 경쟁');\npost('metric_comp_summary', 'scope_type,scope_code,sub_code', dCS.up.map((x) => x.r), '경쟁 요약');\npost('metric_diversity', 'adong_code', dD.up.map((x) => x.r), '다양성');\npost('metric_lq', 'sigungu_code,sub_code', dL.up.map((x) => x.r), '입지계수');\ndelIn('metric_store_grid', 'store_id', dSG.gone.map((r) => r.store_id));\ndelIn('metric_competition', 'store_id', dC.gone.map((r) => r.store_id));\ndelIn('store_road', 'store_id', dR.gone.map((r) => r.store_id));\ndelIn('stores', 'store_id', dS.gone.map((r) => r.store_id));\ndelIn('metric_grid', 'grid_id', dG.gone.map((r) => r.grid_id));\nif (dCS.gone.length > 300 || dL.gone.length > 300) throw new Error('지표 요약에서 사라진 행이 너무 많습니다. 계산을 확인하세요.');\ndelEach('metric_comp_summary', dCS.gone, ['scope_type', 'scope_code', 'sub_code']);\ndelEach('metric_diversity', dD.gone, ['adong_code']);\ndelEach('metric_lq', dL.gone, ['sigungu_code', 'sub_code']);\nconst now = new Date().toISOString().slice(0, 19);\nconst meta = [{ key: 'base_month', value: baseMonth }, { key: 'source_file', value: `소상공인시장진흥공단 상가(상권)정보 API ${stdrYm}` },\n  { key: 'loaded_at', value: now }, { key: 'store_rows', value: String(stores.length) }];\npost('data_meta', 'key', meta, '적재 정보');\nconst count = (d) => ({ 새로: d.up.filter((x) => x.kind === 'new').length, 바뀜: d.up.filter((x) => x.kind === 'changed').length, 삭제: d.gone.length });\nconst summ = { 기준월: baseMonth, API점포수: stores.length, DB점포수: dbStores.size, 동수: Object.keys(apiTotal).length,\n  stores: count(dS), store_road: count(dR), metric_store_grid: count(dSG), metric_grid: count(dG), metric_competition: count(dC),\n  metric_comp_summary: count(dCS), metric_diversity: count(dD), metric_lq: count(dL), 쓰기요청수: ops.length };\nops[0] = { ...ops[0], summary: summ };\nreturn ops.map((o) => ({ json: o }));"
+      },
+      "id": "e5225fc7-d7f9-552d-9cde-721a00c5c6ff",
+      "name": "변경 계획 만들기",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        90
+      ]
+    },
+    {
+      "parameters": {
+        "method": "={{ $json.op }}",
+        "url": "={{ $json.url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Prefer",
+              "value": "={{ $json.op === 'POST' ? 'resolution=merge-duplicates,return=minimal' : 'return=minimal' }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.op === 'POST' ? JSON.stringify($json.rows) : '{}' }}",
+        "options": {
+          "timeout": 90000
+        }
+      },
+      "id": "25bad965-adfa-5c09-9d98-2fa4da0690c5",
+      "name": "Supabase에 쓰기",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1820,
+        90
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "ssg-supabase-secret",
+          "name": "Supabase secret 키"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const first = $('변경 계획 만들기').first().json;\nreturn [{ json: { 결과: '완료', ...first.summary } }];"
+      },
+      "id": "8756baa8-669b-51ea-9740-2f02bb928fd1",
+      "name": "결과 남기기",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        90
+      ]
+    }
+  ],
+  "connections": {
+    "수동 시험": {
+      "main": [
+        [
+          {
+            "node": "DB 읽을 목록 만들기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "매달 실행": {
+      "main": [
+        [
+          {
+            "node": "DB 읽을 목록 만들기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DB 읽을 목록 만들기": {
+      "main": [
+        [
+          {
+            "node": "DB 읽기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DB 읽기": {
+      "main": [
+        [
+          {
+            "node": "상가 API 요청 목록 만들기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "상가 API 요청 목록 만들기": {
+      "main": [
+        [
+          {
+            "node": "상가 API 호출",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "상가 API 호출": {
+      "main": [
+        [
+          {
+            "node": "변경 계획 만들기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "변경 계획 만들기": {
+      "main": [
+        [
+          {
+            "node": "Supabase에 쓰기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase에 쓰기": {
+      "main": [
+        [
+          {
+            "node": "결과 남기기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Seoul"
+  },
+  "pinData": {},
+  "tags": []
+}

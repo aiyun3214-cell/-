@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+sqlalchemy>=2.0
+pandas
+numpy
+scipy
+jinja2
+python-multipart
+httpx
+segno
+opencv-python
+pillow

@@ -1,0 +1,615 @@
+[
+ {
+  "id": 1,
+  "url": "https://www.youtube.com/shorts/Ry6ZmZmY8MY",
+  "platform": "youtube",
+  "kind": "shorts",
+  "video_id": "Ry6ZmZmY8MY",
+  "title": "도쿄 뒷골목 포장마차 라멘",
+  "thumbnail_url": "https://i.ytimg.com/vi/Ry6ZmZmY8MY/oardefault.jpg",
+  "meta_source": "oembed",
+  "field": "음식",
+  "rank": 4,
+  "embed_url": "https://www.youtube-nocookie.com/embed/Ry6ZmZmY8MY?autoplay=1",
+  "embeddable": 0,
+  "analysis_json": {
+   "basis": {
+    "text": "대표 프레임 4장",
+    "frames": 4
+   },
+   "hook": "대표 이미지: 완성된 라멘 그릇을 두 손으로 카메라 앞에 내미는 정면 구도",
+   "cut_rhythm": "프레임 3장에서 상반신, 손 클로즈업, 그릇 중간 샷으로 샷 크기가 달라짐(컷 길이는 확인 불가)",
+   "transition": null,
+   "composition": "세로 화면 중앙에 인물을 두고, 그릇을 아래쪽 중앙에 크게 배치",
+   "caption": "상단 중앙에 흰 큰 글자와 검은 외곽선, 바로 아래 노란 영문 보조 자막",
+   "sound": null,
+   "shop_version": "사장이 김 오르는 돼지국밥을 쟁반째 카메라 앞에 내밀고, 상단 중앙에 큰 흰 글자와 노란 보조 자막 넣기. 솥 작업과 위에서 본 고기 담기도 함께 담기.",
+   "why_popular": "대표 이미지에서 완성된 그릇을 정면으로 내밀어 결과물을 먼저 보여 줍니다. 큰 한글 자막과 영문 병기로 포장마차 라멘이라는 주제를 한눈에 전합니다. 프레임상 조리 손동작 클로즈업과 완성 장면이 함께 있어 과정과 결과를 모두 보여 주는 구성으로 보입니다.",
+   "scenes": [
+    {
+     "ref": "대표 이미지",
+     "description": "검은 모자·장갑의 요리사가 완성된 라멘 그릇을 두 손으로 카메라 쪽에 내밀고 정면을 봄",
+     "caption_position": "상단 중앙",
+     "caption_style": "흰색 큰 글자에 검은 외곽선, 아래줄에 노란 영문 보조 자막",
+     "sound": null
+    },
+    {
+     "ref": "자동 프레임 1",
+     "description": "포장마차 조리대 뒤에서 집게로 냄비 속 재료를 다루는 요리사의 상반신",
+     "caption_position": null,
+     "caption_style": null,
+     "sound": null
+    },
+    {
+     "ref": "자동 프레임 2",
+     "description": "장갑 낀 손을 크게 잡은 클로즈업. 위쪽에 간장 국물 그릇 여러 개가 보임",
+     "caption_position": null,
+     "caption_style": null,
+     "sound": null
+    },
+    {
+     "ref": "자동 프레임 3",
+     "description": "김이 오르는 가운데 완성된 라멘 그릇을 나무 조리대에 올리는 중간 거리 샷. 뒤에 다른 사람이 있음",
+     "caption_position": null,
+     "caption_style": null,
+     "sound": null
+    }
+   ]
+  },
+  "analysis_model": "Claude(에이전트 수동 분석)",
+  "analysis_at": "2026-11-26T04:44:02.370844",
+  "created_at": "2026-11-26T02:35:46.002166",
+  "fetched_at": "2026-11-26T02:42:54.878808"
+ },
+ {
+  "id": 2,
+  "url": "https://www.youtube.com/shorts/_QKm4AZ4CH8",
+  "platform": "youtube",
+  "kind": "shorts",
+  "video_id": "_QKm4AZ4CH8",
+  "title": "YEMOMILE LOOKBOOK👊 #룩북 #남녀공용 #unisex #데일리룩 #꾸안꾸룩 #대학생룩 #데이트룩 #ootd #outfit #fashion #패션 #코디추천",
+  "thumbnail_url": "https://i.ytimg.com/vi/_QKm4AZ4CH8/oardefault.jpg",
+  "meta_source": "oembed",
+  "field": "패션",
+  "rank": 1,
+  "embed_url": "https://www.youtube-nocookie.com/embed/_QKm4AZ4CH8?autoplay=1",
+  "embeddable": 1,
+  "analysis_json": {
+   "basis": {
+    "text": "대표 프레임 4장",
+    "frames": 4
+   },
+   "hook": "대표 이미지: 정면 전신 샷과 중앙의 'LOOK 3' 번호 자막으로 룩북 형식을 바로 알림",
+   "cut_rhythm": "프레임마다 코디가 다르고 자막 번호가 바뀜(룩마다 한 컷씩, 컷 길이는 확인 불가)",
+   "transition": null,
+   "composition": "같은 방, 같은 자리에 모델을 세로 화면 중앙 전신으로 고정하고 옷만 바꿈",
+   "caption": "화면 중앙에 흰색 세리프 'LOOK 번호' 한 줄, 마지막 프레임은 브랜드명",
+   "sound": null,
+   "shop_version": "룩북의 고정 구도와 번호 자막만 빌려, 홀의 같은 자리에서 사장이 상차림을 바꿔 가며 보여 주고 마지막 자막은 가게 이름으로 하기.",
+   "why_popular": "배경과 구도를 고정해 옷 차이만 눈에 들어오게 만든 룩북 구성입니다. LOOK 번호 자막이 룩을 세어 주어 끝까지 보게 만드는 장치로 보입니다. 마지막 프레임의 브랜드명으로 브랜드 노출까지 이어집니다.",
+   "scenes": [
+    {
+     "ref": "대표 이미지",
+     "description": "줄무늬 니트에 체크 셔츠, 와이드 카고 청바지를 입은 모델이 같은 방 중앙에 전신으로 서 있음",
+     "caption_position": "중앙(허리 높이)",
+     "caption_style": "흰색 세리프 글자 'LOOK 3', 짙은 그림자",
+     "sound": null
+    },
+    {
+     "ref": "자동 프레임 1",
+     "description": "붉은 패딩과 검은 카고 팬츠 차림으로 같은 위치·같은 각도에서 전신 촬영",
+     "caption_position": "중앙(가슴 높이)",
+     "caption_style": "흰색 세리프 글자 'LOOK 2', 그림자",
+     "sound": null
+    },
+    {
+     "ref": "자동 프레임 2",
+     "description": "검은 숏패딩과 밝은 와이드 데님 차림으로 옆을 보고 선 전신 샷",
+     "caption_position": "중앙(가슴 높이)",
+     "caption_style": "흰색 세리프 글자 'LOOK 4'",
+     "sound": null
+    },
+    {
+     "ref": "자동 프레임 3",
+     "description": "카모 패턴 퍼 후드 점퍼와 워싱 데님 차림의 전신 샷. 글자가 브랜드명으로 바뀜",
+     "caption_position": "중앙(가슴 높이)",
+     "caption_style": "흰색 세리프 글자 'YEMOMILE', 양옆에 같은 글자가 흐리게 번짐",
+     "sound": null
+    }
+   ]
+  },
+  "analysis_model": "Claude(에이전트 수동 분석)",
+  "analysis_at": "2026-11-26T03:12:57.155965",
+  "created_at": "2026-11-26T02:36:21.488141",
+  "fetched_at": "2026-11-26T02:42:56.957972"
+ },
+ {
+  "id": 3,
+  "url": "https://www.youtube.com/shorts/687mrwL50-8",
+  "platform": "youtube",
+  "kind": "shorts",
+  "video_id": "687mrwL50-8",
+  "title": "후쿠오카 여행 코스 15곳 총정리 🇯🇵",
+  "thumbnail_url": "https://i.ytimg.com/vi/687mrwL50-8/oardefault.jpg",
+  "meta_source": "oembed",
+  "field": "여행",
+  "rank": 2,
+  "embed_url": "https://www.youtube-nocookie.com/embed/687mrwL50-8?autoplay=1",
+  "embeddable": 1,
+  "analysis_json": {
+   "basis": {
+    "text": "대표 프레임 4장",
+    "frames": 4
+   },
+   "hook": "대표 이미지: 거대한 건담 앞에 선 사람 위에 '후쿠오카 가볼만한곳 15곳' 큰 제목을 얹음",
+   "cut_rhythm": "프레임마다 장소 번호(1, 9, 12)가 바뀌고 장소별 한 컷 안팎으로 구성된 것으로 보임(컷 길이는 확인 불가)",
+   "transition": null,
+   "composition": "세로 화면 상단에 제목과 장소 라벨, 인물이나 대상은 중앙~하단에 배치",
+   "caption": "상단 '번호. 장소명' 검은 박스 라벨, 중앙에 굵은 외곽선 흰 글자 자막",
+   "sound": null,
+   "shop_version": "여행 목록 영상의 구조만 빌려, 상단에 번호와 이름을 적은 라벨과 한 줄 설명을 두고 국밥집의 음식을 차례로 소개하기. 중앙 자막은 먹는 법 한마디로 쓰기.",
+   "why_popular": "'15곳' 목록 형식이라 끝까지 보면 정보를 다 얻는다는 기대를 줍니다. 장소마다 번호 라벨이 붙어 몇 번째인지 알 수 있고, 중앙 자막이 그 장소에서 할 일을 한 줄로 알려 줍니다. 'PDF 공유' 말풍선은 저장·공유를 유도하는 장치로 보입니다.",
+   "scenes": [
+    {
+     "ref": "대표 이미지",
+     "description": "건담 대형 입상을 올려다보는 남자의 뒷모습. 화면 위쪽은 제목 글자가 거의 덮음",
+     "caption_position": "상단~중앙, 오른쪽 아래에 말풍선",
+     "caption_style": "분홍 그라데이션 '후쿠오카', 주황 노랑 '가볼만한곳', 빨강 '15곳'에 굵은 외곽선, 구름 말풍선 '+PDF 공유'",
+     "sound": null
+    },
+    {
+     "ref": "자동 프레임 1",
+     "description": "'1. 후쿠오카 타워' 장소. 통유리 전망대에서 바다를 내다보는 남자의 뒷모습",
+     "caption_position": "상단 라벨, 중앙 자막",
+     "caption_style": "상단에 번호와 장소명 한 줄과 설명 한 줄(검은 박스), 중앙에 흰색 굵은 글자 '후쿠오카 타워에서'",
+     "sound": null
+    },
+    {
+     "ref": "자동 프레임 2",
+     "description": "'9. 텐진 지하상가' 장소. 망고 스프레드 병을 손에 들고 카메라에 가까이 보여 주는 클로즈업",
+     "caption_position": "상단 라벨, 중앙 자막",
+     "caption_style": "같은 상단 라벨 형식, 중앙에 흰색 글자 '스프레드 꼭 사오기'와 손가락 클릭 아이콘",
+     "sound": null
+    },
+    {
+     "ref": "자동 프레임 3",
+     "description": "'12. 라라포트 후쿠오카' 장소. 건담 입상을 아래에서 올려다본 넓은 샷",
+     "caption_position": "상단 라벨, 중앙 아래 자막",
+     "caption_style": "같은 상단 라벨 형식, 흰색 글자 '정해진 시간마다'",
+     "sound": null
+    }
+   ]
+  },
+  "analysis_model": "Claude(에이전트 수동 분석)",
+  "analysis_at": "2026-11-26T03:13:07.363998",
+  "created_at": "2026-11-26T02:36:22.597966",
+  "fetched_at": "2026-11-26T02:36:22.597966"
+ },
+ {
+  "id": 4,
+  "url": "https://www.youtube.com/shorts/6YboWkInyfY",
+  "platform": "youtube",
+  "kind": "shorts",
+  "video_id": "6YboWkInyfY",
+  "title": "춤과 보컬을 겸비한 L을 가져가 챌린지",
+  "thumbnail_url": "https://i.ytimg.com/vi/6YboWkInyfY/oardefault.jpg",
+  "meta_source": "oembed",
+  "field": "챌린지",
+  "rank": 3,
+  "embed_url": "https://www.youtube-nocookie.com/embed/6YboWkInyfY?autoplay=1",
+  "embeddable": 1,
+  "analysis_json": {
+   "basis": {
+    "text": "대표 프레임 4장",
+    "frames": 4
+   },
+   "hook": "대표 이미지: 상단 검은 띠의 '춤과 보컬을 겸비한 L을 가져가 챌린지' 제목과 전신 춤 동작",
+   "cut_rhythm": "프레임 4장이 같은 구도에서 동작만 다름. 컷 전환 여부와 길이는 확인 불가",
+   "transition": null,
+   "composition": "고정된 카메라, 세로 화면 중앙에 전신으로 춤추는 인물, 위쪽은 제목 띠",
+   "caption": "상단 띠에 두 줄 제목 고정, 중앙 위쪽에 색 있는 짧은 글자, 하단에 노란 글자 박스",
+   "sound": null,
+   "shop_version": "챌린지의 고정 카메라와 상단 제목 띠만 빌려, 사장이 가게 홀의 같은 자리에서 동작을 보여 주기. 하단에는 노란 글자 한 줄 자막을 넣기.",
+   "why_popular": "고정 화면에 제목 띠가 계속 남아 어떤 챌린지인지 처음부터 알려 줍니다. 같은 구도에서 동작만 달라져 따라 하기 쉬운 형식으로 보입니다. 하단의 노란 반응 자막은 시청자가 댓글처럼 읽는 재미를 더하는 것으로 보입니다.",
+   "scenes": [
+    {
+     "ref": "대표 이미지",
+     "description": "회색 후드 차림의 남자가 건물 입구 앞에서 두 팔을 올리고 춤추는 전신 샷. 동작이 흐릿하게 찍힘",
+     "caption_position": "상단 검은 띠, 계정명",
+     "caption_style": "검은 띠 안에 두 줄 제목. 첫 줄은 청록 배경 위 검은 글자, 둘째 줄은 큰 하늘색 글자. 계정명은 작은 반투명 흰 글자",
+     "sound": null
+    },
+    {
+     "ref": "자동 프레임 1",
+     "description": "같은 자리에서 팔을 굽혀 올린 춤 동작. 카메라 위치가 그대로",
+     "caption_position": "상단 띠, 중앙 위쪽, 하단",
+     "caption_style": "붉은 짧은 글자 '크림치즈 허니~', 아래쪽은 어두운 반투명 박스 위 노란 글자",
+     "sound": null
+    },
+    {
+     "ref": "자동 프레임 2",
+     "description": "같은 자리에서 몸을 낮추고 팔을 옆으로 벌린 동작",
+     "caption_position": "상단 띠, 중앙 위쪽",
+     "caption_style": "붉은 짧은 글자 '크리스 크로스~', 하단 자막은 이 프레임에서 안 보임",
+     "sound": null
+    },
+    {
+     "ref": "자동 프레임 3",
+     "description": "몸을 크게 틀며 한 팔을 뻗는 동작. 같은 자리, 같은 각도",
+     "caption_position": "상단 띠, 중앙 위쪽, 하단",
+     "caption_style": "분홍 짧은 글자 '야~ 채~', 하단은 어두운 반투명 박스 위 노란 글자",
+     "sound": null
+    }
+   ]
+  },
+  "analysis_model": "Claude(에이전트 수동 분석)",
+  "analysis_at": "2026-11-26T03:12:58.192638",
+  "created_at": "2026-11-26T02:36:23.768396",
+  "fetched_at": "2026-11-26T02:36:23.768396"
+ },
+ {
+  "id": 5,
+  "url": "https://www.youtube.com/shorts/7vS7KusvfK4",
+  "platform": "youtube",
+  "kind": "shorts",
+  "video_id": "7vS7KusvfK4",
+  "title": "랩으로 주문하는 존박",
+  "thumbnail_url": "https://i.ytimg.com/vi/7vS7KusvfK4/oardefault.jpg",
+  "meta_source": "oembed",
+  "field": "밈",
+  "rank": 5,
+  "embed_url": "https://www.youtube-nocookie.com/embed/7vS7KusvfK4?autoplay=1",
+  "embeddable": 1,
+  "analysis_json": {
+   "basis": {
+    "text": "대표 프레임 4장",
+    "frames": 4
+   },
+   "hook": "대표 이미지: 맥도날드 매장에서 붐박스를 멘 채 랩하는 얼굴 클로즈업과 '랩으로 주문하는' 제목",
+   "cut_rhythm": "프레임마다 얼굴 클로즈업과 매장 넓은 샷이 섞여 나옴(컷 길이는 확인 불가)",
+   "transition": null,
+   "composition": "가로 영상을 세로 화면 가운데에 넣고, 위는 제목 칸, 아래는 검은 여백으로 둠",
+   "caption": "상단에 흰색 얇은 제목 두 줄, 영상 하단에 ♬가 붙은 연두색 가사 자막(한글·영문)",
+   "sound": null,
+   "shop_version": "사장이 가게 홀에서 주문받는 장면을 말하듯 리듬 있게 찍기. 상단에 설정을 알리는 제목을, 하단에 ♬ 붙은 한 줄 자막으로 말을 글자로 따라 보이기.",
+   "why_popular": "맥도날드라는 익숙한 장소에서 랩으로 주문한다는 설정이 제목만으로 전달됩니다. 하단 가사 자막이 영상의 말을 글자로 따라 읽게 해 줍니다. 붐박스를 멘 인물의 클로즈업이 대표 이미지에서 바로 눈에 들어옵니다.",
+   "scenes": [
+    {
+     "ref": "대표 이미지",
+     "description": "비니와 야구 점퍼 차림의 남자가 붐박스를 어깨에 메고 손짓하며 노래하듯 말하는 얼굴 클로즈업. 가로 영상이 세로 화면 가운데에 들어가 있음",
+     "caption_position": "상단 제목, 영상 하단",
+     "caption_style": "상단에 흰색 얇은 두 줄 제목, 하단에 ♬ 기호와 연두색 가사 한 줄",
+     "sound": null
+    },
+    {
+     "ref": "자동 프레임 1",
+     "description": "매장 안에서 가방 같은 물건을 만지는 남자와 뒤쪽의 다른 사람이 함께 잡힌 중간 샷",
+     "caption_position": "상단 제목, 영상 하단",
+     "caption_style": "상단 제목 유지, 하단에 ♬와 작은 연두색 영문 자막",
+     "sound": null
+    },
+    {
+     "ref": "자동 프레임 2",
+     "description": "붐박스를 멘 채 카메라를 향해 말하는 클로즈업. 대표 이미지와 같은 장면대",
+     "caption_position": "상단 제목, 영상 하단",
+     "caption_style": "상단 제목 유지, 하단에 ♬와 연두색 한글 자막",
+     "sound": null
+    },
+    {
+     "ref": "자동 프레임 3",
+     "description": "매장 전체와 벽의 인물 포스터, 가운데 선 남자와 옆에 서 있는 사람을 담은 넓은 샷",
+     "caption_position": "상단 제목",
+     "caption_style": "상단 제목만 보이고 하단 자막은 이 프레임에서 안 보임",
+     "sound": null
+    }
+   ]
+  },
+  "analysis_model": "Claude(에이전트 수동 분석)",
+  "analysis_at": "2026-11-26T03:12:58.713402",
+  "created_at": "2026-11-26T02:36:26.052331",
+  "fetched_at": "2026-11-26T02:36:26.052331"
+ },
+ {
+  "id": 6,
+  "url": "https://www.youtube.com/shorts/y5PRP0nQvvc",
+  "platform": "youtube",
+  "kind": "shorts",
+  "video_id": "y5PRP0nQvvc",
+  "title": "광안리 부수는 시원한 코디추천⛱️ #룩북 #lookbook #휴양지룩 #바다 #여행룩 #ootd #outfit #fashion #오늘뭐입지",
+  "thumbnail_url": "https://i.ytimg.com/vi/y5PRP0nQvvc/oardefault.jpg",
+  "meta_source": "oembed",
+  "field": "패션",
+  "rank": 6,
+  "embed_url": "https://www.youtube-nocookie.com/embed/y5PRP0nQvvc?autoplay=1",
+  "embeddable": 0,
+  "analysis_json": {
+   "basis": {
+    "text": "대표 프레임 4장(2장은 같은 장면)",
+    "frames": 4
+   },
+   "hook": "대표 이미지: 신체 정보(162cm 44kg)와 '광안리 부수는 시원한 코디 추천' 제목을 화면 중앙에 얹음",
+   "cut_rhythm": "프레임마다 코디가 달라지고 자막 단어(PIGTAILS, PANTS)가 바뀜(컷 길이는 확인 불가)",
+   "transition": null,
+   "composition": "얼굴 윗부분을 화면 밖에 두고 의상 전체를 세로 화면에 가득 채움. 옷걸이 배경은 고정",
+   "caption": "중앙에 흰색 세리프 제목, 신체 정보는 굵은 고딕. 코디 부분 이름은 양옆에 흐린 큰 글자",
+   "sound": null,
+   "shop_version": "얼굴은 화면 밖에 두고 같은 자리에서 앞치마 차림을 바꿔 가며 출근 코디처럼 보여 주기. 가운데에 큰 영어 단어 하나를 넣고 마지막에 국밥 쟁반 들기.",
+   "why_popular": "키와 몸무게가 제목 바로 아래에 있어 비슷한 체형의 시청자가 코디를 따라 입기 쉽습니다. 코디마다 PIGTAILS, PANTS 같은 한 단어 자막이 붙어 어떤 요소를 보라는지 알려 줍니다. 배경이 고정되어 옷 차이가 잘 보입니다.",
+   "scenes": [
+    {
+     "ref": "대표 이미지",
+     "description": "얼굴 아래부터 발까지 담은 코디 샷. 회색 로고 긴팔 티, 검은 와이드 팬츠, 흰 퍼 슬리퍼. 뒤에 옷걸이와 가방이 보임",
+     "caption_position": "중앙(허리 위)",
+     "caption_style": "흰색 세리프 두 줄 제목 '광안리 부수는 시원한 코디 추천', 그 아래 굵은 고딕 '162cm 44kg'",
+     "sound": null
+    },
+    {
+     "ref": "자동 프레임 1",
+     "description": "머리를 땋은 모델이 흰 민소매 티와 흰 카고 팬츠를 입은 코디 샷",
+     "caption_position": "중앙(가슴 아래)",
+     "caption_style": "흰색 세리프 'PIGTAILS', 양옆에 같은 글자가 크고 흐리게 번짐",
+     "sound": null
+    },
+    {
+     "ref": "자동 프레임 2·3",
+     "description": "검은 탱크톱과 회색 반바지, 양말과 운동화 코디 전신 샷. 두 프레임이 같은 장면",
+     "caption_position": "중앙(가슴 높이)",
+     "caption_style": "흰색 세리프 'PANTS', 양옆에 같은 글자가 크고 흐리게 번짐",
+     "sound": null
+    }
+   ]
+  },
+  "analysis_model": "Claude(에이전트 수동 분석)",
+  "analysis_at": "2026-11-26T04:44:02.792856",
+  "created_at": "2026-11-26T02:36:27.241298",
+  "fetched_at": "2026-11-26T02:42:55.900905"
+ },
+ {
+  "id": 7,
+  "url": "https://www.youtube.com/shorts/upS53bzB9VA",
+  "platform": "youtube",
+  "kind": "shorts",
+  "video_id": "upS53bzB9VA",
+  "title": "국내 온천스파 베스트5",
+  "thumbnail_url": "https://i.ytimg.com/vi/upS53bzB9VA/oardefault.jpg",
+  "meta_source": "oembed",
+  "field": "여행",
+  "rank": 7,
+  "embed_url": "https://www.youtube-nocookie.com/embed/upS53bzB9VA?autoplay=1",
+  "embeddable": 1,
+  "analysis_json": {
+   "basis": {
+    "text": "대표 프레임 4장",
+    "frames": 4
+   },
+   "hook": "대표 이미지: 눈 덮인 노천 온천 풍경 위에 '뜨끈뜨끈 겨울여행 온천스파 BEST5' 제목",
+   "cut_rhythm": "프레임마다 장소 번호(1, 2, 4)와 장소가 바뀜. 장소별 컷 길이는 확인 불가",
+   "transition": null,
+   "composition": "세로 화면 중앙에 풍경과 인물, 위쪽 3분의 1에 제목·장소 자막, 아래에 계정명",
+   "caption": "상단 중앙에 번호와 장소명 한 줄, 하단 중앙에 작은 계정명. 대표 이미지는 붉은 박스 강조",
+   "sound": null,
+   "shop_version": "온천 영상의 구조만 빌려, 상단에 제목과 번호·이름 자막을 두고 가게 안 풍경과 김 오르는 국밥을 넓게 담기. 하단 중앙에 가게 계정명을 작게 넣기.",
+   "why_popular": "겨울과 온천이라는 계절 키워드, BEST5라는 목록 형식이 제목에서 바로 전달됩니다. 장소마다 번호와 이름이 붙어 따로 저장해 두기 좋습니다. 눈 덮인 노천탕 같은 풍경이 대표 이미지로 쓰여 시선을 끕니다.",
+   "scenes": [
+    {
+     "ref": "대표 이미지",
+     "description": "눈 덮인 숲속 노천 온천에서 김이 오르고 두 사람이 앉아 있는 넓은 풍경. 앞쪽에 큰 바위",
+     "caption_position": "상단 3분의 1, 하단 계정명",
+     "caption_style": "흰 글자 '뜨끈뜨끈 겨울여행', 붉은 박스 강조 '온천스파', 흰색 굵은 'BEST5', 하단 중앙 흰색 계정명",
+     "sound": null
+    },
+    {
+     "ref": "자동 프레임 1",
+     "description": "'1. 무주 덕유산리조트 노천탕' 장소. 눈 속 노천탕에서 물놀이하는 사람들",
+     "caption_position": "상단 중앙, 하단 계정명",
+     "caption_style": "흰색 굵은 글자로 번호와 장소명, 하단 중앙에 작은 계정명",
+     "sound": null
+    },
+    {
+     "ref": "자동 프레임 2",
+     "description": "'2. 부산 클럽디오아시스' 장소. 원통형 나무 사우나 안에 모자를 쓰고 앉은 사람, 창밖으로 도시가 보임",
+     "caption_position": "상단 중앙, 하단 계정명",
+     "caption_style": "같은 형식의 흰색 굵은 번호·장소명, 하단 중앙 계정명",
+     "sound": null
+    },
+    {
+     "ref": "자동 프레임 3",
+     "description": "'4. 예산 스플라스 리솜' 장소. 실내 워터파크에서 기차 모양 물놀이 기구를 탄 어린이",
+     "caption_position": "상단 중앙, 하단 계정명",
+     "caption_style": "같은 형식의 흰색 굵은 번호·장소명, 하단 중앙 계정명",
+     "sound": null
+    }
+   ]
+  },
+  "analysis_model": "Claude(에이전트 수동 분석)",
+  "analysis_at": "2026-11-26T03:13:07.883830",
+  "created_at": "2026-11-26T02:36:28.400329",
+  "fetched_at": "2026-11-26T02:36:28.400329"
+ },
+ {
+  "id": 8,
+  "url": "https://www.youtube.com/shorts/RNm82-sjiys",
+  "platform": "youtube",
+  "kind": "shorts",
+  "video_id": "RNm82-sjiys",
+  "title": "요즘 한국에서 핫한 챌린지 2탄",
+  "thumbnail_url": "https://i.ytimg.com/vi/RNm82-sjiys/oardefault.jpg",
+  "meta_source": "oembed",
+  "field": "챌린지",
+  "rank": 8,
+  "embed_url": "https://www.youtube-nocookie.com/embed/RNm82-sjiys?autoplay=1",
+  "embeddable": 1,
+  "analysis_json": {
+   "basis": {
+    "text": "대표 프레임 4장",
+    "frames": 4
+   },
+   "hook": "대표 이미지: 공중으로 뛰어오른 댄서와 상단 '요즘 한국에서 핫한 챌린지 2탄' 제목",
+   "cut_rhythm": "프레임 4장이 같은 벽 앞의 춤 동작이며 영문 가사와 번역이 바뀜. 컷 길이는 확인 불가",
+   "transition": null,
+   "composition": "상단 제목 띠 아래에 영상, 인물은 중앙에 전신, 하단에 댓글 캡처 카드 고정",
+   "caption": "상단 노랑·흰 두 줄 제목 띠, 중앙에 영문·한글 이중 자막, 하단 댓글 카드",
+   "sound": null,
+   "shop_version": "상단 두 줄 제목 띠를 두고 어두운 벽 앞에서 사장이 크게 등장해 춤추기. 하단 카드에는 가게 이름과 메뉴를 넣기.",
+   "why_popular": "'2탄'이라는 제목이 시리즈 형식임을 알려 이어 보게 만듭니다. 영문 가사와 한글 번역을 함께 보여 줘 외국 춤 영상도 이해하기 쉽습니다. 하단 댓글 카드가 시청자 반응을 함께 보여 주는 장치로 보입니다.",
+   "scenes": [
+    {
+     "ref": "대표 이미지",
+     "description": "후드와 마스크 차림의 댄서가 공중에서 몸을 접어 뛰어오르는 순간. 어두운 회색 벽 배경",
+     "caption_position": "상단 띠, 좌상단, 중앙, 하단",
+     "caption_style": "검은 띠에 노란 첫 줄과 흰 둘째 줄의 굵은 제목, 좌상단에 이탤릭 이름표, 중앙에 영문(연두)과 한글(흰색) 이중 자막, 하단에 댓글 캡처 카드",
+     "sound": null
+    },
+    {
+     "ref": "자동 프레임 1",
+     "description": "같은 벽 앞에서 한쪽 팔을 뻗고 선 댄서의 전신 샷",
+     "caption_position": "상단 띠, 중앙 아래, 하단",
+     "caption_style": "영문 가사(연두)와 한글 번역(흰색) 두 줄, 하단에 같은 댓글 카드",
+     "sound": null
+    },
+    {
+     "ref": "자동 프레임 2",
+     "description": "몸을 비틀며 팔을 뻗은 댄서의 전신 샷. 자막이 없는 구간",
+     "caption_position": "상단 띠, 하단",
+     "caption_style": "상단 제목 띠와 하단 댓글 카드만 보임",
+     "sound": null
+    },
+    {
+     "ref": "자동 프레임 3",
+     "description": "양팔을 벌리고 서 있는 댄서의 전신 샷",
+     "caption_position": "상단 띠, 중앙 아래, 하단",
+     "caption_style": "영문 가사(연두)와 한글 번역(흰색) 두 줄, 하단에 댓글 카드",
+     "sound": null
+    }
+   ]
+  },
+  "analysis_model": "Claude(에이전트 수동 분석)",
+  "analysis_at": "2026-11-26T04:44:03.223731",
+  "created_at": "2026-11-26T02:36:29.541037",
+  "fetched_at": "2026-11-26T02:36:29.541037"
+ },
+ {
+  "id": 9,
+  "url": "https://www.youtube.com/shorts/uRI3K8JFeIg",
+  "platform": "youtube",
+  "kind": "shorts",
+  "video_id": "uRI3K8JFeIg",
+  "title": "자취하면서 가장 많이 만들어 먹은 요리",
+  "thumbnail_url": "https://i.ytimg.com/vi/uRI3K8JFeIg/oardefault.jpg",
+  "meta_source": "oembed",
+  "field": "음식",
+  "rank": 9,
+  "embed_url": "https://www.youtube-nocookie.com/embed/uRI3K8JFeIg?autoplay=1",
+  "embeddable": 1,
+  "analysis_json": {
+   "basis": {
+    "text": "대표 프레임 4장",
+    "frames": 4
+   },
+   "hook": "대표 이미지: 완성된 덮밥을 두 손으로 내밀고 '간장 계란밥보다 부타타마고동' 큰 글자",
+   "cut_rhythm": "프레임마다 조리 장면과 완성 그릇이 번갈아 나옴. 컷 길이는 확인 불가",
+   "transition": null,
+   "composition": "세로 화면 위에 제목, 가운데 아래에 음식과 손. 조리 장면은 위에서 내려다보는 시점",
+   "caption": "큰 흰색 제목에 노란 보조 문구, 조리 중에는 하단 중앙에 짧은 자막 한 줄",
+   "sound": null,
+   "shop_version": "상단에 작은 노란 비교 문구와 큰 흰 글자 메뉴 이름을 넣고, 끓이는 장면은 위에서 내려다보며 하단 중앙에 짧은 자막을 달기. 완성 장면은 두 손으로 받쳐 보이기.",
+   "why_popular": "'간장 계란밥보다'라는 비교 문구로 익숙한 음식의 업그레이드 버전임을 알립니다. 대표 이미지에서 윤기 나는 고기와 달걀이 크게 보여 먹음직스럽습니다. 재료 양('설탕 1큰술')이 자막으로 바로 나와 따라 만들 수 있는 레시피 형식으로 보입니다.",
+   "scenes": [
+    {
+     "ref": "대표 이미지",
+     "description": "완성된 덮밥 그릇을 두 손바닥 위에 올려 카메라 가까이 내민 클로즈업. 고기와 반숙 달걀이 보임",
+     "caption_position": "상단~중앙",
+     "caption_style": "노란색 작은 글자 '간장 계란밥보다' 아래에 흰색 아주 큰 굵은 글자 '부타타마고동', 그림자",
+     "sound": null
+    },
+    {
+     "ref": "자동 프레임 1",
+     "description": "컵에 푼 달걀을 고기·양파가 끓는 팬에 붓는 조리 장면. 위쪽에서 내려다본 구도",
+     "caption_position": "하단 중앙",
+     "caption_style": "작은 글자 한마디 '에..'",
+     "sound": null
+    },
+    {
+     "ref": "자동 프레임 2",
+     "description": "계량스푼으로 팬 위에 설탕을 넣는 정면 중간 샷. 조리하는 사람은 허리 아래만 보임",
+     "caption_position": "하단 중앙",
+     "caption_style": "흰색 굵은 글자 '설탕 1큰술'",
+     "sound": null
+    },
+    {
+     "ref": "자동 프레임 3",
+     "description": "완성된 덮밥 그릇을 두 손으로 받쳐 보여 주는 장면. 대표 이미지와 같은 자세",
+     "caption_position": "하단 중앙",
+     "caption_style": "노란색 굵은 글자 '비주얼이 조금 살고요'",
+     "sound": null
+    }
+   ]
+  },
+  "analysis_model": "Claude(에이전트 수동 분석)",
+  "analysis_at": "2026-11-26T03:13:00.790259",
+  "created_at": "2026-11-26T02:36:30.667017",
+  "fetched_at": "2026-11-26T02:36:30.667017"
+ },
+ {
+  "id": 10,
+  "url": "https://www.youtube.com/shorts/1l9nFoD3Nfw",
+  "platform": "youtube",
+  "kind": "shorts",
+  "video_id": "1l9nFoD3Nfw",
+  "title": "A2O LITE ‘NEON’ 패러디 모음",
+  "thumbnail_url": "https://i.ytimg.com/vi/1l9nFoD3Nfw/hq2.jpg",
+  "meta_source": "oembed",
+  "field": "밈",
+  "rank": 10,
+  "embed_url": "https://www.youtube-nocookie.com/embed/1l9nFoD3Nfw?autoplay=1",
+  "embeddable": 1,
+  "analysis_json": {
+   "basis": {
+    "text": "대표 프레임 4장",
+    "frames": 4
+   },
+   "hook": "대표 이미지: 두 사람이 나란히 같은 춤 자세를 취하고 위에 '이 춤, 끝은 어디?' 제목",
+   "cut_rhythm": "프레임마다 출연자가 바뀌고(사람, 고양이, 다른 두 사람) 같은 두 사람 구도가 반복됨. 컷 길이는 확인 불가",
+   "transition": null,
+   "composition": "화면 가운데에 두 대상을 나란히 배치. 상단 제목 영역과 하단 자막 영역은 고정",
+   "caption": "상단 알약 라벨, 청록 강조 제목, 'AI 패러디 모음' 라벨 고정. 하단에 노란 글자 검은 박스 자막",
+   "sound": null,
+   "shop_version": "패러디 모음의 구조만 빌려, 상단 제목과 라벨을 고정하고 사장과 한 사람이 나란히 같은 자세를 취하는 장면을 반복하기. 하단 노란 글자 검은 박스로 한 줄씩 농담 붙이기.",
+   "why_popular": "상단 제목이 계속 고정돼 '이 춤이 어디까지 가는지'를 궁금하게 만드는 모음 형식입니다. 하단 자막이 사람에서 고양이로 바뀌는 흐름에 한 줄씩 농담을 붙입니다. 두 대상이 같은 자세를 취하는 구도라 누가 바뀌어도 같은 춤임을 알 수 있습니다.",
+   "scenes": [
+    {
+     "ref": "대표 이미지",
+     "description": "무대 위에서 양복 차림 남자와 가죽 재킷 차림 남자가 나란히 같은 춤 자세를 취함. 세로 영상이 가로 틀 가운데에 들어가 있고 양옆은 확대·흐림 처리",
+     "caption_position": "상단 3줄, 하단 중앙",
+     "caption_style": "검은 알약 모양 라벨 'A2O LITE · NEON', 그 아래 흰색·청록 큰 제목 '이 춤, 끝은 어디?', 작은 검은 라벨 'AI 패러디 모음', 하단에 노란 글자 검은 박스 '캐스팅이 갑자기 커짐'",
+     "sound": null
+    },
+    {
+     "ref": "자동 프레임 1",
+     "description": "대표 이미지와 같은 두 남자의 춤 장면(같은 구간)",
+     "caption_position": "상단, 하단 중앙",
+     "caption_style": "상단 제목·라벨 그대로, 하단 노란 글자 검은 박스 '캐스팅이 갑자기 커짐'",
+     "sound": null
+    },
+    {
+     "ref": "자동 프레임 2",
+     "description": "하얀 바닥 위에서 고양이 두 마리가 뒷발로 서서 앞발을 들고 춤추는 듯한 장면",
+     "caption_position": "상단, 하단 중앙",
+     "caption_style": "상단 제목·라벨 그대로, 하단 노란 글자 검은 박스 '결국 종족까지 바뀜'",
+     "sound": null
+    },
+    {
+     "ref": "자동 프레임 3",
+     "description": "어두운 무대에서 비니와 머리띠를 한 두 사람이 같은 자세로 춤추는 장면. 화면 안쪽 하단에 날짜 표기",
+     "caption_position": "상단, 하단 중앙",
+     "caption_style": "상단 제목·라벨 그대로, 하단 노란 글자 두 줄 '이쯤 되면 AI 세계관 대통합'",
+     "sound": null
+    }
+   ]
+  },
+  "analysis_model": "Claude(에이전트 수동 분석)",
+  "analysis_at": "2026-11-26T03:13:01.298459",
+  "created_at": "2026-11-26T02:36:31.843392",
+  "fetched_at": "2026-11-26T02:36:31.843392"
+ }
+]

@@ -1,0 +1,38 @@
+{
+ "video_id": "Ry6ZmZmY8MY",
+ "shots": {
+  "C1": {
+   "camera": "rear", "tilt": {"down": 20, "tol": 10},
+   "setup": "삼각대를 사장님 정면 약 90cm에 두고, 뚝배기보다 40cm 위에서 살짝 내려다봅니다.",
+   "shapes": [
+    {"shape": "person_cap", "x": 4, "y": 12, "w": 92, "h": 58, "color": "person", "label": "사장님 얼굴", "labelAt": "top"},
+    {"shape": "counter", "x": 0, "y": 84, "w": 100, "h": 8, "color": "prop"},
+    {"shape": "tray_ttukbaegi", "x": 20, "y": 56, "w": 60, "h": 22, "color": "food", "from": 0, "to": 6, "label": "여기에 내려놓기"},
+    {"shape": "tray_ttukbaegi", "x": 8, "y": 57, "w": 84, "h": 28, "color": "food", "from": 6, "to": 18, "label": "여기까지 밀기"}
+   ]
+  },
+  "C2": {
+   "camera": "rear", "tilt": {"down": 10, "tol": 10},
+   "setup": "삼각대를 솥 앞 비스듬히 45도, 가슴 높이, 약 1.2m에 둡니다.",
+   "shapes": [
+    {"shape": "person_cap_side", "x": 18, "y": 12, "w": 66, "h": 54, "color": "person", "label": "사장님", "labelAt": "top"},
+    {"shape": "big_pot", "x": 12, "y": 60, "w": 72, "h": 28, "color": "prop", "label": "국솥"},
+    {"shape": "ladle", "x": 22, "y": 40, "w": 30, "h": 28, "color": "hand"},
+    {"shape": "steam", "x": 28, "y": 50, "w": 40, "h": 14, "color": "prop"}
+   ]
+  },
+  "C3": {
+   "camera": "rear", "tilt": {"down": 90, "tol": 8},
+   "setup": "휴대폰을 조리대 위 약 60cm에서 바닥을 향해 수평으로 둡니다.",
+   "shapes": [
+    {"shape": "ttukbaegi_top", "x": 12, "y": 22, "w": 27, "h": 16, "color": "prop"},
+    {"shape": "ttukbaegi_top", "x": 38, "y": 16, "w": 27, "h": 16, "color": "prop"},
+    {"shape": "ttukbaegi_top", "x": 64, "y": 10, "w": 27, "h": 16, "color": "prop"},
+    {"shape": "ttukbaegi_top", "x": 12, "y": 44, "w": 70, "h": 40, "color": "food", "label": "고기 담을 뚝배기"},
+    {"shape": "hand_left", "x": 4, "y": 70, "w": 34, "h": 28, "color": "hand", "from": 3, "to": 9},
+    {"shape": "hand_tongs", "x": 58, "y": 66, "w": 36, "h": 32, "color": "hand", "from": 3, "to": 9, "label": "고기"},
+    {"shape": "ladle_pour", "x": 46, "y": 32, "w": 50, "h": 30, "color": "hand", "from": 9, "to": 14, "label": "국물"}
+   ]
+  }
+ }
+}

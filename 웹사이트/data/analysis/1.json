@@ -1,0 +1,44 @@
+{
+  "basis": {
+    "text": "대표 프레임 4장",
+    "frames": 4
+  },
+  "scenes": [
+    {
+      "ref": "대표 이미지",
+      "description": "검은 모자·장갑의 요리사가 완성된 라멘 그릇을 두 손으로 카메라 쪽에 내밀고 정면을 봄",
+      "caption_position": "상단 중앙",
+      "caption_style": "흰색 큰 글자에 검은 외곽선, 아래줄에 노란 영문 보조 자막",
+      "sound": null
+    },
+    {
+      "ref": "자동 프레임 1",
+      "description": "포장마차 조리대 뒤에서 집게로 냄비 속 재료를 다루는 요리사의 상반신",
+      "caption_position": null,
+      "caption_style": null,
+      "sound": null
+    },
+    {
+      "ref": "자동 프레임 2",
+      "description": "장갑 낀 손을 크게 잡은 클로즈업. 위쪽에 간장 국물 그릇 여러 개가 보임",
+      "caption_position": null,
+      "caption_style": null,
+      "sound": null
+    },
+    {
+      "ref": "자동 프레임 3",
+      "description": "김이 오르는 가운데 완성된 라멘 그릇을 나무 조리대에 올리는 중간 거리 샷. 뒤에 다른 사람이 있음",
+      "caption_position": null,
+      "caption_style": null,
+      "sound": null
+    }
+  ],
+  "hook": "대표 이미지: 완성된 라멘 그릇을 두 손으로 카메라 앞에 내미는 정면 구도",
+  "cut_rhythm": "프레임 3장에서 상반신, 손 클로즈업, 그릇 중간 샷으로 샷 크기가 달라짐(컷 길이는 확인 불가)",
+  "transition": null,
+  "composition": "세로 화면 중앙에 인물을 두고, 그릇을 아래쪽 중앙에 크게 배치",
+  "caption": "상단 중앙에 흰 큰 글자와 검은 외곽선, 바로 아래 노란 영문 보조 자막",
+  "sound": null,
+  "shop_version": "사장이 김 오르는 돼지국밥을 쟁반째 카메라 앞에 내밀고, 상단 중앙에 큰 흰 글자와 노란 보조 자막 넣기. 솥 작업과 위에서 본 고기 담기도 함께 담기.",
+  "why_popular": "대표 이미지에서 완성된 그릇을 정면으로 내밀어 결과물을 먼저 보여 줍니다. 큰 한글 자막과 영문 병기로 포장마차 라멘이라는 주제를 한눈에 전합니다. 프레임상 조리 손동작 클로즈업과 완성 장면이 함께 있어 과정과 결과를 모두 보여 주는 구성으로 보입니다."
+}

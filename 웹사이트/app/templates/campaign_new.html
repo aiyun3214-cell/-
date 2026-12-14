@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% import "_steps.html" as st %}
+{% block title %}지역과 업종 - 소성공인{% endblock %}
+{% block content %}
+<section class="hero small">
+  <h1>어디에서, 어떤 가게를 하시나요?</h1>
+  <p>지역과 업종에 맞춰 마케팅을 준비합니다.</p>
+</section>
+{{ st.steps(1) }}
+<section class="card apply-card">
+  {% if errors %}<ul class="errors" role="alert">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+  <form method="post" action="/app/new" class="form">
+    <label>구
+      <select name="gu" id="new-gu" required>
+        <option value="">선택해 주세요</option>
+        <optgroup label="광주광역시">
+        {% for g in gus %}<option value="{{ g.code }}" {% if form.get('gu') == g.code %}selected{% endif %}>{{ g.name }}</option>{% endfor %}
+        </optgroup>
+      </select>
+    </label>
+    <label>동 <span class="hint">(고르지 않아도 됩니다)</span>
+      <select name="dong" id="new-dong" data-dong-for="gu" data-selected="{{ form.get('dong', '') }}">
+        <option value="">구 전체</option>
+      </select>
+    </label>
+    <label>업종
+      <select name="industry" id="new-industry" required>
+        <option value="">선택해 주세요</option>
+        <optgroup label="자주 고르는 업종">
+        {% for s in ind.subs %}<option value="sub:{{ s.code }}" {% if form.get('industry') == 'sub:' ~ s.code %}selected{% endif %}>{{ s.name }}</option>{% endfor %}
+        </optgroup>
+        <optgroup label="그 밖의 업종(대분류)">
+        {% for l in ind.larges %}<option value="large:{{ l.code }}" {% if form.get('industry') == 'large:' ~ l.code %}selected{% endif %}>{{ l.name }}</option>{% endfor %}
+        </optgroup>
+      </select>
+    </label>
+    <button type="submit" class="btn">다음</button>
+  </form>
+  <p class="hint">지금은 광주광역시 5개 구만 고를 수 있습니다.</p>
+</section>
+<script type="application/json" id="dong-data">{{ dong_json|safe }}</script>
+{% endblock %}

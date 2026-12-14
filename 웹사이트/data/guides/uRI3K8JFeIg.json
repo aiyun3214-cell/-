@@ -1,0 +1,433 @@
+{
+ "video_id": "uRI3K8JFeIg",
+ "title": "오늘 점심은 돼지국밥",
+ "summary": "완성 그릇을 두 손으로 내밀며 시작해, 위에서 본 붓기와 정면에서 재료 넣기를 거쳐 같은 자세로 끝나는 형식",
+ "same": [
+  "작은 노란 문구 + 아주 큰 흰 메뉴 이름",
+  "두 손바닥 위에 올린 그릇을 카메라 가까이",
+  "위에서 내려다본 붓기",
+  "허리 아래만 보이는 정면 숟가락 장면",
+  "하단 가운데 짧은 자막",
+  "처음과 같은 자세로 마무리"
+ ],
+ "different": [
+  "덮밥 대신 돼지국밥",
+  "뜨거운 그릇은 넓은 나무 받침에 올려 받침을 받치기"
+ ],
+ "people": [
+  {
+   "role": "사장님(손과 몸 일부만 출연)",
+   "count": "1명",
+   "need": "필수"
+  },
+  {
+   "role": "촬영 담당",
+   "count": "1명",
+   "need": "필수 (두 손을 쓰는 장면이 많음)"
+  }
+ ],
+ "backgrounds": [
+  {
+   "name": "짙은 나무 식탁",
+   "condition": "그릇과 손 말고는 비어 있음",
+   "alternative": "짙은 색 천을 깐 식탁",
+   "shots": "촬영 1"
+  },
+  {
+   "name": "화구 앞 조리대",
+   "condition": "냄비가 검은색에 가깝고 뒤가 정리됨",
+   "alternative": "휴대용 버너를 놓은 식탁",
+   "shots": "촬영 2, 3"
+  }
+ ],
+ "props": [
+  "국밥 그릇 또는 뚝배기",
+  "넓은 나무 받침",
+  "삶은 고기를 담은 냄비",
+  "국물 담은 계량컵이나 주전자",
+  "양념과 숟가락"
+ ],
+ "wardrobe": "짙은 색 앞치마, 맨손 또는 위생장갑",
+ "prepare": [
+  "촬영 2 → 3 → 1 순서",
+  "촬영 1의 국밥은 김은 나되 끓지 않는 온도로 식혀 두기"
+ ],
+ "shots": [
+  {
+   "id": "C1",
+   "title": "두 손으로 국밥 내밀기",
+   "type": "video",
+   "length_sec": 16,
+   "place": "짙은 나무 식탁",
+   "people": "사장님 두 손",
+   "camera": {
+    "position": "사장님 맞은편에서 내려다보기",
+    "height": "그릇 위 약 50cm, 60도",
+    "distance": "약 50cm",
+    "mount": "촬영 담당이 두 손으로 고정"
+   },
+   "layout": [
+    {
+     "label": "자막 자리",
+     "x": 5,
+     "y": 12,
+     "w": 75,
+     "h": 12,
+     "kind": "text"
+    },
+    {
+     "label": "국밥(받침 위)",
+     "x": 5,
+     "y": 32,
+     "w": 85,
+     "h": 40,
+     "kind": "subject"
+    },
+    {
+     "label": "두 손",
+     "x": 45,
+     "y": 24,
+     "w": 48,
+     "h": 64,
+     "kind": "hand"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "식탁만 보임",
+     "action": "화면 밖에서 받침을 들고 기다리기"
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "screen": "국밥이 화면으로 들어옴",
+     "action": "두 손바닥으로 받쳐 카메라 가까이 올리기"
+    },
+    {
+     "from": 6,
+     "to": 10,
+     "screen": "국밥이 화면 가운데에 크게",
+     "action": "흔들리지 않게 4초 멈추기"
+    },
+    {
+     "from": 10,
+     "to": 13,
+     "screen": "그릇을 살짝 기울여 속이 보임",
+     "action": "카메라 쪽으로 10도 기울였다가 세우기"
+    },
+    {
+     "from": 13,
+     "to": 16,
+     "screen": "정지",
+     "action": "그대로 기다리기"
+    }
+   ],
+   "sound": "소리는 편집에서 덮으므로 말하지 않습니다",
+   "pass": [
+    "고기와 국물이 위에서 잘 보인다",
+    "그릇이 화면 너비의 80% 이상이다",
+    "국물이 쏟아지지 않았다"
+   ],
+   "caution": "뜨거운 국물이 손에 쏟아지지 않게 국물을 70%만 담습니다."
+  },
+  {
+   "id": "C2",
+   "title": "위에서 국물 붓기",
+   "type": "video",
+   "length_sec": 17,
+   "place": "화구 앞",
+   "people": "사장님 오른손",
+   "camera": {
+    "position": "위에서 내려다보기",
+    "height": "냄비 위 약 55cm, 70도",
+    "distance": "약 55cm",
+    "mount": "촬영 담당 고정"
+   },
+   "layout": [
+    {
+     "label": "계량컵/주전자",
+     "x": 25,
+     "y": 4,
+     "w": 55,
+     "h": 34,
+     "kind": "hand"
+    },
+    {
+     "label": "고기가 담긴 냄비",
+     "x": 3,
+     "y": 40,
+     "w": 94,
+     "h": 36,
+     "kind": "subject"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "고기가 담긴 냄비",
+     "action": "기다리기"
+    },
+    {
+     "from": 3,
+     "to": 5,
+     "screen": "컵이 위에서 들어옴",
+     "action": "컵을 냄비 위 15cm로"
+    },
+    {
+     "from": 5,
+     "to": 11,
+     "screen": "국물 줄기",
+     "action": "6초에 걸쳐 천천히 붓기"
+    },
+    {
+     "from": 11,
+     "to": 14,
+     "screen": "국물이 차오름",
+     "action": "컵을 빼기"
+    },
+    {
+     "from": 14,
+     "to": 17,
+     "screen": "정지",
+     "action": "기다리기"
+    }
+   ],
+   "sound": "붓는 소리",
+   "pass": [
+    "국물 줄기 전체가 화면 안에 있다",
+    "냄비가 잘리지 않는다"
+   ],
+   "caution": null
+  },
+  {
+   "id": "C3",
+   "title": "정면에서 양념 넣기",
+   "type": "video",
+   "length_sec": 15,
+   "place": "화구 앞",
+   "people": "사장님 (가슴 아래만)",
+   "camera": {
+    "position": "냄비 정면",
+    "height": "냄비보다 30cm 위",
+    "distance": "약 80cm",
+    "mount": "삼각대 또는 촬영 담당"
+   },
+   "layout": [
+    {
+     "label": "앞치마 입은 몸(얼굴 안 보임)",
+     "x": 22,
+     "y": 2,
+     "w": 66,
+     "h": 40,
+     "kind": "prop"
+    },
+    {
+     "label": "숟가락",
+     "x": 20,
+     "y": 26,
+     "w": 45,
+     "h": 14,
+     "kind": "hand"
+    },
+    {
+     "label": "끓는 냄비",
+     "x": 5,
+     "y": 45,
+     "w": 90,
+     "h": 24,
+     "kind": "subject"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "끓는 냄비와 앞치마",
+     "action": "기다리기"
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "screen": "숟가락이 냄비 위로",
+     "action": "양념을 뜬 숟가락을 카메라에 보이기"
+    },
+    {
+     "from": 6,
+     "to": 9,
+     "screen": "양념이 떨어짐",
+     "action": "천천히 넣기"
+    },
+    {
+     "from": 9,
+     "to": 12,
+     "screen": "한 번 젓기",
+     "action": "국자로 크게 한 번 젓기"
+    },
+    {
+     "from": 12,
+     "to": 15,
+     "screen": "정지",
+     "action": "기다리기"
+    }
+   ],
+   "sound": "끓는 소리",
+   "pass": [
+    "얼굴이 나오지 않는다",
+    "숟가락의 양념이 보인다",
+    "냄비에서 김이 난다"
+   ],
+   "caution": null
+  }
+ ],
+ "edit": {
+  "duration_sec": 15.0,
+  "styles": {
+   "small": {
+    "font": "Pretendard ExtraBold",
+    "size": 56,
+    "color": "#FFE600",
+    "y": 400,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 4,
+    "box": null
+   },
+   "title": {
+    "font": "Pretendard ExtraBold",
+    "size": 130,
+    "color": "#FFFFFF",
+    "y": 510,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 3,
+    "box": null
+   },
+   "bottom": {
+    "font": "Pretendard ExtraBold",
+    "size": 54,
+    "color": "#FFFFFF",
+    "y": 1400,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 4,
+    "box": null
+   },
+   "bottom_yellow": {
+    "font": "Pretendard ExtraBold",
+    "size": 58,
+    "color": "#FFE600",
+    "y": 1400,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 4,
+    "box": null
+   }
+  },
+  "timeline": [
+   {
+    "start": 0.0,
+    "end": 2.5,
+    "source": "C1",
+    "source_at": 6.0,
+    "anchor": "그릇이 가운데에 멈춤",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "평범한 점심 말고",
+      "style": "small"
+     },
+     {
+      "text": "돼지국밥",
+      "style": "title"
+     }
+    ]
+   },
+   {
+    "start": 2.5,
+    "end": 5.5,
+    "source": "C2",
+    "source_at": 5.0,
+    "anchor": "국물이 냄비에 닿음",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "국물 붓고",
+      "style": "bottom"
+     }
+    ]
+   },
+   {
+    "start": 5.5,
+    "end": 8.5,
+    "source": "C3",
+    "source_at": 4.0,
+    "anchor": "숟가락이 냄비 위에 옴",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "양념 한 숟갈",
+      "style": "bottom"
+     }
+    ]
+   },
+   {
+    "start": 8.5,
+    "end": 10.5,
+    "source": "C3",
+    "source_at": 9.0,
+    "anchor": "국자를 젓기 시작",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "한 번 저어 주면",
+      "style": "bottom"
+     }
+    ]
+   },
+   {
+    "start": 10.5,
+    "end": 12.5,
+    "source": "C1",
+    "source_at": 10.0,
+    "anchor": "그릇을 기울이기 시작",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "비주얼이 살아납니다",
+      "style": "bottom_yellow"
+     }
+    ]
+   },
+   {
+    "start": 12.5,
+    "end": 15.0,
+    "source": "C1",
+    "source_at": 6.0,
+    "anchor": "그릇이 가운데에 멈춤",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "청년국밥",
+      "style": "bottom_yellow"
+     }
+    ]
+   }
+  ],
+  "audio": "현장음을 살린다. 배경음악은 게시할 때 인스타그램 음원에서 고른다."
+ }
+}

@@ -1,0 +1,20 @@
+{
+  "_설명": "글꼴 비교판 명세 예시. ref는 이 파일 기준 경로(캡처는 저장소에 없으므로 직접 캡처해서 경로를 맞출 것). box는 카드 좌표(x0 y0 x1 y1).",
+  "items": [
+    {
+      "id": "1", "title": "표지 제목 (굵은 고딕)",
+      "ref": "../../레퍼런스캡처_고해상도/h1_01.png", "box": [60, 985, 1010, 1110],
+      "text": "우리들의 잃어버린<br><span style='color:#fdff3c'>라드유 짜장면</span>을 찾아서",
+      "size": 86, "line_height": 133, "weight": 700,
+      "candidates": ["Pretendard", "Noto Sans KR", "Gothic A1", "IBM Plex Sans KR"],
+      "bg": "#3a0d06", "color": "#ffffff", "box_h": 330
+    },
+    {
+      "id": "2", "title": "둥글고 굵은 글씨 + 외곽선",
+      "ref": "../../레퍼런스캡처_고해상도/h2_01.png", "box": [215, 480, 870, 620],
+      "text": "광주에 최저가", "size": 116, "line_height": 140, "weight": 400,
+      "candidates": ["Jua", "Do Hyeon", "Black Han Sans", "Yeon Sung"],
+      "bg": "#a56", "color": "#ffffff", "stroke": "10px #1b1b1b", "box_h": 170
+    }
+  ]
+}

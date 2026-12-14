@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}내 페이지 - 소성공인{% endblock %}
+{% block content %}
+<section class="hero small home-hero">
+  <h1>{{ lead.name }} 님의 페이지</h1>
+  <p>관심 지역 <strong>광주광역시 {{ gu_name }}{% if lead.adong_name %} {{ lead.adong_name }}{% endif %}</strong> · 관심 업종 <strong>{{ lead.industry_name }}</strong></p>
+</section>
+
+<section class="card">
+  <h2>콘텐츠 신청 <span class="hint">홍보 게시글 · 트렌드 릴스</span></h2>
+  {% if requests %}
+  <table>
+    <thead><tr><th>신청일</th><th>콘텐츠</th><th>가게</th><th>올릴 곳</th><th>상태</th></tr></thead>
+    <tbody>
+    {% for r in requests[:3] %}
+    <tr><td>{{ r.created_at.strftime('%Y-%m-%d') }}</td><td>{{ r.content_type }}</td><td>{{ r.store_name }}</td><td>{{ r.channel }}</td>
+        <td><span class="status status-{{ 'wait' if r.status == '결제 대기' else 'done' if r.status == '게시 완료' else 'on' }}">{{ r.status }}</span></td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>가게를 알릴 게시글이나 릴스가 필요하면 신청해 주세요. 만들어서 인스타그램이나 네이버 블로그에 올려 드립니다.</p>
+  {% endif %}
+  <div class="actions">
+    <a class="btn" href="/app/content/new">콘텐츠 신청하기</a>
+    {% if requests %}<a class="btn ghost" href="/app/content">신청 현황 전체 보기</a>{% endif %}
+  </div>
+</section>
+
+{% if report %}
+{% set sm = report.summary %}{% set sn = report.meta.industry.name %}
+<section class="card sample">
+  <h2>우리 동네 상권 <span class="hint">{{ report.meta.gu }} {{ report.meta.dong }} · {{ sn }}</span></h2>
+  <div class="sample-tiles">
+    <div><span>{{ sn }} 점포</span><b>{{ sm.same|num }}곳</b><small>광주광역시 {{ sm.n_dong }}개 행정동 중 {{ sm.rank_same }}위</small></div>
+    <div><span>전체 점포</span><b>{{ sm.total|num }}곳</b><small>{{ sm.n_dong }}개 행정동 중 {{ sm.rank_total }}위</small></div>
+    <div><span>{{ sn }} 입지계수</span><b>{{ sm.lq|dec(2) }}배</b><small>비중 {{ sm.share|dec }}% · 광주광역시 {{ sm.city_share|dec }}%</small></div>
+    <div><span>{{ sn }} 1곳당 주민</span><b>{{ sm.res_per_store|num }}명</b><small>광주광역시 행정동 중앙값 {{ sm.city_res_per_store_median|num }}명</small></div>
+  </div>
+  <ul class="sample-diag">
+    {% for d in report.diagnosis %}<li><b>{{ d.title }}</b> {{ d.body }}</li>{% endfor %}
+  </ul>
+  <p class="hint">점포 {{ report.meta.store_month }}, 인구 {{ report.meta.pop_month }} 기준입니다.</p>
+  <div class="actions">
+    <a class="btn" href="/report?{{ report_query }}">상세 보고서 보기</a>
+    <a class="btn ghost" href="/report?{{ report_query }}&tier=free">요약 보기</a>
+  </div>
+</section>
+{% else %}
+<section class="card">
+  <h2>우리 동네 상권</h2>
+  {% if lead.adong_name %}
+  <p>{{ lead.adong_name }}에는 {{ lead.industry_name }} 자료가 없어 요약을 만들지 못했습니다. 아래에서 다른 동이나 업종을 골라 주세요.</p>
+  {% else %}
+  <p>신청할 때 동을 고르지 않으셨습니다. 아래에서 동을 고르면 동 단위 상권 분석 보고서를 볼 수 있습니다.</p>
+  {% endif %}
+  <div class="actions"><a class="btn ghost" href="/analysis?{{ analysis_query }}">{{ gu_name }} 전체 상권분석 보기</a></div>
+</section>
+{% endif %}
+
+<section class="card">
+  <h2>다른 동·업종 보고서</h2>
+  <form method="get" action="/report" class="form inline">
+    <label>구
+      <select name="gu" id="home-gu" required>
+        {% for g in gus %}<option value="{{ g.code }}" {% if form.gu == g.code %}selected{% endif %}>{{ g.name }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>동
+      <select name="dong" id="home-dong" required data-dong-for="gu" data-selected="{{ form.dong }}">
+        <option value="">구 전체</option>
+      </select>
+    </label>
+    <label>업종
+      <select name="industry" id="home-industry" required>
+        <optgroup label="창업 관심 업종">
+        {% for s in ind.subs %}<option value="sub:{{ s.code }}" {% if form.industry == 'sub:' ~ s.code %}selected{% endif %}>{{ s.name }}</option>{% endfor %}
+        </optgroup>
+        <optgroup label="그 밖의 업종(대분류)">
+        {% for l in ind.larges %}<option value="large:{{ l.code }}" {% if form.industry == 'large:' ~ l.code %}selected{% endif %}>{{ l.name }}</option>{% endfor %}
+        </optgroup>
+      </select>
+    </label>
+    <button type="submit" class="btn">상세 보고서 보기</button>
+  </form>
+  <p class="hint">동을 골라야 보고서가 나옵니다. 신청을 마치셨으므로 어느 동·업종이든 상세 보고서를 볼 수 있습니다.</p>
+</section>
+
+<h2 class="section-title">바로가기</h2>
+<div class="shortcuts">
+  <a class="card shortcut" href="/analysis?{{ analysis_query }}">
+    <h3>구 단위 상권분석</h3>
+    <p>{{ gu_name }}의 업종 구성과 관심 업종 경쟁 강도를 봅니다.</p>
+  </a>
+  <a class="card shortcut" href="/ranking">
+    <h3>트렌드 랭킹</h3>
+    <p>이번 주 뜨는 릴스 형식을 고르고 우리 가게용으로 바꿔 봅니다.</p>
+  </a>
+  <a class="card shortcut" href="/app/content">
+    <h3>내 신청 현황</h3>
+    <p>신청한 콘텐츠의 제작과 게시 상태를 확인합니다.</p>
+  </a>
+</div>
+
+<section class="card">
+  <h2>결제 내역 <span class="hint">테스트 결제 · 실제 청구 없음</span></h2>
+  {% if payments %}
+  <table>
+    <thead><tr><th>주문 번호</th><th>상품</th><th>결제 수단</th><th class="r">금액</th></tr></thead>
+    <tbody>
+    {% for p in payments %}
+    <tr><td>{{ p.order_no }}</td><td>{{ p.item }}</td><td>{{ p.method }}</td><td class="r">{{ p.amount|num }}원</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">아직 결제한 내역이 없습니다.</p>
+  {% endif %}
+</section>
+<script type="application/json" id="dong-data">{{ dong_json|safe }}</script>
+{% endblock %}

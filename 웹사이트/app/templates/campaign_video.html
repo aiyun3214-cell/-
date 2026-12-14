@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% import "_steps.html" as st %}
+{% block title %}동영상 만드는 방법 - 소성공인{% endblock %}
+{% block content %}
+<section class="hero small">
+  <h1>동영상은 어떻게 만들까요?</h1>
+  <p>가진 사진으로 만들 수도 있고, 직접 찍을 수도 있습니다.</p>
+</section>
+{{ st.steps(3) }}
+{{ st.picked(c, gu_name, platform_names) }}
+<section class="card apply-card">
+  {% if errors %}<ul class="errors" role="alert">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+  <form method="post" action="/app/c/{{ c.id }}/video" class="form">
+    <div class="choices" role="radiogroup" aria-label="동영상 만드는 방법">
+      <label class="choice"><input type="radio" name="video_source" value="사진으로 만들기" {% if c.video_source != '직접 촬영' %}checked{% endif %}>
+        <span><b>사진으로 동영상 만들기</b><br><span class="muted">사진을 여러 장 올리면 이어 붙여 동영상으로 만들어 드립니다.</span></span></label>
+      <label class="choice"><input type="radio" name="video_source" value="직접 촬영" {% if c.video_source == '직접 촬영' %}checked{% endif %}>
+        <span><b>직접 동영상 촬영하기</b><br><span class="muted">촬영 방법을 안내해 드립니다. 안내대로 찍어서 올려 주세요.</span></span></label>
+    </div>
+    <button type="submit" class="btn">다음</button>
+  </form>
+  <p><a href="/app/c/{{ c.id }}/media">← 사진·동영상 다시 고르기</a></p>
+</section>
+{% endblock %}

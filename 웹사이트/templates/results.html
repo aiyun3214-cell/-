@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+<link rel="alternate icon" type="image/png" href="/static/icon-192.png">
+<link rel="apple-touch-icon" href="/static/icon-192.png">
+<title>소성공인 · 만든 영상</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#07080a;color:#fff;font-family:Inter,'Noto Sans KR',system-ui,sans-serif;font-size:15px;line-height:1.6;word-break:keep-all}
+main{max-width:880px;margin:0 auto;padding:20px 16px 60px}
+a{color:#A4F4FD}
+nav{display:flex;gap:10px;font-size:13px;color:rgba(255,255,255,.6);margin-bottom:18px}
+nav b{color:#fff}
+h1{font-size:24px;margin:0 0 14px}
+h2{font-size:16px;margin:0 0 4px}
+.dim{color:rgba(255,255,255,.6);font-size:13px;margin:0 0 8px}
+.card{background:#101217;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px;margin-bottom:12px;display:flex;gap:18px;flex-wrap:wrap}
+.card>video{width:220px;max-width:100%;aspect-ratio:9/16;background:#000;border-radius:12px}
+.card>div{flex:1;min-width:240px}
+.warn{color:#ffc15e}.bad{color:#ff7b72}
+ul{margin:6px 0 10px;padding-left:18px;font-size:13px}
+.btn{display:inline-block;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:8px 16px;font:600 13px inherit;cursor:pointer;text-decoration:none;margin:0 6px 6px 0}
+.btn:disabled{opacity:.4;cursor:default}
+</style>
+</head>
+<body>
+<main>
+<nav><b>소성공인</b><span>›</span><a href="/ranking#ranking">트렌드 랭킹</a><span>›</span><span>만든 영상</span></nav>
+<h1>만든 영상</h1>
+<div id="root"><p class="dim">불러오는 중입니다.</p></div>
+</main>
+<script>
+(function () {
+  'use strict';
+  var root = document.getElementById('root');
+  var shown = {};   /* 회차별로 마지막에 그린 상태. 바뀐 카드만 다시 그린다 */
+
+  function el(tag, attrs) {
+    var e = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { if (k === 'text') e.textContent = attrs[k]; else if (k === 'onclick') e.addEventListener('click', attrs[k]); else e.setAttribute(k, attrs[k]); });
+    for (var i = 2; i < arguments.length; i++) add(e, arguments[i]);
+    return e;
+  }
+  function add(p, c) {
+    if (c == null || c === false) return;
+    if (Array.isArray(c)) { c.forEach(function (x) { add(p, x); }); return; }
+    p.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+  }
+  function when(session) { return session.replace(/^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d).*$/, '$2월 $3일 $4:$5'); }
+  /* 회차 이름의 시각은 UTC라 목록 파일의 만든 시각(PC 시각)을 먼저 쓴다 */
+  function time(item) { return item.created_at ? item.created_at.replace(/^\d{4}-(\d\d)-(\d\d)T(\d\d:\d\d).*$/, '$1월 $2일 $3') : when(item.session); }
+  function url(item, kind) { return '/api/trends/' + item.trend_id + '/edit/video?session=' + item.session + '&kind=' + kind + '&v=' + Math.round(item.edit.updated_at || 0); }
+
+  function make(item, button) {
+    button.disabled = true;
+    fetch('/api/trends/' + item.trend_id + '/edit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ session: item.session }) })
+      .then(function (r) { if (!r.ok) return r.json().then(function (d) { alert(d.detail || '시작하지 못했습니다.'); }); })
+      .then(load);
+  }
+
+  function card(item) {
+    var e = item.edit, busy = e.state === 'queued' || e.state === 'rendering';
+    var kind = item.has_agent ? 'agent' : (item.has_draft && !busy ? 'draft' : '');
+    var info = el('div', {},
+      el('h2', { text: item.title || '촬영' }),
+      el('p', { 'class': 'dim', text: item.store_name + ' · ' + time(item) + ' 촬영' }));
+    if (item.missing) add(info, el('p', { 'class': 'warn', text: item.missing }));
+    if (e.state === 'queued') add(info, el('p', { 'class': 'warn', text: '편집 차례를 기다리는 중입니다.' }));
+    if (e.state === 'rendering') add(info, el('p', { 'class': 'warn', text: '편집 중입니다' + (e.total ? ' (' + e.done + '/' + e.total + ')' : '') + '…' }));
+    if (e.state === 'failed') add(info, el('p', { 'class': 'bad', text: e.message || '영상을 만들지 못했습니다.' }));
+    if (kind) {
+      add(info, el('p', { text: kind === 'agent' ? '다듬은 편집본' : '자동 초안' }));
+      add(info, el('p', { 'class': 'dim', text: '올리기 전에 확인하세요' }));
+      var list = ['자막 내용이 화면과 맞는지', '자막이 얼굴이나 상품을 가리지 않는지', '다른 상표, 개인정보, 허락받지 않은 사람 얼굴이 없는지'];
+      if (kind === 'draft' && e.sound) list.push('다른 사람 말소리가 섞이지 않았는지');
+      add(info, el('ul', {}, list.concat(kind === 'draft' ? e.notes || [] : []).map(function (t) { return el('li', { text: t }); })));
+      add(info, el('a', { 'class': 'btn', href: url(item, kind) + '&download=1', text: '저장하기' }));
+    }
+    if (kind === 'agent' && item.has_draft && !busy) add(info, el('a', { 'class': 'btn', href: url(item, 'draft'), target: '_blank', text: '자동 초안 보기' }));
+    /* 같은 원본의 초안이 이미 있으면 서버가 다시 만들지 않으므로 버튼도 두지 않는다 */
+    if (!item.missing && !busy && !(e.state === 'done' && item.has_draft)) {
+      var b = el('button', { type: 'button', 'class': 'btn', text: e.state === 'failed' ? '다시 만들기' : '자동 초안 만들기' });
+      b.addEventListener('click', function () { make(item, b); });
+      add(info, b);
+    }
+    return el('div', { 'class': 'card', 'data-session': item.session }, kind ? el('video', { src: url(item, kind), controls: '', playsinline: '', preload: 'metadata' }) : null, info);
+  }
+
+  var timer = 0;
+  function load() {
+    clearTimeout(timer);
+    fetch('/api/edits').then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (d) {
+      if (!Object.keys(shown).length) root.textContent = '';
+      if (!d.items.length) { root.textContent = '아직 촬영한 영상이 없습니다. 트렌드 랭킹에서 "이걸로 만들기"를 눌러 시작하세요.'; return; }
+      var busy = false;
+      d.items.forEach(function (item, i) {
+        var e = item.edit, key = [e.state, e.done, e.updated_at && e.state === 'done' ? e.updated_at : '', item.has_agent, item.has_draft, item.missing].join('|');
+        if (e.state === 'queued' || e.state === 'rendering') busy = true;
+        if (shown[item.session] === key) return;
+        shown[item.session] = key;
+        var old = root.querySelector('[data-session="' + item.session + '"]'), fresh = card(item);
+        if (old) root.replaceChild(fresh, old); else root.insertBefore(fresh, root.children[i] || null);
+      });
+      timer = setTimeout(load, busy ? 3000 : 15000);
+    }).catch(function () { root.textContent = '목록을 불러오지 못했습니다. 서버를 확인해 주세요.'; shown = {}; });
+  }
+  load();
+})();
+</script>
+</body>
+</html>

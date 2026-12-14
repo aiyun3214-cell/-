@@ -1,0 +1,134 @@
+{
+  "id": "sample3",
+  "sample": true,
+  "generated_at": "2026-11-25T12:35:15",
+  "generator": {
+    "method": "template+input",
+    "llm_used": false
+  },
+  "title": "직접 구운 쿠키 아메리카노, 릴스 영상으로 소개합니다",
+  "tone": "차분하게",
+  "html_file": "C:\\Users\\user\\Desktop\\소성공인\\블로그\\출력\\sample3_post.html",
+  "images": [
+    {
+      "slot": "photo",
+      "kind": "placeholder",
+      "file": "sample3_photo_slot.png",
+      "alt": "샘플카페의 아메리카노 사진"
+    },
+    {
+      "slot": "menu_card",
+      "kind": "card",
+      "file": "sample3_menu_card.png",
+      "alt": "샘플카페 메뉴·가격 카드"
+    },
+    {
+      "slot": "format_card",
+      "kind": "card",
+      "file": "sample3_format_card.png",
+      "alt": "트렌드 형식 요약 카드(훅·컷 리듬·전환·구도·자막 스타일)"
+    }
+  ],
+  "unfilled_image_slots": [
+    "photo"
+  ],
+  "ai_note": true,
+  "promo_notice": true,
+  "numbers": [
+    {
+      "text": "직접 구운 쿠키",
+      "source": "입력 store.strengths[0]",
+      "derived": false,
+      "sample": true
+    },
+    {
+      "text": "4,000원",
+      "source": "입력 store.menus[0].price",
+      "derived": false,
+      "sample": true
+    },
+    {
+      "text": "3,000원",
+      "source": "입력 store.menus[1].price",
+      "derived": false,
+      "sample": true
+    },
+    {
+      "text": "매일 아침 로스팅",
+      "source": "입력 store.strengths[1]",
+      "derived": false,
+      "sample": true
+    },
+    {
+      "text": "10:00~20:00",
+      "source": "입력 store.hours",
+      "derived": false,
+      "sample": true
+    },
+    {
+      "text": "0.5초",
+      "source": "입력 trend.items.cut_rhythm",
+      "derived": false,
+      "sample": true
+    },
+    {
+      "text": "8개",
+      "source": "입력 trend.items.cut_rhythm",
+      "derived": false,
+      "sample": true
+    },
+    {
+      "text": "4초",
+      "source": "계산: 0.5초 x 8개 (trend.items.cut_rhythm)",
+      "derived": true,
+      "sample": true
+    }
+  ],
+  "omitted_fields": [
+    "store.address",
+    "trend.items.caption_style"
+  ],
+  "lint": {
+    "ok": true,
+    "issues": []
+  },
+  "warnings": [],
+  "input": {
+    "store": {
+      "name": "샘플카페",
+      "menus": [
+        {
+          "name": "아메리카노",
+          "price": 4000
+        },
+        {
+          "name": "수제 쿠키",
+          "price": 3000
+        }
+      ],
+      "strengths": [
+        "직접 구운 쿠키",
+        "매일 아침 로스팅"
+      ],
+      "hours": "10:00~20:00",
+      "address": null,
+      "sns": "@sample_cafe",
+      "tone": "차분하게",
+      "photos": []
+    },
+    "trend": {
+      "platform": "릴스",
+      "field": "패션",
+      "format_summary": "전·후 전환 + 비트 컷 0.5초",
+      "store_prompt": "빈 컵 → 비트에 맞춰 완성된 음료로 전환, 0.5초 컷 8개",
+      "items": {
+        "hook": "첫 컷은 빈 컵 클로즈업",
+        "cut_rhythm": "0.5초 컷 8개",
+        "transition": "빈 컵 → 비트에 맞춰 완성된 음료로 전환",
+        "composition": "위에서 내려다본 구도",
+        "caption_style": ""
+      }
+    }
+  },
+  "data_sources": "입력(가게 정보·트렌드 형식)만 사용. 데이터\\광주 파일·상권분석 숫자 미사용"
+}

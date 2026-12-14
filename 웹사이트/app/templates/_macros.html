@@ -1,0 +1,56 @@
+{# 막대 그래프: rows는 name, n, share(%) 를 가진 목록 #}
+{% macro bars(rows, highlight=None) %}
+<ul class="bars">
+  {% for r in rows %}
+  <li {% if highlight and r.code == highlight %}class="hl"{% endif %}>
+    <span class="bar-label">{{ r.name }}</span>
+    <span class="bar-track"><span class="bar-fill" style="width: {{ [r.share or 0, 100]|min }}%"></span></span>
+    <span class="bar-val">{{ r.n|num }}곳 · {{ r.share|dec }}%</span>
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{# 무료 요약: 구 단위 개요, 대분류 구성·음식 중분류 그래프, 선택 업종 한 줄 #}
+{% macro free_summary(gu_name, overview, selected, large_comp, food_mid, competition, sel, comp_available) %}
+<section class="card">
+  <h2>{{ gu_name }} 한눈에 보기</h2>
+  <p class="lead">{{ gu_name }}에는 점포가 <strong>{{ overview.total|num }}곳</strong> 있고, 그중 음식점이
+     <strong>{{ overview.food|num }}곳</strong>({{ overview.food_share|dec }}%)입니다. 행정동은 {{ overview.dongs }}개입니다.</p>
+</section>
+
+<section class="card">
+  <h2>{{ gu_name }} 업종 구성</h2>
+  <div class="two-col">
+    <div>
+      <h3>업종 대분류 구성</h3>
+      {{ bars(large_comp) }}
+    </div>
+    <div>
+      <h3>음식점 중분류 비중</h3>
+      {{ bars(food_mid) }}
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>선택 업종: {{ selected.label }}</h2>
+  <p class="lead">{{ gu_name }}의 {{ selected.label }} 점포는 <strong>{{ selected.count|num }}곳</strong>
+     (구 전체의 {{ selected.share_of_gu|dec }}%)입니다.</p>
+  {% if competition %}
+  <p class="grade-line">경쟁 강도: <span class="grade grade-{{ {'낮음':'low','보통':'mid','높음':'high'}[competition.grade] }}">{{ competition.grade }}</span>
+     <span class="muted">점포 수 기준 상대 위치 · 반경 300m 안 같은 업종 점포 수 중앙값 {{ competition.median|med }}개</span></p>
+  {% elif comp_available %}
+  <p class="muted">이 구에는 해당 업종 점포가 없어 경쟁 강도를 계산할 수 없습니다.</p>
+  {% else %}
+  <p class="muted">해당 업종은 점포 수와 구성만 제공합니다.{% if sel.level != 'sub' %} 경쟁 강도는 창업 관심 업종 14종(카페, 미용실, 치킨 등)의 소분류를 선택하면 볼 수 있습니다.{% endif %}</p>
+  {% endif %}
+</section>
+{% endmacro %}
+
+{% macro limitations(items) %}
+<section class="card notes">
+  <h2>이 분석을 읽을 때 알아 두실 점</h2>
+  <ul>{% for t in items %}<li>{{ t }}</li>{% endfor %}</ul>
+</section>
+{% endmacro %}

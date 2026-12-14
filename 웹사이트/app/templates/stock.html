@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}재고 입력 - 소성공인{% endblock %}
+{% block content %}
+<section class="hero small">
+  <h1>남은 재고 알려 주기</h1>
+  <p>직접 적거나, 재고표·메모 사진을 올려 채울 수 있습니다.</p>
+  <a class="btn" href="/app/stock/new">직접 입력</a>
+</section>
+
+{% if saved %}<section class="card"><p class="notice">저장했습니다.</p></section>{% endif %}
+
+<section class="card apply-card">
+  <h2>사진으로 채우기</h2>
+  {% if errors %}<ul class="errors" role="alert">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+  {% if ai_on %}
+  <form method="post" action="/app/stock/read" enctype="multipart/form-data" class="form">
+    <label>사진 <span class="hint">({{ max_photos }}장까지, JPG·PNG)</span>
+      <input type="file" name="photos" accept="image/jpeg,image/png,image/webp" multiple required>
+    </label>
+    <button type="submit" class="btn">읽기</button>
+  </form>
+  {% else %}
+  <p class="muted">사진 읽기는 아직 켜지지 않았습니다. 직접 입력해 주세요.</p>
+  {% endif %}
+  <p class="privacy">손님 전화번호나 카드 정보가 보이지 않게 찍어 주세요. 사진은 글자를 읽기 위해 외부 AI(OpenAI)로 보내며, 이 사이트에는 저장하지 않습니다.</p>
+</section>
+
+{% if items %}
+<section class="card">
+  <h2>마지막으로 저장한 재고 <span class="hint">{{ items[0].created_at.strftime('%Y-%m-%d') }}</span></h2>
+  <table>
+    <thead><tr><th>품목</th><th class="r">남은 수량</th><th>단위</th><th>사용 기한</th></tr></thead>
+    <tbody>
+    {% for x in items %}
+    <tr><td>{{ x.name }}</td><td class="r">{{ '%g'|format(x.quantity) }}</td><td>{{ x.unit or '-' }}</td><td>{{ x.expiry or '-' }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+<p class="muted"><a href="/app">← 내 페이지</a></p>
+{% endblock %}

@@ -1,0 +1,135 @@
+{
+  "id": "sample2",
+  "sample": true,
+  "generated_at": "2026-11-25T12:35:15",
+  "generator": {
+    "method": "template+input",
+    "llm_used": false
+  },
+  "title": "주문 즉시 조리 떡볶이, 릴스 영상으로 이렇게 찍어 봅니다",
+  "tone": "활기차게",
+  "html_file": "C:\\Users\\user\\Desktop\\소성공인\\블로그\\출력\\sample2_post.html",
+  "images": [
+    {
+      "slot": "photo",
+      "kind": "placeholder",
+      "file": "sample2_photo_slot.png",
+      "alt": "샘플분식의 떡볶이 사진"
+    },
+    {
+      "slot": "menu_card",
+      "kind": "card",
+      "file": "sample2_menu_card.png",
+      "alt": "샘플분식 메뉴·가격 카드"
+    },
+    {
+      "slot": "format_card",
+      "kind": "card",
+      "file": "sample2_format_card.png",
+      "alt": "트렌드 형식 요약 카드(훅·컷 리듬·전환·구도·자막 스타일)"
+    }
+  ],
+  "unfilled_image_slots": [
+    "photo"
+  ],
+  "ai_note": true,
+  "promo_notice": true,
+  "numbers": [
+    {
+      "text": "주문 즉시 조리",
+      "source": "입력 store.strengths[0]",
+      "derived": false,
+      "sample": true
+    },
+    {
+      "text": "4,500원",
+      "source": "입력 store.menus[0].price",
+      "derived": false,
+      "sample": true
+    },
+    {
+      "text": "3,500원",
+      "source": "입력 store.menus[1].price",
+      "derived": false,
+      "sample": true
+    },
+    {
+      "text": "2,000원",
+      "source": "입력 store.menus[2].price",
+      "derived": false,
+      "sample": true
+    },
+    {
+      "text": "0.5초",
+      "source": "입력 trend.items.cut_rhythm",
+      "derived": false,
+      "sample": true
+    },
+    {
+      "text": "6개",
+      "source": "입력 trend.items.cut_rhythm",
+      "derived": false,
+      "sample": true
+    },
+    {
+      "text": "3초",
+      "source": "계산: 0.5초 x 6개 (trend.items.cut_rhythm)",
+      "derived": true,
+      "sample": true
+    }
+  ],
+  "omitted_fields": [
+    "store.address",
+    "store.hours",
+    "store.sns",
+    "trend.items.caption_style",
+    "trend.items.composition",
+    "trend.items.hook"
+  ],
+  "lint": {
+    "ok": true,
+    "issues": []
+  },
+  "warnings": [],
+  "input": {
+    "store": {
+      "name": "샘플분식",
+      "menus": [
+        {
+          "name": "떡볶이",
+          "price": 4500
+        },
+        {
+          "name": "김밥",
+          "price": 3500
+        },
+        {
+          "name": "어묵",
+          "price": 2000
+        }
+      ],
+      "strengths": [
+        "주문 즉시 조리"
+      ],
+      "hours": null,
+      "address": null,
+      "sns": null,
+      "tone": "활기차게",
+      "photos": []
+    },
+    "trend": {
+      "platform": "릴스",
+      "field": "패션",
+      "format_summary": "전·후 전환 + 비트 컷 0.5초",
+      "store_prompt": "빈 접시 → 비트에 맞춰 완성된 떡볶이로 전환, 0.5초 컷 6개",
+      "items": {
+        "hook": "",
+        "cut_rhythm": "0.5초 컷 6개",
+        "transition": "빈 접시 → 비트에 맞춰 완성된 떡볶이로 전환",
+        "composition": "",
+        "caption_style": ""
+      }
+    }
+  },
+  "data_sources": "입력(가게 정보·트렌드 형식)만 사용. 데이터\\광주 파일·상권분석 숫자 미사용"
+}

@@ -1,0 +1,424 @@
+{
+ "video_id": "7vS7KusvfK4",
+ "title": "랩으로 알리는 1주차 옷가게",
+ "summary": "위아래를 검게 두고 가운데 화면에서, 스피커를 어깨에 멘 사람이 매장에서 랩을 하는 클로즈업·중간·넓은 샷을 섞는 형식",
+ "same": [
+  "위 검정 띠의 흰 두 줄 제목",
+  "비니와 점퍼, 어깨의 스피커, 손짓",
+  "화면 아래쪽 초록 ♬ 자막",
+  "클로즈업, 뒤에 사람이 있는 중간 샷, 넓은 샷"
+ ],
+ "different": [
+  "주문 랩 대신 가게 소개 랩(가사는 새로 씀)"
+ ],
+ "people": [
+  {
+   "role": "사장님(모델)",
+   "count": "1명",
+   "need": "필수"
+  },
+  {
+   "role": "함께 출연(직원·지인)",
+   "count": "1명",
+   "need": "필수 (게시 동의)"
+  },
+  {
+   "role": "촬영 담당",
+   "count": "1명",
+   "need": "필수"
+  }
+ ],
+ "backgrounds": [
+  {
+   "name": "매장 안",
+   "condition": "창이 있어 밝고 옷걸이가 보임",
+   "alternative": "가게 입구",
+   "shots": "촬영 1~3"
+  }
+ ],
+ "props": [
+  "휴대용 스피커 또는 상자",
+  "비니, 점퍼",
+  "이어폰(90BPM 메트로놈)"
+ ],
+ "wardrobe": "매장에서 파는 점퍼와 비니",
+ "prepare": [
+  "가사를 외우고 5번 연습",
+  "촬영 중에는 이어폰 한쪽으로만 박자 듣기",
+  "화면 가운데 절반 안에서 움직이기"
+ ],
+ "lyrics": [
+  "금남로 사 가 새로 열었어",
+  "문 연 지 딱 일주일",
+  "들어와서 한번 입어 봐",
+  "마음에 들면 거울 앞에"
+ ],
+ "shots": [
+  {
+   "id": "C1",
+   "title": "클로즈업으로 랩 전체",
+   "type": "video",
+   "length_sec": 22,
+   "place": "매장",
+   "people": "사장님",
+   "camera": {
+    "position": "정면",
+    "height": "눈높이보다 약간 아래",
+    "distance": "약 80cm",
+    "mount": "촬영 담당 고정"
+   },
+   "layout": [
+    {
+     "label": "위 검정(편집)",
+     "x": 0,
+     "y": 0,
+     "w": 100,
+     "h": 27,
+     "kind": "text"
+    },
+    {
+     "label": "얼굴과 스피커",
+     "x": 8,
+     "y": 29,
+     "w": 84,
+     "h": 30,
+     "kind": "subject"
+    },
+    {
+     "label": "손짓",
+     "x": 50,
+     "y": 48,
+     "w": 40,
+     "h": 18,
+     "kind": "hand"
+    },
+    {
+     "label": "아래 검정(편집)",
+     "x": 0,
+     "y": 72,
+     "w": 100,
+     "h": 28,
+     "kind": "text"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "시작 자세",
+     "action": "움직이지 않고 기다리기"
+    },
+    {
+     "from": 3,
+     "to": 7,
+     "screen": "첫 소절",
+     "action": "“금남로 사 가 새로 열었어”"
+    },
+    {
+     "from": 7,
+     "to": 11,
+     "screen": "둘째 소절",
+     "action": "“문 연 지 딱 일주일”"
+    },
+    {
+     "from": 11,
+     "to": 15,
+     "screen": "셋째 소절",
+     "action": "“들어와서 한번 입어 봐”"
+    },
+    {
+     "from": 15,
+     "to": 19,
+     "screen": "넷째 소절",
+     "action": "“마음에 들면 거울 앞에”"
+    },
+    {
+     "from": 19,
+     "to": 22,
+     "screen": "정지",
+     "action": "움직이지 않고 기다리기"
+    }
+   ],
+   "sound": "랩 목소리",
+   "pass": [
+    "네 소절이 또렷하게 들린다"
+   ],
+   "caution": null
+  },
+  {
+   "id": "C2",
+   "title": "뒤에 사람이 있는 중간 샷",
+   "type": "video",
+   "length_sec": 15,
+   "place": "매장",
+   "people": "사장님 + 함께 출연",
+   "camera": {
+    "position": "비스듬히 45도",
+    "height": "가슴 높이",
+    "distance": "약 1.5m",
+    "mount": "삼각대 고정"
+   },
+   "layout": [
+    {
+     "label": "위 검정(편집)",
+     "x": 0,
+     "y": 0,
+     "w": 100,
+     "h": 27,
+     "kind": "text"
+    },
+    {
+     "label": "함께 출연(뒤)",
+     "x": 5,
+     "y": 36,
+     "w": 30,
+     "h": 28,
+     "kind": "prop"
+    },
+    {
+     "label": "사장님",
+     "x": 35,
+     "y": 31,
+     "w": 55,
+     "h": 38,
+     "kind": "subject"
+    },
+    {
+     "label": "아래 검정(편집)",
+     "x": 0,
+     "y": 72,
+     "w": 100,
+     "h": 28,
+     "kind": "text"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "시작 자세",
+     "action": "움직이지 않고 기다리기"
+    },
+    {
+     "from": 3,
+     "to": 8,
+     "screen": "랩",
+     "action": "처음 두 소절 다시 하기"
+    },
+    {
+     "from": 8,
+     "to": 12,
+     "screen": "뒤에서 옷 구경",
+     "action": "함께 출연자는 옷을 몸에 대 보기"
+    },
+    {
+     "from": 12,
+     "to": 15,
+     "screen": "정지",
+     "action": "움직이지 않고 기다리기"
+    }
+   ],
+   "sound": "랩 목소리",
+   "pass": [
+    "뒤 사람이 보인다"
+   ],
+   "caution": null
+  },
+  {
+   "id": "C3",
+   "title": "매장 넓은 샷",
+   "type": "video",
+   "length_sec": 14,
+   "place": "매장",
+   "people": "사장님 + 함께 출연",
+   "camera": {
+    "position": "입구 쪽",
+    "height": "가슴 높이",
+    "distance": "약 3m",
+    "mount": "삼각대 고정"
+   },
+   "layout": [
+    {
+     "label": "위 검정(편집)",
+     "x": 0,
+     "y": 0,
+     "w": 100,
+     "h": 27,
+     "kind": "text"
+    },
+    {
+     "label": "함께 출연",
+     "x": 6,
+     "y": 38,
+     "w": 24,
+     "h": 32,
+     "kind": "subject"
+    },
+    {
+     "label": "사장님",
+     "x": 40,
+     "y": 33,
+     "w": 38,
+     "h": 38,
+     "kind": "subject"
+    },
+    {
+     "label": "아래 검정(편집)",
+     "x": 0,
+     "y": 72,
+     "w": 100,
+     "h": 28,
+     "kind": "text"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "시작 자세",
+     "action": "움직이지 않고 기다리기"
+    },
+    {
+     "from": 3,
+     "to": 8,
+     "screen": "마지막 두 소절",
+     "action": "마지막 두 소절 하기"
+    },
+    {
+     "from": 8,
+     "to": 11,
+     "screen": "마무리 자세",
+     "action": "둘이 옷 한 벌씩 들고 서기"
+    },
+    {
+     "from": 11,
+     "to": 14,
+     "screen": "정지",
+     "action": "움직이지 않고 기다리기"
+    }
+   ],
+   "sound": "랩 목소리",
+   "pass": [
+    "다른 손님이 없다"
+   ],
+   "caution": null
+  }
+ ],
+ "edit": {
+  "duration_sec": 19.0,
+  "styles": {
+   "band": {
+    "font": "Pretendard Medium",
+    "size": 84,
+    "color": "#FFFFFF",
+    "y": 330,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 0,
+    "box": null
+   },
+   "lyric": {
+    "font": "Pretendard Medium",
+    "size": 46,
+    "color": "#3DFF5A",
+    "y": 1290,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 3,
+    "box": null
+   }
+  },
+  "timeline": [
+   {
+    "start": 0.0,
+    "end": 4.0,
+    "source": "C1",
+    "source_at": 3.0,
+    "anchor": "첫 소절 시작",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "♬ 금남로 4가 새로 열었어",
+      "style": "lyric"
+     }
+    ]
+   },
+   {
+    "start": 4.0,
+    "end": 8.0,
+    "source": "C2",
+    "source_at": 3.0,
+    "anchor": "랩 시작",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "♬ 문 연 지 딱 일주일",
+      "style": "lyric"
+     }
+    ]
+   },
+   {
+    "start": 8.0,
+    "end": 12.0,
+    "source": "C1",
+    "source_at": 11.0,
+    "anchor": "셋째 소절 시작",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "♬ 들어와서 한번 입어 봐",
+      "style": "lyric"
+     }
+    ]
+   },
+   {
+    "start": 12.0,
+    "end": 16.0,
+    "source": "C1",
+    "source_at": 15.0,
+    "anchor": "넷째 소절 시작",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "♬ 마음에 들면 거울 앞에",
+      "style": "lyric"
+     }
+    ]
+   },
+   {
+    "start": 16.0,
+    "end": 19.0,
+    "source": "C3",
+    "source_at": 8.0,
+    "anchor": "옷을 들고 서기",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "♬ 금남로4가",
+      "style": "lyric"
+     }
+    ]
+   }
+  ],
+  "audio": "목소리를 살린다. 비트는 사용 허락이 있는 90BPM 음원만 쓰고, 없으면 목소리만 둔다.",
+  "top_band_px": 520,
+  "bottom_band_px": 538,
+  "video_window": "원본을 화면 가운데(위 520px 아래부터 538px 위까지)에 맞춰 자른다",
+  "persistent": [
+   {
+    "text": "금남로4가에서 랩으로\n손님 부르는 1주차 사장",
+    "style": "band"
+   }
+  ]
+ }
+}

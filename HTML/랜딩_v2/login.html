@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로그인 · 소성공인</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="login">
+<header id="top"></header>
+<main id="main">
+  <div class="wrap narrow">
+    <div class="eyebrow">로그인</div>
+    <h1 class="page">다시 오셨네요.</h1>
+    <form class="card glass form" id="f" style="margin-top:24px" novalidate>
+      <div class="field"><label for="email">이메일</label><input id="email" type="email" autocomplete="email" required><div class="err">이메일 형식을 확인해 주세요.</div></div>
+      <div class="field"><label for="pw">비밀번호</label><input id="pw" type="password" autocomplete="current-password" required><div class="err">비밀번호를 입력해 주세요.</div></div>
+      <button class="btn" type="submit">로그인</button>
+      <p class="faint" style="margin:0">처음이신가요? <a href="signup.html">무료로 가입</a></p>
+      <p class="notice" style="margin:0">시안 화면입니다. 아무 이메일·비밀번호나 넣으면 로그인됩니다. 가입한 적이 없으면 예시 가게(청년국밥, 동구 충장동)로 들어갑니다.</p>
+    </form>
+  </div>
+</main>
+<footer class="foot"><div class="wrap"><span>© 소성공인 · 팀 개치네쒜 × 오셜</span><a href="index.html">처음 화면</a></div></footer>
+<script src="assets/app.js"></script>
+<script>
+SSG.ready(function () {
+  if (SSG.member()) { location.replace('app.html'); return; }
+  document.getElementById('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var em = document.getElementById('email'), pw = document.getElementById('pw');
+    var a = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim()), b = pw.value.length > 0;
+    em.closest('.field').classList.toggle('bad', !a); pw.closest('.field').classList.toggle('bad', !b);
+    if (!a || !b) return;
+    SSG.login();
+    var next = new URLSearchParams(location.search).get('next');
+    location.href = /^[a-z]+\.html$/.test(next || '') ? next : 'app.html';
+  });
+});
+</script>
+</body>
+</html>

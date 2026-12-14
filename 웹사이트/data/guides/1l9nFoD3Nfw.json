@@ -1,0 +1,422 @@
+{
+ "video_id": "1l9nFoD3Nfw",
+ "title": "이 자세, 어디까지?",
+ "summary": "두 사람이 나란히 같은 춤 자세를 하고, 출연자를 바꿔 가며 반복하면서 아래 자막으로 점점 커지는 농담을 하는 형식",
+ "same": [
+  "위의 검은 둥근 라벨 + 흰·하늘색 큰 제목 + 작은 태그",
+  "나란히 선 두 사람의 같은 자세(몸을 낮추고 손은 무릎 쪽)",
+  "출연자가 바뀔 때마다 아래 노란 글자 검은 상자 자막",
+  "마지막에 뜻밖의 출연자"
+ ],
+ "different": [
+  "AI 합성과 유명인 대신 가게 식구가 직접 출연",
+  "고양이 대신 국자와 집게를 든 두 손"
+ ],
+ "people": [
+  {
+   "role": "1조: 사장님 + 직원",
+   "count": "2명",
+   "need": "필수"
+  },
+  {
+   "role": "2조: 다른 두 사람(가족·직원)",
+   "count": "2명",
+   "need": "선택 (없으면 1조가 옷을 바꿔 입기)"
+  },
+  {
+   "role": "촬영 담당",
+   "count": "1명",
+   "need": "필수"
+  }
+ ],
+ "backgrounds": [
+  {
+   "name": "홀의 넓은 벽 앞",
+   "condition": "두 사람이 나란히 서고 바닥이 보임",
+   "alternative": "가게 앞 간판 아래",
+   "shots": "촬영 1, 2"
+  },
+  {
+   "name": "밝은 식탁",
+   "condition": "흰색이나 밝은 상판",
+   "alternative": "흰 종이를 깐 식탁",
+   "shots": "촬영 3"
+  }
+ ],
+ "props": [
+  "1조 의상: 정장 상의와 가죽 재킷(또는 검정 계열 두 가지)",
+  "2조 의상: 비니와 머리띠",
+  "국자, 집게",
+  "원본을 틀어 둘 두 번째 화면"
+ ],
+ "wardrobe": "두 사람의 옷 색은 다르게, 자세는 똑같이",
+ "prepare": [
+  "거울 앞에서 같은 자세를 맞춰 보기",
+  "촬영할 때 원곡을 다른 기기로 틀기",
+  "출연자 모두에게 게시 동의 받기"
+ ],
+ "shots": [
+  {
+   "id": "C1",
+   "title": "1조: 사장님과 직원",
+   "type": "video",
+   "length_sec": 14,
+   "place": "홀 벽 앞",
+   "people": "사장님 + 직원",
+   "camera": {
+    "position": "정면",
+    "height": "허리 높이",
+    "distance": "약 2.5m",
+    "mount": "삼각대 고정"
+   },
+   "layout": [
+    {
+     "label": "위 제목 자리",
+     "x": 8,
+     "y": 4,
+     "w": 84,
+     "h": 16,
+     "kind": "text"
+    },
+    {
+     "label": "왼쪽 사람",
+     "x": 15,
+     "y": 24,
+     "w": 34,
+     "h": 62,
+     "kind": "subject"
+    },
+    {
+     "label": "오른쪽 사람",
+     "x": 51,
+     "y": 26,
+     "w": 34,
+     "h": 60,
+     "kind": "subject"
+    },
+    {
+     "label": "아래 자막 자리",
+     "x": 20,
+     "y": 74,
+     "w": 60,
+     "h": 6,
+     "kind": "text"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "나란히 서 있음",
+     "action": "원곡을 틀고 기다리기"
+    },
+    {
+     "from": 3,
+     "to": 7,
+     "screen": "같은 자세",
+     "action": "무릎을 굽히고 손을 무릎 위에, 박자에 맞춰 내려갔다 올라오기"
+    },
+    {
+     "from": 7,
+     "to": 11,
+     "screen": "같은 자세 반복",
+     "action": "고개를 같은 쪽으로 돌리며 반복"
+    },
+    {
+     "from": 11,
+     "to": 14,
+     "screen": "정지",
+     "action": "카메라 보고 멈추기"
+    }
+   ],
+   "sound": "원곡을 작게 틀어 둠",
+   "pass": [
+    "두 사람의 동작이 같은 박자다",
+    "두 사람 모두 전신이 보인다",
+    "서로 겹쳐 가리지 않는다"
+   ],
+   "caution": null
+  },
+  {
+   "id": "C2",
+   "title": "2조: 새 출연자",
+   "type": "video",
+   "length_sec": 14,
+   "place": "홀 벽 앞",
+   "people": "다른 두 사람",
+   "camera": {
+    "position": "정면",
+    "height": "허리 높이",
+    "distance": "약 2.5m",
+    "mount": "삼각대 고정"
+   },
+   "layout": [
+    {
+     "label": "위 제목 자리",
+     "x": 8,
+     "y": 4,
+     "w": 84,
+     "h": 16,
+     "kind": "text"
+    },
+    {
+     "label": "왼쪽 사람",
+     "x": 15,
+     "y": 24,
+     "w": 34,
+     "h": 62,
+     "kind": "subject"
+    },
+    {
+     "label": "오른쪽 사람",
+     "x": 51,
+     "y": 26,
+     "w": 34,
+     "h": 60,
+     "kind": "subject"
+    },
+    {
+     "label": "아래 자막 자리",
+     "x": 20,
+     "y": 74,
+     "w": 60,
+     "h": 6,
+     "kind": "text"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "나란히 서 있음",
+     "action": "원곡을 틀고 기다리기"
+    },
+    {
+     "from": 3,
+     "to": 7,
+     "screen": "같은 자세",
+     "action": "무릎을 굽히고 손을 무릎 위에, 박자에 맞춰 내려갔다 올라오기"
+    },
+    {
+     "from": 7,
+     "to": 11,
+     "screen": "같은 자세 반복",
+     "action": "고개를 같은 쪽으로 돌리며 반복"
+    },
+    {
+     "from": 11,
+     "to": 14,
+     "screen": "정지",
+     "action": "카메라 보고 멈추기"
+    }
+   ],
+   "sound": "원곡을 작게 틀어 둠",
+   "pass": [
+    "두 사람의 동작이 같은 박자다",
+    "두 사람 모두 전신이 보인다",
+    "서로 겹쳐 가리지 않는다"
+   ],
+   "caution": null
+  },
+  {
+   "id": "C3",
+   "title": "마지막 출연자: 국자와 집게",
+   "type": "video",
+   "length_sec": 12,
+   "place": "밝은 식탁",
+   "people": "사장님 두 손",
+   "camera": {
+    "position": "정면",
+    "height": "식탁보다 조금 위",
+    "distance": "약 60cm",
+    "mount": "삼각대 고정"
+   },
+   "layout": [
+    {
+     "label": "위 제목 자리",
+     "x": 8,
+     "y": 4,
+     "w": 84,
+     "h": 16,
+     "kind": "text"
+    },
+    {
+     "label": "국자(왼손)",
+     "x": 14,
+     "y": 35,
+     "w": 30,
+     "h": 40,
+     "kind": "subject"
+    },
+    {
+     "label": "집게(오른손)",
+     "x": 56,
+     "y": 30,
+     "w": 30,
+     "h": 45,
+     "kind": "subject"
+    },
+    {
+     "label": "아래 자막 자리",
+     "x": 20,
+     "y": 76,
+     "w": 60,
+     "h": 6,
+     "kind": "text"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "두 도구를 세워 들고 있음",
+     "action": "기다리기"
+    },
+    {
+     "from": 3,
+     "to": 9,
+     "screen": "두 도구가 춤추듯 움직임",
+     "action": "사람과 같은 박자로 좌우, 위아래로 흔들기"
+    },
+    {
+     "from": 9,
+     "to": 12,
+     "screen": "정지",
+     "action": "멈추기"
+    }
+   ],
+   "sound": "원곡을 작게 틀어 둠",
+   "pass": [
+    "국자와 집게가 화면 안에서만 움직인다",
+    "배경이 비어 있다"
+   ],
+   "caution": null
+  }
+ ],
+ "edit": {
+  "duration_sec": 14.5,
+  "styles": {
+   "label": {
+    "font": "Pretendard ExtraBold",
+    "size": 46,
+    "color": "#FFE600",
+    "y": 290,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 0,
+    "box": "#000000"
+   },
+   "title": {
+    "font": "Pretendard ExtraBold",
+    "size": 100,
+    "color": "#FFFFFF",
+    "y": 390,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 5,
+    "box": null
+   },
+   "tag": {
+    "font": "Pretendard ExtraBold",
+    "size": 34,
+    "color": "#FFFFFF",
+    "y": 480,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 0,
+    "box": "#000000"
+   },
+   "joke": {
+    "font": "Pretendard ExtraBold",
+    "size": 52,
+    "color": "#FFE600",
+    "y": 1430,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 0,
+    "box": "#000000"
+   }
+  },
+  "timeline": [
+   {
+    "start": 0.0,
+    "end": 4.0,
+    "source": "C1",
+    "source_at": 3.0,
+    "anchor": "첫 내려가는 동작",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "시작은 사장님과 직원",
+      "style": "joke"
+     }
+    ]
+   },
+   {
+    "start": 4.0,
+    "end": 8.0,
+    "source": "C2",
+    "source_at": 3.0,
+    "anchor": "첫 내려가는 동작",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "캐스팅이 갑자기 바뀜",
+      "style": "joke"
+     }
+    ]
+   },
+   {
+    "start": 8.0,
+    "end": 11.5,
+    "source": "C3",
+    "source_at": 3.0,
+    "anchor": "도구가 움직이기 시작",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "결국 국자도 춤춤",
+      "style": "joke"
+     }
+    ]
+   },
+   {
+    "start": 11.5,
+    "end": 14.5,
+    "source": "C1",
+    "source_at": 7.0,
+    "anchor": "고개 돌리는 동작",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "이쯤 되면 청년국밥",
+      "style": "joke"
+     }
+    ]
+   }
+  ],
+  "audio": "녹음된 원곡은 박자 기준으로만 쓰고 지운다. 게시할 때 인스타그램 음원에서 같은 곡을 고른다.",
+  "persistent": [
+   {
+    "text": "청년국밥 · 20년째",
+    "style": "label"
+   },
+   {
+    "text": "이 자세, 어디까지?",
+    "style": "title"
+   },
+   {
+    "text": "국밥집 패러디",
+    "style": "tag"
+   }
+  ]
+ }
+}

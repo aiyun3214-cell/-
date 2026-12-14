@@ -1,0 +1,482 @@
+{
+ "video_id": "_QKm4AZ4CH8",
+ "title": "금남로4가 새 옷가게 LOOK 1~4",
+ "summary": "카메라를 고정하고 같은 자리에서 옷만 바꿔 전신을 보여 주며, 화면 가운데에 LOOK 번호를 넣는 형식",
+ "same": [
+  "카메라와 서는 위치를 끝까지 고정",
+  "머리부터 발끝까지 전신",
+  "허리 높이의 흰 세리프 글자 LOOK 번호",
+  "정면 자세와 돌아보는 자세",
+  "마지막 화면의 이름"
+ ],
+ "different": [
+  "마지막 화면에 위치 금남로4가를 크게",
+  "처음에 오픈 1주차를 넣어 새 가게임을 알리기"
+ ],
+ "people": [
+  {
+   "role": "사장님(모델)",
+   "count": "1명",
+   "need": "필수"
+  },
+  {
+   "role": "촬영 담당",
+   "count": "1명",
+   "need": "권장 (삼각대가 있으면 생략)"
+  }
+ ],
+ "backgrounds": [
+  {
+   "name": "매장 안 단색 벽 앞",
+   "condition": "옆에 옷걸이 하나, 바닥이 보이고 밝음",
+   "alternative": "매장 입구 안쪽 벽",
+   "shots": "모든 촬영"
+  }
+ ],
+ "props": [
+  "매장에서 파는 옷 4벌(색이 서로 다르게)",
+  "어깨에 멜 가방",
+  "바닥 표시용 테이프",
+  "삼각대"
+ ],
+ "wardrobe": "LOOK 1 가장 자신 있는 한 벌 / LOOK 2 색이 강한 겉옷 / LOOK 3 편한 차림 / LOOK 4 뒷모습이 예쁜 옷",
+ "prepare": [
+  "발 자리와 삼각대 다리 자리를 테이프로 표시",
+  "옷 4벌을 순서대로 걸고 다림질",
+  "4컷이 끝날 때까지 삼각대를 건드리지 않기"
+ ],
+ "shots": [
+  {
+   "id": "C1",
+   "title": "LOOK 1",
+   "type": "video",
+   "length_sec": 15,
+   "place": "매장 벽 앞",
+   "people": "사장님",
+   "camera": {
+    "position": "정면",
+    "height": "허리 높이",
+    "distance": "전신이 들어오는 약 2.5~3m",
+    "mount": "삼각대 고정"
+   },
+   "layout": [
+    {
+     "label": "전신(머리~발)",
+     "x": 27,
+     "y": 12,
+     "w": 46,
+     "h": 76,
+     "kind": "subject"
+    },
+    {
+     "label": "자막 자리",
+     "x": 20,
+     "y": 47,
+     "w": 60,
+     "h": 8,
+     "kind": "text"
+    },
+    {
+     "label": "옷걸이",
+     "x": 2,
+     "y": 30,
+     "w": 20,
+     "h": 50,
+     "kind": "prop"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "시작 자세",
+     "action": "움직이지 않고 기다리기"
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "screen": "정면 전신",
+     "action": "정면 보고 서기"
+    },
+    {
+     "from": 6,
+     "to": 9,
+     "screen": "한 손 주머니",
+     "action": "한 손을 주머니에 넣기"
+    },
+    {
+     "from": 9,
+     "to": 12,
+     "screen": "고개 기울임",
+     "action": "고개를 살짝 기울이기"
+    },
+    {
+     "from": 12,
+     "to": 15,
+     "screen": "정지",
+     "action": "움직이지 않고 기다리기"
+    }
+   ],
+   "sound": "말하지 않아도 됩니다 (음악은 편집에서)",
+   "pass": [
+    "머리 위와 발 아래에 여백이 있다",
+    "발이 테이프 자리에 있다",
+    "눈을 감지 않았다"
+   ],
+   "caution": null
+  },
+  {
+   "id": "C2",
+   "title": "LOOK 2",
+   "type": "video",
+   "length_sec": 15,
+   "place": "매장 벽 앞",
+   "people": "사장님",
+   "camera": {
+    "position": "정면",
+    "height": "허리 높이",
+    "distance": "전신이 들어오는 약 2.5~3m",
+    "mount": "삼각대 고정"
+   },
+   "layout": [
+    {
+     "label": "전신(머리~발)",
+     "x": 27,
+     "y": 12,
+     "w": 46,
+     "h": 76,
+     "kind": "subject"
+    },
+    {
+     "label": "자막 자리",
+     "x": 20,
+     "y": 47,
+     "w": 60,
+     "h": 8,
+     "kind": "text"
+    },
+    {
+     "label": "옷걸이",
+     "x": 2,
+     "y": 30,
+     "w": 20,
+     "h": 50,
+     "kind": "prop"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "시작 자세",
+     "action": "움직이지 않고 기다리기"
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "screen": "가방을 멤",
+     "action": "가방을 어깨에 메기"
+    },
+    {
+     "from": 6,
+     "to": 9,
+     "screen": "어깨가 살짝 돌아감",
+     "action": "어깨를 살짝 돌리기"
+    },
+    {
+     "from": 9,
+     "to": 12,
+     "screen": "정면",
+     "action": "다시 정면 보기"
+    },
+    {
+     "from": 12,
+     "to": 15,
+     "screen": "정지",
+     "action": "움직이지 않고 기다리기"
+    }
+   ],
+   "sound": "말하지 않아도 됩니다 (음악은 편집에서)",
+   "pass": [
+    "머리 위와 발 아래에 여백이 있다",
+    "발이 테이프 자리에 있다",
+    "눈을 감지 않았다"
+   ],
+   "caution": null
+  },
+  {
+   "id": "C3",
+   "title": "LOOK 3",
+   "type": "video",
+   "length_sec": 15,
+   "place": "매장 벽 앞",
+   "people": "사장님",
+   "camera": {
+    "position": "정면",
+    "height": "허리 높이",
+    "distance": "전신이 들어오는 약 2.5~3m",
+    "mount": "삼각대 고정"
+   },
+   "layout": [
+    {
+     "label": "전신(머리~발)",
+     "x": 27,
+     "y": 12,
+     "w": 46,
+     "h": 76,
+     "kind": "subject"
+    },
+    {
+     "label": "자막 자리",
+     "x": 20,
+     "y": 47,
+     "w": 60,
+     "h": 8,
+     "kind": "text"
+    },
+    {
+     "label": "옷걸이",
+     "x": 2,
+     "y": 30,
+     "w": 20,
+     "h": 50,
+     "kind": "prop"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "시작 자세",
+     "action": "움직이지 않고 기다리기"
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "screen": "정면 전신",
+     "action": "정면 보고 서기"
+    },
+    {
+     "from": 6,
+     "to": 9,
+     "screen": "옆으로 한 걸음",
+     "action": "한 걸음 옆으로 가기"
+    },
+    {
+     "from": 9,
+     "to": 12,
+     "screen": "제자리",
+     "action": "제자리로 돌아오기"
+    },
+    {
+     "from": 12,
+     "to": 15,
+     "screen": "정지",
+     "action": "움직이지 않고 기다리기"
+    }
+   ],
+   "sound": "말하지 않아도 됩니다 (음악은 편집에서)",
+   "pass": [
+    "머리 위와 발 아래에 여백이 있다",
+    "발이 테이프 자리에 있다",
+    "눈을 감지 않았다"
+   ],
+   "caution": null
+  },
+  {
+   "id": "C4",
+   "title": "LOOK 4",
+   "type": "video",
+   "length_sec": 15,
+   "place": "매장 벽 앞",
+   "people": "사장님",
+   "camera": {
+    "position": "정면",
+    "height": "허리 높이",
+    "distance": "전신이 들어오는 약 2.5~3m",
+    "mount": "삼각대 고정"
+   },
+   "layout": [
+    {
+     "label": "전신(머리~발)",
+     "x": 27,
+     "y": 12,
+     "w": 46,
+     "h": 76,
+     "kind": "subject"
+    },
+    {
+     "label": "자막 자리",
+     "x": 20,
+     "y": 47,
+     "w": 60,
+     "h": 8,
+     "kind": "text"
+    },
+    {
+     "label": "옷걸이",
+     "x": 2,
+     "y": 30,
+     "w": 20,
+     "h": 50,
+     "kind": "prop"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "시작 자세",
+     "action": "움직이지 않고 기다리기"
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "screen": "옆모습",
+     "action": "옆으로 돌아서기"
+    },
+    {
+     "from": 6,
+     "to": 9,
+     "screen": "돌아보는 얼굴",
+     "action": "고개만 돌려 카메라 보기"
+    },
+    {
+     "from": 9,
+     "to": 12,
+     "screen": "그대로",
+     "action": "그 자세로 2초 멈추기"
+    },
+    {
+     "from": 12,
+     "to": 15,
+     "screen": "정지",
+     "action": "움직이지 않고 기다리기"
+    }
+   ],
+   "sound": "말하지 않아도 됩니다 (음악은 편집에서)",
+   "pass": [
+    "머리 위와 발 아래에 여백이 있다",
+    "발이 테이프 자리에 있다",
+    "눈을 감지 않았다"
+   ],
+   "caution": null
+  }
+ ],
+ "edit": {
+  "duration_sec": 12.0,
+  "styles": {
+   "look": {
+    "font": "Noto Serif KR Bold",
+    "size": 110,
+    "color": "#FFFFFF",
+    "y": 960,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 2,
+    "box": null
+   },
+   "menu": {
+    "font": "Noto Serif KR Bold",
+    "size": 54,
+    "color": "#FFFFFF",
+    "y": 1070,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 3,
+    "box": null
+   }
+  },
+  "timeline": [
+   {
+    "start": 0.0,
+    "end": 2.5,
+    "source": "C1",
+    "source_at": 4.0,
+    "anchor": "정면 자세 완성",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "LOOK 1",
+      "style": "look"
+     },
+     {
+      "text": "금남로4가 · 오픈 1주차",
+      "style": "menu"
+     }
+    ]
+   },
+   {
+    "start": 2.5,
+    "end": 4.5,
+    "source": "C2",
+    "source_at": 7.0,
+    "anchor": "가방을 멘 뒤",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "LOOK 2",
+      "style": "look"
+     }
+    ]
+   },
+   {
+    "start": 4.5,
+    "end": 6.5,
+    "source": "C3",
+    "source_at": 8.5,
+    "anchor": "제자리로 돌아온 뒤",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "LOOK 3",
+      "style": "look"
+     }
+    ]
+   },
+   {
+    "start": 6.5,
+    "end": 9.0,
+    "source": "C4",
+    "source_at": 6.0,
+    "anchor": "고개를 돌려 돌아보기",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "LOOK 4",
+      "style": "look"
+     }
+    ]
+   },
+   {
+    "start": 9.0,
+    "end": 12.0,
+    "source": "C1",
+    "source_at": 9.0,
+    "anchor": "고개를 기울이기",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "금남로4가",
+      "style": "look"
+     },
+     {
+      "text": "새로 문 연 옷가게",
+      "style": "menu"
+     }
+    ]
+   }
+  ],
+  "audio": "현장음은 지우고, 게시할 때 인스타그램 음원에서 박자가 있는 곡을 고른다."
+ }
+}

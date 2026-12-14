@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}내 페이지 - 소성공인{% endblock %}
+{% block content %}
+<section class="hero small home-hero">
+  <h1>{{ member.name }} 님의 마케팅</h1>
+  <p>지역과 업종, 플랫폼을 고르고 사진이나 동영상을 올리면 준비가 끝납니다.</p>
+  <a class="btn" href="/app/new">새 마케팅 만들기</a>
+</section>
+
+<section class="card">
+  <h2>내 마케팅 <span class="hint">{{ campaigns|length }}건</span></h2>
+  {% if campaigns %}
+  <table>
+    <thead><tr><th>만든 날</th><th>지역 · 업종</th><th>플랫폼</th><th>종류</th><th class="r">파일</th><th>상태</th><th></th></tr></thead>
+    <tbody>
+    {% for c in campaigns %}
+    <tr>
+      <td>{{ c.created_at.strftime('%Y-%m-%d') }}</td>
+      <td>{{ gu_names.get(c.sigungu_code, '') }}{% if c.adong_name %} {{ c.adong_name }}{% endif %} · {{ c.industry_name }}</td>
+      <td>{% if c.platforms %}{% for k in c.platforms.split(',') %}{{ platform_names.get(k, k) }}{% if not loop.last %}, {% endif %}{% endfor %}{% else %}-{% endif %}</td>
+      <td>{{ c.media_type or '-' }}{% if c.video_source %} · {{ c.video_source }}{% endif %}</td>
+      <td class="r">{{ counts.get(c.id, 0) }}개</td>
+      <td><span class="status status-{{ 'on' if c.status == '자료 접수' else 'wait' }}">{{ c.status }}</span></td>
+      <td class="r"><a href="/app/c/{{ c.id }}/{{ next_step[c.id] }}">{{ '보기' if c.status == '자료 접수' else '이어서 하기' }}</a></td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">아직 만든 마케팅이 없습니다. 위의 버튼으로 시작해 주세요.</p>
+  {% endif %}
+</section>
+
+<div class="shortcuts">
+  <a class="card shortcut" href="/app/stock"><h3>재고 입력</h3><p>남은 재고를 적거나 사진으로 채웁니다.</p></a>
+  <a class="card shortcut" href="/analysis"><h3>우리 동네 상권 보기</h3><p>구와 업종을 골라 상권분석과 동 단위 보고서를 봅니다.</p></a>
+  <a class="card shortcut" href="/ranking"><h3>트렌드 랭킹</h3><p>이번 주 뜨는 릴스 형식을 참고합니다.</p></a>
+  <a class="card shortcut" href="/app/cards"><h3>카드뉴스 확인</h3><p>만들어진 카드뉴스를 확인하고 승인합니다.</p></a>
+</div>
+<form method="post" action="/logout"><p class="muted">{{ member.email }} · <button type="submit" class="link-btn">로그아웃</button></p></form>
+{% endblock %}

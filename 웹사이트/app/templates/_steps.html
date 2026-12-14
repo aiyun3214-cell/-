@@ -1,0 +1,15 @@
+{# 마케팅 설정 단계 표시. now: 1~4 #}
+{% macro steps(now) %}
+<ol class="steps" aria-label="진행 단계">
+  {% for label in ('지역·업종', '플랫폼', '사진·동영상', '올리기') %}
+  <li class="{{ 'now' if loop.index == now else 'past' if loop.index < now else '' }}"{% if loop.index == now %} aria-current="step"{% endif %}><b>{{ loop.index }}</b>{{ label }}</li>
+  {% endfor %}
+</ol>
+{% endmacro %}
+{% macro picked(c, gu_name, platform_names) %}
+<p class="picked">
+  <span>광주광역시 {{ gu_name }}{% if c.adong_name %} {{ c.adong_name }}{% endif %}</span><span>{{ c.industry_name }}</span>
+  {% if c.platforms %}{% for k in c.platforms.split(',') %}<span>{{ platform_names.get(k, k) }}</span>{% endfor %}{% endif %}
+  {% if c.media_type %}<span>{{ c.media_type }}{% if c.video_source %} · {{ c.video_source }}{% endif %}</span>{% endif %}
+</p>
+{% endmacro %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}결제(테스트) - 소성공인{% endblock %}
+{% block content %}
+<section class="hero small">
+  <h1>콘텐츠 신청 결제</h1>
+  <p>{{ row.store_name }} · {{ row.content_type }}</p>
+</section>
+
+<p class="notice" role="note"><b>테스트 결제 화면입니다.</b> 실제로 결제되지 않고 카드 정보도 받지 않습니다. 버튼을 누르면 결제가 승인된 것으로 처리하고 신청을 접수합니다.</p>
+
+<section class="card apply-card">
+  <h2>주문 내용</h2>
+  <table>
+    <tbody>
+      <tr><th>상품</th><td>{{ row.content_type }} 제작</td></tr>
+      <tr><th>가게</th><td>{{ row.store_name }}</td></tr>
+      <tr><th>올릴 곳</th><td>{{ row.channel }}</td></tr>
+      <tr><th>요청 내용</th><td>{{ row.note }}</td></tr>
+      <tr class="hl"><th>결제 금액</th><td>{{ row.amount|num }}원 <span class="muted">(시험용 임시 금액)</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="card apply-card">
+  <h2>결제 수단</h2>
+  {% if errors %}<ul class="errors" role="alert">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+  <form method="post" action="/app/pay" class="form">
+    <input type="hidden" name="request_id" value="{{ row.id }}">
+    <div class="choices" role="radiogroup" aria-label="결제 수단">
+      {% for m in methods %}
+      <label class="choice"><input type="radio" name="method" value="{{ m }}" {% if method == m or (not method and loop.first) %}checked{% endif %}> {{ m }}</label>
+      {% endfor %}
+    </div>
+    <label class="check"><input type="checkbox" name="agree" value="1" required> 테스트 결제이며 실제 금액이 청구되지 않는다는 점을 확인했습니다.</label>
+    <button type="submit" class="btn">{{ row.amount|num }}원 테스트 결제하기</button>
+  </form>
+  <p class="privacy">결제 기록에는 주문 번호, 상품, 금액, 고른 결제 수단 이름만 저장합니다.</p>
+  <p><a href="/app/content">← 내 신청 현황으로</a></p>
+</section>
+{% endblock %}

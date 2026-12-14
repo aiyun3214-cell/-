@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>소성공인 - 사진만 올리면 되는 가게 마케팅</title>
+  <meta name="description" content="지역과 업종, 올릴 곳을 고르고 사진이나 동영상을 올리면 인스타그램과 네이버 블로그 마케팅을 준비해 드립니다.">
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="alternate icon" type="image/png" href="/static/icon-192.png">
+  <link rel="apple-touch-icon" href="/static/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="landing">
+{# 랜딩은 꼭 필요한 것만 둔다: 무엇을 해 주는가 → 어떻게 쓰는가 → 어디에 올리는가 → 회원가입 #}
+<header class="site-header">
+  <a class="brand" href="/">
+    <svg width="30" height="30" viewBox="11 11.5 42 42" aria-hidden="true"><circle cx="32" cy="20.5" r="6.2" fill="#00d2ff"></circle><path d="M18 47.5 32 33.5l14 14" fill="none" stroke="#fff" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    소성공인
+  </a>
+  <nav>
+    {% if member %}
+    <a href="/app">내 페이지</a>
+    <form method="post" action="/logout" class="nav-form"><button type="submit" class="cta">로그아웃</button></form>
+    {% else %}
+    <a href="/login">로그인</a>
+    <a class="cta" href="#apply">회원가입</a>
+    {% endif %}
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <h1>사진만 올리세요.<br><span class="shiny">가게 마케팅은 소성공인이.</span></h1>
+  <p>지역과 업종, 올릴 곳을 고르고 가게 사진이나 동영상을 올리면 됩니다. 인스타그램과 네이버 블로그 마케팅을 한곳에서 준비합니다.</p>
+  {% if member %}
+  <a class="btn" href="/app">내 페이지로 가기</a>
+  {% else %}
+  <a class="btn" href="#apply">무료로 시작하기</a>
+  {% endif %}
+</section>
+
+<section class="ld-block" aria-labelledby="how-title">
+  <h2 class="section-title" id="how-title">이렇게 씁니다</h2>
+  <ol class="ld-steps">
+    <li class="card"><b>1</b><h3>지역과 업종</h3><p>가게가 있는 동네와 업종을 고릅니다.</p></li>
+    <li class="card"><b>2</b><h3>올릴 곳</h3><p>마케팅할 플랫폼을 고릅니다. 여러 곳을 함께 고를 수 있습니다.</p></li>
+    <li class="card"><b>3</b><h3>사진 또는 동영상</h3><p>사진으로 할지, 동영상으로 할지 정합니다.</p></li>
+    <li class="card"><b>4</b><h3>올리기</h3><p>가게 사진이나 찍은 동영상을 올립니다. 촬영 방법도 안내합니다.</p></li>
+  </ol>
+</section>
+
+<section class="ld-block" aria-labelledby="where-title">
+  <h2 class="section-title" id="where-title">올릴 수 있는 곳</h2>
+  <ul class="ld-platforms">
+    {% for key, name, on in platforms %}
+    <li class="{{ 'on' if on else 'off' }}">{{ name }}{% if not on %}<span class="soon-tag">개발중</span>{% endif %}</li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="card apply-card" id="apply">
+  {% if member %}
+  <h2>{{ member.name }} 님, 다시 오셨네요</h2>
+  <p>내 페이지에서 마케팅을 이어서 준비해 주세요.</p>
+  <a class="btn" href="/app">내 페이지로 가기</a>
+  {% else %}
+  <h2>회원가입</h2>
+  {% if need_report %}<p class="notice" role="status">상세 분석 보고서는 회원가입 후 볼 수 있습니다.</p>{% endif %}
+  {% if need_app %}<p class="notice" role="status">회원가입 후 이용할 수 있습니다.</p>{% endif %}
+  <form method="post" action="/signup" class="form">
+    <label>이름
+      <input type="text" name="name" id="join-name" maxlength="50" required autocomplete="name">
+    </label>
+    <label>이메일
+      <input type="email" name="email" id="join-email" maxlength="120" required autocomplete="email" placeholder="example@email.com">
+    </label>
+    <label>비밀번호 <span class="hint">(8자 이상)</span>
+      <input type="password" name="password" id="join-password" minlength="8" maxlength="72" required autocomplete="new-password">
+    </label>
+    <label class="check"><input type="checkbox" name="agree" id="join-agree" value="1" required> 이름과 이메일을 회원 확인과 서비스 안내 목적으로 수집·이용하는 데 동의합니다.</label>
+    <button type="submit" class="btn">가입하고 시작하기</button>
+  </form>
+  <p class="privacy">{% if email_check %}가입하면 확인 메일을 보내 드립니다. 메일의 링크를 누른 뒤 로그인하면 됩니다. {% endif %}이미 가입하셨나요? <a href="/login">로그인</a></p>
+  {% endif %}
+</section>
+</main>
+
+<footer class="site-footer">
+  <p>© 소성공인 · 팀 개치네쒜 × 오셜</p>
+  <p><a href="/analysis">우리 동네 상권분석</a> · <a href="/ranking">트렌드 랭킹</a></p>
+</footer>
+{% if need_report or need_app %}<script>document.getElementById('apply').scrollIntoView();</script>{% endif %}
+<script>
+// 확인 메일의 링크가 첫 화면으로 돌아온 경우(# 뒤에 결과가 붙어 온다) 로그인 화면으로 보낸다
+(function () {
+  var h = location.hash;
+  if (h.indexOf('error=') >= 0) location.replace('/login#error');
+  else if (h.indexOf('access_token=') >= 0) location.replace('/login?confirmed=1');
+})();
+</script>
+</body>
+</html>

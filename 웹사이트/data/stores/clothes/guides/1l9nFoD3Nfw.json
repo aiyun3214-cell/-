@@ -1,0 +1,416 @@
+{
+ "video_id": "1l9nFoD3Nfw",
+ "title": "이 코디, 어디까지?",
+ "summary": "두 사람이 나란히 같은 자세를 하고, 출연과 옷을 바꿔 가며 반복하면서 아래 자막으로 점점 커지는 농담을 하는 형식",
+ "same": [
+  "위의 라벨 + 큰 제목 + 작은 태그",
+  "나란히 선 두 사람의 같은 자세",
+  "바뀔 때마다 아래 노란 글자 검은 상자",
+  "마지막에 뜻밖의 출연자"
+ ],
+ "different": [
+  "AI 합성과 유명인 대신 직접 출연",
+  "고양이 대신 옷걸이 두 개"
+ ],
+ "people": [
+  {
+   "role": "사장님(모델)",
+   "count": "1명",
+   "need": "필수"
+  },
+  {
+   "role": "함께 출연(직원·지인)",
+   "count": "1명",
+   "need": "필수 (게시 동의)"
+  },
+  {
+   "role": "촬영 담당",
+   "count": "1명",
+   "need": "필수"
+  }
+ ],
+ "backgrounds": [
+  {
+   "name": "매장의 넓은 벽 앞",
+   "condition": "두 사람이 나란히 서고 바닥이 보임",
+   "alternative": "가게 앞",
+   "shots": "촬영 1, 2"
+  },
+  {
+   "name": "밝은 테이블",
+   "condition": "상판이 밝음",
+   "alternative": "흰 종이를 깐 테이블",
+   "shots": "촬영 3"
+  }
+ ],
+ "props": [
+  "옷 두 벌씩",
+  "옷걸이 2개",
+  "원본을 틀 두 번째 화면"
+ ],
+ "wardrobe": "두 사람 옷 색은 다르게, 자세는 똑같이. 촬영 2에서 옷 바꿔 입기",
+ "prepare": [
+  "거울 앞에서 자세 맞추기",
+  "원곡을 다른 기기로 틀기",
+  "출연자 게시 동의"
+ ],
+ "shots": [
+  {
+   "id": "C1",
+   "title": "첫 번째 옷",
+   "type": "video",
+   "length_sec": 14,
+   "place": "매장 벽 앞",
+   "people": "사장님 + 함께 출연",
+   "camera": {
+    "position": "정면",
+    "height": "허리 높이",
+    "distance": "약 2.5m",
+    "mount": "삼각대 고정"
+   },
+   "layout": [
+    {
+     "label": "위 제목 자리",
+     "x": 8,
+     "y": 4,
+     "w": 84,
+     "h": 16,
+     "kind": "text"
+    },
+    {
+     "label": "왼쪽 사람",
+     "x": 15,
+     "y": 24,
+     "w": 34,
+     "h": 62,
+     "kind": "subject"
+    },
+    {
+     "label": "오른쪽 사람",
+     "x": 51,
+     "y": 26,
+     "w": 34,
+     "h": 60,
+     "kind": "subject"
+    },
+    {
+     "label": "아래 자막 자리",
+     "x": 20,
+     "y": 74,
+     "w": 60,
+     "h": 6,
+     "kind": "text"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "시작 자세",
+     "action": "움직이지 않고 기다리기"
+    },
+    {
+     "from": 3,
+     "to": 7,
+     "screen": "같은 자세",
+     "action": "무릎 굽히고 손을 무릎에, 박자에 맞춰 내려갔다 올라오기"
+    },
+    {
+     "from": 7,
+     "to": 11,
+     "screen": "반복",
+     "action": "고개를 같은 쪽으로 돌리며 반복"
+    },
+    {
+     "from": 11,
+     "to": 14,
+     "screen": "정지",
+     "action": "움직이지 않고 기다리기"
+    }
+   ],
+   "sound": "원곡을 작게 틀어 둠",
+   "pass": [
+    "두 사람이 같은 박자다"
+   ],
+   "caution": null
+  },
+  {
+   "id": "C2",
+   "title": "옷 바꿔 입고",
+   "type": "video",
+   "length_sec": 14,
+   "place": "매장 벽 앞",
+   "people": "사장님 + 함께 출연",
+   "camera": {
+    "position": "정면",
+    "height": "허리 높이",
+    "distance": "약 2.5m",
+    "mount": "삼각대 고정"
+   },
+   "layout": [
+    {
+     "label": "위 제목 자리",
+     "x": 8,
+     "y": 4,
+     "w": 84,
+     "h": 16,
+     "kind": "text"
+    },
+    {
+     "label": "왼쪽 사람",
+     "x": 15,
+     "y": 24,
+     "w": 34,
+     "h": 62,
+     "kind": "subject"
+    },
+    {
+     "label": "오른쪽 사람",
+     "x": 51,
+     "y": 26,
+     "w": 34,
+     "h": 60,
+     "kind": "subject"
+    },
+    {
+     "label": "아래 자막 자리",
+     "x": 20,
+     "y": 74,
+     "w": 60,
+     "h": 6,
+     "kind": "text"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "시작 자세",
+     "action": "움직이지 않고 기다리기"
+    },
+    {
+     "from": 3,
+     "to": 7,
+     "screen": "같은 자세",
+     "action": "무릎 굽히고 손을 무릎에, 박자에 맞춰 내려갔다 올라오기"
+    },
+    {
+     "from": 7,
+     "to": 11,
+     "screen": "반복",
+     "action": "고개를 같은 쪽으로 돌리며 반복"
+    },
+    {
+     "from": 11,
+     "to": 14,
+     "screen": "정지",
+     "action": "움직이지 않고 기다리기"
+    }
+   ],
+   "sound": "원곡을 작게 틀어 둠",
+   "pass": [
+    "두 사람이 같은 박자다"
+   ],
+   "caution": null
+  },
+  {
+   "id": "C3",
+   "title": "옷걸이 두 개",
+   "type": "video",
+   "length_sec": 12,
+   "place": "테이블",
+   "people": "사장님 두 손",
+   "camera": {
+    "position": "정면",
+    "height": "테이블보다 조금 위",
+    "distance": "약 60cm",
+    "mount": "삼각대 고정"
+   },
+   "layout": [
+    {
+     "label": "위 제목 자리",
+     "x": 8,
+     "y": 4,
+     "w": 84,
+     "h": 16,
+     "kind": "text"
+    },
+    {
+     "label": "옷걸이(왼손)",
+     "x": 12,
+     "y": 35,
+     "w": 32,
+     "h": 40,
+     "kind": "subject"
+    },
+    {
+     "label": "옷걸이(오른손)",
+     "x": 56,
+     "y": 32,
+     "w": 32,
+     "h": 42,
+     "kind": "subject"
+    },
+    {
+     "label": "아래 자막 자리",
+     "x": 20,
+     "y": 76,
+     "w": 60,
+     "h": 6,
+     "kind": "text"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "시작 자세",
+     "action": "움직이지 않고 기다리기"
+    },
+    {
+     "from": 3,
+     "to": 9,
+     "screen": "옷걸이가 춤춤",
+     "action": "두 옷걸이를 사람과 같은 박자로 흔들기"
+    },
+    {
+     "from": 9,
+     "to": 12,
+     "screen": "정지",
+     "action": "움직이지 않고 기다리기"
+    }
+   ],
+   "sound": "원곡을 작게 틀어 둠",
+   "pass": [
+    "옷걸이가 화면 안에서만 움직인다"
+   ],
+   "caution": null
+  }
+ ],
+ "edit": {
+  "duration_sec": 14.5,
+  "styles": {
+   "label": {
+    "font": "Pretendard ExtraBold",
+    "size": 46,
+    "color": "#FFE600",
+    "y": 290,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 0,
+    "box": "#000000"
+   },
+   "title": {
+    "font": "Pretendard ExtraBold",
+    "size": 100,
+    "color": "#FFFFFF",
+    "y": 390,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 5,
+    "box": null
+   },
+   "tag": {
+    "font": "Pretendard ExtraBold",
+    "size": 34,
+    "color": "#FFFFFF",
+    "y": 480,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 0,
+    "box": "#000000"
+   },
+   "joke": {
+    "font": "Pretendard ExtraBold",
+    "size": 52,
+    "color": "#FFE600",
+    "y": 1430,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 0,
+    "box": "#000000"
+   }
+  },
+  "timeline": [
+   {
+    "start": 0.0,
+    "end": 4.0,
+    "source": "C1",
+    "source_at": 3.0,
+    "anchor": "첫 내려가는 동작",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "시작은 사장님과 친구",
+      "style": "joke"
+     }
+    ]
+   },
+   {
+    "start": 4.0,
+    "end": 8.0,
+    "source": "C2",
+    "source_at": 3.0,
+    "anchor": "첫 내려가는 동작",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "갑자기 옷이 바뀜",
+      "style": "joke"
+     }
+    ]
+   },
+   {
+    "start": 8.0,
+    "end": 11.5,
+    "source": "C3",
+    "source_at": 3.0,
+    "anchor": "옷걸이가 움직이기 시작",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "결국 옷걸이도 춤춤",
+      "style": "joke"
+     }
+    ]
+   },
+   {
+    "start": 11.5,
+    "end": 14.5,
+    "source": "C1",
+    "source_at": 7.0,
+    "anchor": "고개 돌리는 동작",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "이쯤 되면 금남로4가",
+      "style": "joke"
+     }
+    ]
+   }
+  ],
+  "audio": "녹음된 원곡은 박자 기준으로만 쓰고 지운다. 게시할 때 인스타그램 음원에서 같은 곡을 고른다.",
+  "persistent": [
+   {
+    "text": "금남로4가 · 1주차",
+    "style": "label"
+   },
+   {
+    "text": "이 코디, 어디까지?",
+    "style": "title"
+   },
+   {
+    "text": "옷가게 패러디",
+    "style": "tag"
+   }
+  ]
+ }
+}

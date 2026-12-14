@@ -1,0 +1,26 @@
+{
+  "_설명": "시험용 녹화 응답(실제 AI 응답이 아님). 사실 검사가 막아야 하는 사례를 일부러 섞은 것이다.",
+  "photos": [
+    {"id": "p1", "category": "exterior", "quality": "good", "white_background": false, "focus_x": 0.38, "focus_y": 0.5, "note": ""},
+    {"id": "p3", "category": "interior", "quality": "good", "white_background": false, "focus_x": 0.5, "focus_y": 0.4, "note": ""},
+    {"id": "p6", "category": "menu", "quality": "good", "white_background": false, "focus_x": 0.5, "focus_y": 0.4, "note": ""}
+  ],
+  "slides": [
+    {"kind": "cover", "photo_id": "p1", "detail_photo_id": "", "label": "", "name": "",
+     "headline": [{"text": "1989년부터 이어 온", "highlight": false}, {"text": "광주 최고의 빵집", "highlight": true}],
+     "fact_ids": ["f1"], "lines": [], "chip_text": "", "chip_fact_ids": [], "items": []},
+    {"kind": "place", "photo_id": "p3", "detail_photo_id": "", "label": "", "name": "2층 카페",
+     "headline": [], "fact_ids": ["f3"],
+     "lines": [{"text": "좌석이 넓고 조용해서 오래 머물기 좋아요.", "fact_ids": []},
+               {"text": "광주 동구 충장로 93-6에 있어요.", "fact_ids": ["f3"]}],
+     "chip_text": "", "chip_fact_ids": [], "items": []},
+    {"kind": "menu", "photo_id": "p6", "detail_photo_id": "", "label": "", "name": "나비파이 한 판에 12,000원",
+     "headline": [], "fact_ids": ["f5"],
+     "lines": [{"text": "전국에서 줄 서서 먹는 유명한 파이로 사랑받고 있는 나비파이예요 정말로요 꼭 드셔 보세요", "fact_ids": ["f5"]}],
+     "chip_text": "", "chip_fact_ids": [], "items": []},
+    {"kind": "info", "photo_id": "", "detail_photo_id": "", "label": "", "name": "",
+     "headline": [{"text": "충장로 오시면", "highlight": false}, {"text": "들러 보세요", "highlight": true}],
+     "fact_ids": ["f99"], "lines": [], "chip_text": "", "chip_fact_ids": [], "items": []}
+  ],
+  "skipped": []
+}

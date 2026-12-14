@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% import "_steps.html" as st %}
+{% block title %}플랫폼 선택 - 소성공인{% endblock %}
+{% block content %}
+<section class="hero small">
+  <h1>어디에 마케팅할까요?</h1>
+  <p>여러 곳을 함께 고를 수 있습니다.</p>
+</section>
+{{ st.steps(2) }}
+{{ st.picked(c, gu_name, platform_names) }}
+<section class="card apply-card">
+  {% if errors %}<ul class="errors" role="alert">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+  <form method="post" action="/app/c/{{ c.id }}/platforms" class="form">
+    <div class="choices" role="group" aria-label="마케팅할 플랫폼">
+      {% for key, name, on in platforms %}
+      <label class="choice{% if not on %} off{% endif %}">
+        <input type="checkbox" name="platform" value="{{ key }}" {% if on and key in chosen %}checked{% endif %} {% if not on %}disabled{% endif %}>
+        <span>{{ name }}</span>{% if not on %}<span class="soon-tag">개발중</span>{% endif %}
+      </label>
+      {% endfor %}
+    </div>
+    <button type="submit" class="btn">다음</button>
+  </form>
+  <p><a href="/app/new">← 지역·업종 다시 고르기</a></p>
+</section>
+{% endblock %}

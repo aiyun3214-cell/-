@@ -1,0 +1,427 @@
+{
+ "video_id": "7vS7KusvfK4",
+ "title": "랩으로 주문받는 20년차 국밥집",
+ "summary": "위아래를 검게 두고 가운데 화면에서, 스피커를 어깨에 멘 사람이 매장에서 랩을 하는 얼굴 클로즈업·중간·넓은 샷을 섞는 형식",
+ "same": [
+  "위 검정 띠의 흰 두 줄 제목, 아래도 검정",
+  "비니와 야구 점퍼, 어깨에 멘 스피커, 손짓",
+  "가운데 화면 아래쪽의 초록 ♬ 자막",
+  "얼굴 클로즈업, 뒤에 다른 사람이 있는 중간 샷, 매장 넓은 샷"
+ ],
+ "different": [
+  "햄버거 주문 랩 대신 국밥 메뉴 랩(가사는 새로 씀)"
+ ],
+ "people": [
+  {
+   "role": "랩 하는 사람(사장님)",
+   "count": "1명",
+   "need": "필수"
+  },
+  {
+   "role": "직원 역(뒤에서 반응)",
+   "count": "1명",
+   "need": "필수"
+  },
+  {
+   "role": "촬영 담당",
+   "count": "1명",
+   "need": "필수"
+  }
+ ],
+ "backgrounds": [
+  {
+   "name": "홀(주문하는 곳)",
+   "condition": "창이 있어 밝고 식탁이 보임, 손님이 없는 시간",
+   "alternative": "배식대 앞",
+   "shots": "촬영 1~3"
+  }
+ ],
+ "props": [
+  "어깨에 멜 휴대용 스피커 또는 비슷한 상자",
+  "비니, 야구 점퍼",
+  "이어폰(메트로놈 90BPM)"
+ ],
+ "wardrobe": "검정 비니, 야구 점퍼, 굵은 목걸이(있으면)",
+ "prepare": [
+  "가사를 외우고 90BPM 메트로놈에 맞춰 5번 연습",
+  "촬영 중에는 이어폰 한쪽으로만 박자를 듣기(음악이 녹음되지 않게)",
+  "화면 가운데 절반 안에 모든 동작이 들어오게(위아래는 잘림)"
+ ],
+ "lyrics": [
+  "어서 와요 청년국밥",
+  "돼지 순대 머리 따로",
+  "뜨끈하게 한 그릇",
+  "말만 해요 바로 나가"
+ ],
+ "shots": [
+  {
+   "id": "C1",
+   "title": "얼굴 클로즈업으로 랩 전체",
+   "type": "video",
+   "length_sec": 22,
+   "place": "홀",
+   "people": "사장님",
+   "camera": {
+    "position": "정면",
+    "height": "눈높이보다 약간 아래",
+    "distance": "약 80cm",
+    "mount": "촬영 담당이 고정"
+   },
+   "layout": [
+    {
+     "label": "위 검정(편집)",
+     "x": 0,
+     "y": 0,
+     "w": 100,
+     "h": 27,
+     "kind": "text"
+    },
+    {
+     "label": "얼굴과 스피커",
+     "x": 8,
+     "y": 29,
+     "w": 84,
+     "h": 30,
+     "kind": "subject"
+    },
+    {
+     "label": "손짓",
+     "x": 50,
+     "y": 48,
+     "w": 40,
+     "h": 18,
+     "kind": "hand"
+    },
+    {
+     "label": "아래 검정(편집)",
+     "x": 0,
+     "y": 72,
+     "w": 100,
+     "h": 28,
+     "kind": "text"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "스피커를 어깨에 멘 상반신",
+     "action": "박자 듣기"
+    },
+    {
+     "from": 3,
+     "to": 7,
+     "screen": "첫 소절",
+     "action": "“어서 와요 청년국밥” + 손가락으로 카메라 가리키기"
+    },
+    {
+     "from": 7,
+     "to": 11,
+     "screen": "둘째 소절",
+     "action": "“돼지 순대 머리 따로” + 손가락 하나씩 접기"
+    },
+    {
+     "from": 11,
+     "to": 15,
+     "screen": "셋째 소절",
+     "action": "“뜨끈하게 한 그릇” + 손바닥으로 김 부채질"
+    },
+    {
+     "from": 15,
+     "to": 19,
+     "screen": "넷째 소절",
+     "action": "“말만 해요 바로 나가” + 카메라 가리키기"
+    },
+    {
+     "from": 19,
+     "to": 22,
+     "screen": "정지",
+     "action": "카메라 보기"
+    }
+   ],
+   "sound": "목소리가 중심. 매장 음악은 끄기",
+   "pass": [
+    "네 소절이 모두 또렷하게 들린다",
+    "스피커와 손이 가운데 영역 안에 있다"
+   ],
+   "caution": null
+  },
+  {
+   "id": "C2",
+   "title": "뒤에 직원이 있는 중간 샷",
+   "type": "video",
+   "length_sec": 14,
+   "place": "홀",
+   "people": "사장님 + 직원 역",
+   "camera": {
+    "position": "비스듬히 45도",
+    "height": "가슴 높이",
+    "distance": "약 1.5m",
+    "mount": "삼각대 고정"
+   },
+   "layout": [
+    {
+     "label": "위 검정(편집)",
+     "x": 0,
+     "y": 0,
+     "w": 100,
+     "h": 27,
+     "kind": "text"
+    },
+    {
+     "label": "직원 역(뒤 왼쪽)",
+     "x": 5,
+     "y": 36,
+     "w": 30,
+     "h": 28,
+     "kind": "prop"
+    },
+    {
+     "label": "사장님",
+     "x": 35,
+     "y": 31,
+     "w": 55,
+     "h": 38,
+     "kind": "subject"
+    },
+    {
+     "label": "아래 검정(편집)",
+     "x": 0,
+     "y": 72,
+     "w": 100,
+     "h": 28,
+     "kind": "text"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "둘이 서 있음",
+     "action": "박자 듣기"
+    },
+    {
+     "from": 3,
+     "to": 7,
+     "screen": "첫 두 소절",
+     "action": "처음 두 소절을 다시 랩"
+    },
+    {
+     "from": 7,
+     "to": 11,
+     "screen": "직원이 고개로 박자",
+     "action": "나머지 두 소절, 직원은 고개 끄덕이며 컵 정리"
+    },
+    {
+     "from": 11,
+     "to": 14,
+     "screen": "정지",
+     "action": "서로 보기"
+    }
+   ],
+   "sound": "랩 목소리",
+   "pass": [
+    "직원 역이 화면에 보인다",
+    "목소리가 C1과 비슷한 크기다"
+   ],
+   "caution": null
+  },
+  {
+   "id": "C3",
+   "title": "매장 넓은 샷",
+   "type": "video",
+   "length_sec": 13,
+   "place": "홀",
+   "people": "사장님 + 직원 역",
+   "camera": {
+    "position": "매장 입구 쪽에서",
+    "height": "가슴 높이",
+    "distance": "약 3m",
+    "mount": "삼각대 고정"
+   },
+   "layout": [
+    {
+     "label": "위 검정(편집)",
+     "x": 0,
+     "y": 0,
+     "w": 100,
+     "h": 27,
+     "kind": "text"
+    },
+    {
+     "label": "직원 역",
+     "x": 6,
+     "y": 38,
+     "w": 24,
+     "h": 32,
+     "kind": "subject"
+    },
+    {
+     "label": "사장님",
+     "x": 40,
+     "y": 33,
+     "w": 38,
+     "h": 38,
+     "kind": "subject"
+    },
+    {
+     "label": "아래 검정(편집)",
+     "x": 0,
+     "y": 72,
+     "w": 100,
+     "h": 28,
+     "kind": "text"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "매장 전체와 두 사람",
+     "action": "박자 듣기"
+    },
+    {
+     "from": 3,
+     "to": 7,
+     "screen": "마지막 두 소절",
+     "action": "“뜨끈하게 한 그릇 / 말만 해요 바로 나가”"
+    },
+    {
+     "from": 7,
+     "to": 10,
+     "screen": "마무리 자세",
+     "action": "직원이 국밥 쟁반을 들고 옆에 서기"
+    },
+    {
+     "from": 10,
+     "to": 13,
+     "screen": "정지",
+     "action": "그대로"
+    }
+   ],
+   "sound": "랩 목소리",
+   "pass": [
+    "벽과 식탁이 함께 보인다",
+    "다른 상표나 손님이 없다"
+   ],
+   "caution": null
+  }
+ ],
+ "edit": {
+  "duration_sec": 19.0,
+  "styles": {
+   "band": {
+    "font": "Pretendard Medium",
+    "size": 84,
+    "color": "#FFFFFF",
+    "y": 330,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 0,
+    "box": null
+   },
+   "lyric": {
+    "font": "Pretendard Medium",
+    "size": 46,
+    "color": "#3DFF5A",
+    "y": 1290,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 3,
+    "box": null
+   }
+  },
+  "timeline": [
+   {
+    "start": 0.0,
+    "end": 4.0,
+    "source": "C1",
+    "source_at": 3.0,
+    "anchor": "첫 소절 시작",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "♬ 어서 와요 청년국밥",
+      "style": "lyric"
+     }
+    ]
+   },
+   {
+    "start": 4.0,
+    "end": 8.0,
+    "source": "C2",
+    "source_at": 3.0,
+    "anchor": "랩 시작",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "♬ 돼지 순대 머리 따로",
+      "style": "lyric"
+     }
+    ]
+   },
+   {
+    "start": 8.0,
+    "end": 12.0,
+    "source": "C1",
+    "source_at": 11.0,
+    "anchor": "셋째 소절 시작",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "♬ 뜨끈하게 한 그릇",
+      "style": "lyric"
+     }
+    ]
+   },
+   {
+    "start": 12.0,
+    "end": 16.0,
+    "source": "C1",
+    "source_at": 15.0,
+    "anchor": "넷째 소절 시작",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "♬ 말만 해요 바로 나가",
+      "style": "lyric"
+     }
+    ]
+   },
+   {
+    "start": 16.0,
+    "end": 19.0,
+    "source": "C3",
+    "source_at": 7.0,
+    "anchor": "쟁반을 들고 서기",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "♬ 청년국밥",
+      "style": "lyric"
+     }
+    ]
+   }
+  ],
+  "audio": "목소리를 살리고 소절이 끊기지 않게 잇는다. 비트는 사용 허락이 있는 90BPM 음원만 쓰고, 없으면 목소리만 둔다.",
+  "top_band_px": 520,
+  "bottom_band_px": 538,
+  "video_window": "원본을 화면 가운데(위 520px 아래부터 538px 위까지)에 맞춰 자른다",
+  "persistent": [
+   {
+    "text": "국밥집에서 랩으로\n주문받는 20년차 사장",
+    "style": "band"
+   }
+  ]
+ }
+}

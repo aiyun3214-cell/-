@@ -1,0 +1,589 @@
+{
+ "video_id": "687mrwL50-8",
+ "title": "청년국밥 국밥 라인업 4가지",
+ "summary": "큰 컬러 제목의 표지 뒤에 번호가 붙은 항목을 하나씩 보여 주고, 위에 이름과 설명 띠, 가운데에 한 문장을 넣는 형식",
+ "same": [
+  "표지: 뒷모습이 큰 대상을 올려다보는 구도 + 컬러 큰 제목",
+  "번호.이름(위) + 검은 둥근 설명 띠 + 가운데 한 문장",
+  "대상을 향해 걷는 뒷모습",
+  "손에 든 것을 카메라 가까이 보여 주는 클로즈업",
+  "아래에서 올려다보는 넓은 샷"
+ ],
+ "different": [
+  "여행지 15곳 대신 국밥 4가지"
+ ],
+ "people": [
+  {
+   "role": "뒷모습 출연(사장님)",
+   "count": "1명",
+   "need": "필수"
+  },
+  {
+   "role": "촬영 담당",
+   "count": "1명",
+   "need": "필수"
+  }
+ ],
+ "backgrounds": [
+  {
+   "name": "가게 간판 앞",
+   "condition": "간판 전체가 보이고 낮의 하늘이 있음",
+   "alternative": "가게 입구 유리문 앞",
+   "shots": "촬영 1"
+  },
+  {
+   "name": "홀 통로",
+   "condition": "식탁까지 걸어가는 길이 비어 있음",
+   "alternative": "입구에서 배식대까지",
+   "shots": "촬영 2"
+  },
+  {
+   "name": "밝은 식탁",
+   "condition": "뒤에 반찬 그릇이나 뚝배기 선반이 흐리게 보임",
+   "alternative": "주방 선반 앞",
+   "shots": "촬영 3~5"
+  }
+ ],
+ "props": [
+  "네 가지 국밥",
+  "숟가락",
+  "흰색이나 밝은 상의",
+  "식탁"
+ ],
+ "wardrobe": "밝은 색 반팔 또는 셔츠 (원본과 같은 뒷모습)",
+ "prepare": [
+  "촬영 1은 낮에 먼저",
+  "간판 앞에 다른 차량이나 손님이 없을 때",
+  "국밥 4가지를 한 번에 차리기"
+ ],
+ "shots": [
+  {
+   "id": "C1",
+   "title": "표지: 간판을 올려다보는 뒷모습",
+   "type": "video",
+   "length_sec": 12,
+   "place": "가게 간판 앞",
+   "people": "사장님",
+   "camera": {
+    "position": "사장님 뒤쪽",
+    "height": "무릎 높이에서 위로",
+    "distance": "간판 전체가 보이는 3~5m",
+    "mount": "촬영 담당 고정"
+   },
+   "layout": [
+    {
+     "label": "간판",
+     "x": 12,
+     "y": 8,
+     "w": 76,
+     "h": 40,
+     "kind": "prop"
+    },
+    {
+     "label": "제목 자리",
+     "x": 8,
+     "y": 20,
+     "w": 84,
+     "h": 28,
+     "kind": "text"
+    },
+    {
+     "label": "뒷모습(어깨 위)",
+     "x": 28,
+     "y": 68,
+     "w": 44,
+     "h": 30,
+     "kind": "subject"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "간판과 뒷모습",
+     "action": "가만히 서기"
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "screen": "간판을 올려다봄",
+     "action": "고개를 천천히 들기"
+    },
+    {
+     "from": 6,
+     "to": 9,
+     "screen": "한 걸음 다가감",
+     "action": "간판 쪽으로 한 걸음"
+    },
+    {
+     "from": 9,
+     "to": 12,
+     "screen": "정지",
+     "action": "가만히 서기"
+    }
+   ],
+   "sound": "소리는 쓰지 않음",
+   "pass": [
+    "간판 글자가 잘리지 않는다",
+    "뒷모습이 아래 가운데에 있다",
+    "얼굴이 보이지 않는다"
+   ],
+   "caution": null
+  },
+  {
+   "id": "C2",
+   "title": "1번: 식탁으로 걸어가는 뒷모습",
+   "type": "video",
+   "length_sec": 15,
+   "place": "홀 통로",
+   "people": "사장님",
+   "camera": {
+    "position": "뒤에서 따라가지 말고 통로 끝에 고정",
+    "height": "가슴 높이",
+    "distance": "2~4m",
+    "mount": "삼각대 고정"
+   },
+   "layout": [
+    {
+     "label": "통로와 식탁",
+     "x": 8,
+     "y": 15,
+     "w": 84,
+     "h": 70,
+     "kind": "prop"
+    },
+    {
+     "label": "걸어가는 뒷모습",
+     "x": 38,
+     "y": 40,
+     "w": 28,
+     "h": 48,
+     "kind": "subject"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "통로 앞에 서 있음",
+     "action": "기다리기"
+    },
+    {
+     "from": 3,
+     "to": 9,
+     "screen": "식탁을 향해 걸어감",
+     "action": "돼지국밥 쟁반을 들고 천천히 걷기"
+    },
+    {
+     "from": 9,
+     "to": 12,
+     "screen": "식탁에 내려놓음",
+     "action": "내려놓기"
+    },
+    {
+     "from": 12,
+     "to": 15,
+     "screen": "정지",
+     "action": "기다리기"
+    }
+   ],
+   "sound": "발소리",
+   "pass": [
+    "걷는 내내 전신이 화면에 있다",
+    "통로가 좌우 대칭으로 보인다"
+   ],
+   "caution": null
+  },
+  {
+   "id": "C3",
+   "title": "2번: 순대국밥 한 숟갈을 카메라 가까이",
+   "type": "video",
+   "length_sec": 12,
+   "place": "밝은 식탁",
+   "people": "사장님 손",
+   "camera": {
+    "position": "위에서 약간",
+    "height": "숟가락 높이",
+    "distance": "약 25cm",
+    "mount": "촬영 담당 고정"
+   },
+   "layout": [
+    {
+     "label": "뒤: 뚝배기·반찬(흐리게)",
+     "x": 0,
+     "y": 5,
+     "w": 100,
+     "h": 45,
+     "kind": "prop"
+    },
+    {
+     "label": "순대를 올린 숟가락",
+     "x": 12,
+     "y": 35,
+     "w": 70,
+     "h": 36,
+     "kind": "subject"
+    },
+    {
+     "label": "왼손/손잡이",
+     "x": 0,
+     "y": 40,
+     "w": 18,
+     "h": 34,
+     "kind": "hand"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "순대국밥이 아래에 보임",
+     "action": "기다리기"
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "screen": "숟가락이 올라옴",
+     "action": "순대를 크게 한 숟갈 뜨기"
+    },
+    {
+     "from": 6,
+     "to": 9,
+     "screen": "숟가락이 화면 가운데 크게",
+     "action": "카메라 25cm 앞에서 3초 멈추기"
+    },
+    {
+     "from": 9,
+     "to": 12,
+     "screen": "정지",
+     "action": "그대로"
+    }
+   ],
+   "sound": "숟가락 소리",
+   "pass": [
+    "초점이 숟가락에 맞았다",
+    "뒤 배경은 흐려도 된다"
+   ],
+   "caution": null
+  },
+  {
+   "id": "C4",
+   "title": "3번: 머리국밥을 아래에서 올려다보기",
+   "type": "video",
+   "length_sec": 12,
+   "place": "밝은 식탁",
+   "people": "사장님 (뒤 배경)",
+   "camera": {
+    "position": "식탁 높이에서 위로",
+    "height": "뚝배기와 거의 같은 높이",
+    "distance": "약 45cm",
+    "mount": "식탁 위에 휴대폰 받치기"
+   },
+   "layout": [
+    {
+     "label": "뒤의 사장님·간판",
+     "x": 20,
+     "y": 8,
+     "w": 60,
+     "h": 35,
+     "kind": "prop"
+    },
+    {
+     "label": "머리국밥(크게)",
+     "x": 5,
+     "y": 45,
+     "w": 90,
+     "h": 40,
+     "kind": "subject"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "국밥이 크게, 김",
+     "action": "기다리기"
+    },
+    {
+     "from": 3,
+     "to": 9,
+     "screen": "김이 올라감",
+     "action": "뒤에서 팔짱 끼고 서 있기"
+    },
+    {
+     "from": 9,
+     "to": 12,
+     "screen": "정지",
+     "action": "그대로"
+    }
+   ],
+   "sound": "소리는 쓰지 않음",
+   "pass": [
+    "뚝배기가 크고 위풍 있게 보인다",
+    "김이 보인다",
+    "렌즈에 김이 서리지 않았다"
+   ],
+   "caution": null
+  },
+  {
+   "id": "C5",
+   "title": "4번: 따로국밥 위에서 보기",
+   "type": "video",
+   "length_sec": 13,
+   "place": "밝은 식탁",
+   "people": "사장님 손",
+   "camera": {
+    "position": "바로 위",
+    "height": "식탁 위 60cm",
+    "distance": "약 60cm",
+    "mount": "촬영 담당 고정"
+   },
+   "layout": [
+    {
+     "label": "국",
+     "x": 8,
+     "y": 32,
+     "w": 52,
+     "h": 30,
+     "kind": "subject"
+    },
+    {
+     "label": "밥",
+     "x": 58,
+     "y": 50,
+     "w": 34,
+     "h": 20,
+     "kind": "subject"
+    },
+    {
+     "label": "두 손",
+     "x": 25,
+     "y": 70,
+     "w": 50,
+     "h": 25,
+     "kind": "hand"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "국과 밥이 따로 놓임",
+     "action": "기다리기"
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "screen": "두 손이 들어옴",
+     "action": "그릇을 살짝 돌려 정리"
+    },
+    {
+     "from": 6,
+     "to": 10,
+     "screen": "밥 한 숟갈이 국으로",
+     "action": "밥을 떠서 국에 담그기"
+    },
+    {
+     "from": 10,
+     "to": 13,
+     "screen": "정지",
+     "action": "기다리기"
+    }
+   ],
+   "sound": "숟가락 소리",
+   "pass": [
+    "국과 밥이 모두 보인다",
+    "휴대폰 그림자가 없다"
+   ],
+   "caution": null
+  }
+ ],
+ "edit": {
+  "duration_sec": 14.5,
+  "styles": {
+   "cover1": {
+    "font": "Pretendard ExtraBold",
+    "size": 150,
+    "color": "#FF3E8A",
+    "y": 480,
+    "x": "center",
+    "outline": "#FFFFFF",
+    "outline_px": 10,
+    "box": null
+   },
+   "cover2": {
+    "font": "Pretendard ExtraBold",
+    "size": 140,
+    "color": "#FFC400",
+    "y": 660,
+    "x": "center",
+    "outline": "#14235C",
+    "outline_px": 12,
+    "box": null
+   },
+   "cover3": {
+    "font": "Pretendard ExtraBold",
+    "size": 120,
+    "color": "#E0233C",
+    "y": 830,
+    "x": "center",
+    "outline": "#FFFFFF",
+    "outline_px": 14,
+    "box": null
+   },
+   "name": {
+    "font": "Pretendard ExtraBold",
+    "size": 78,
+    "color": "#FFFFFF",
+    "y": 390,
+    "x": "center",
+    "outline": "#1E4FD8",
+    "outline_px": 8,
+    "box": null
+   },
+   "desc": {
+    "font": "Pretendard ExtraBold",
+    "size": 40,
+    "color": "#FFFFFF",
+    "y": 480,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 0,
+    "box": "#000000"
+   },
+   "mid": {
+    "font": "Pretendard ExtraBold",
+    "size": 64,
+    "color": "#FFFFFF",
+    "y": 960,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 5,
+    "box": null
+   }
+  },
+  "timeline": [
+   {
+    "start": 0.0,
+    "end": 2.5,
+    "source": "C1",
+    "source_at": 3.0,
+    "anchor": "고개를 들기 시작",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "청년국밥",
+      "style": "cover1"
+     },
+     {
+      "text": "국밥 라인업",
+      "style": "cover2"
+     },
+     {
+      "text": "4가지",
+      "style": "cover3"
+     }
+    ]
+   },
+   {
+    "start": 2.5,
+    "end": 5.5,
+    "source": "C2",
+    "source_at": 4.0,
+    "anchor": "걷기 시작한 뒤",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "1.돼지국밥",
+      "style": "name"
+     },
+     {
+      "text": "청년국밥 대표 메뉴",
+      "style": "desc"
+     },
+     {
+      "text": "들어오자마자 이것부터",
+      "style": "mid"
+     }
+    ]
+   },
+   {
+    "start": 5.5,
+    "end": 8.5,
+    "source": "C3",
+    "source_at": 6.0,
+    "anchor": "숟가락이 멈춤",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "2.순대국밥",
+      "style": "name"
+     },
+     {
+      "text": "순대가 들어간 국밥",
+      "style": "desc"
+     },
+     {
+      "text": "순대 한 숟갈 크게",
+      "style": "mid"
+     }
+    ]
+   },
+   {
+    "start": 8.5,
+    "end": 11.5,
+    "source": "C4",
+    "source_at": 3.0,
+    "anchor": "김이 가장 많은 구간",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "3.머리국밥",
+      "style": "name"
+     },
+     {
+      "text": "머리고기 국밥",
+      "style": "desc"
+     },
+     {
+      "text": "김이 올라올 때",
+      "style": "mid"
+     }
+    ]
+   },
+   {
+    "start": 11.5,
+    "end": 14.5,
+    "source": "C5",
+    "source_at": 6.0,
+    "anchor": "밥을 뜨기 시작",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "4.따로국밥",
+      "style": "name"
+     },
+     {
+      "text": "밥과 국을 따로",
+      "style": "desc"
+     },
+     {
+      "text": "취향대로 말아 드세요",
+      "style": "mid"
+     }
+    ]
+   }
+  ],
+  "audio": "현장음은 작게. 게시할 때 인스타그램 음원에서 밝은 곡을 고른다."
+ }
+}

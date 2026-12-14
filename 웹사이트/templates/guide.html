@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+<link rel="alternate icon" type="image/png" href="/static/icon-192.png">
+<link rel="apple-touch-icon" href="/static/icon-192.png">
+<title>소성공인 · 촬영 가이드</title>
+<style>
+:root{--bg:#07080a;--card:#101217;--line:rgba(255,255,255,.1);--dim:rgba(255,255,255,.6);--accent:#A4F4FD}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font-family:Inter,'Noto Sans KR',system-ui,sans-serif;font-size:15px;line-height:1.65;word-break:keep-all;-webkit-font-smoothing:antialiased}
+main{max-width:880px;margin:0 auto;padding:20px 16px 60px}
+a{color:var(--accent)}
+nav{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--dim);margin-bottom:18px;flex-wrap:wrap}
+nav b{color:#fff}
+h1{font-size:24px;margin:4px 0 6px;line-height:1.35}
+h2{font-size:17px;margin:34px 0 12px;color:var(--accent)}
+h3{font-size:16px;margin:0 0 10px}
+h4{font-size:13px;margin:16px 0 6px;color:var(--dim);font-weight:600}
+p{margin:0 0 8px}
+ul{margin:0;padding-left:18px}
+.dim{color:var(--dim)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;min-width:0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid3 .card{margin:0}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.grid2 .card{margin:0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:500;white-space:nowrap}
+.shot{display:grid;grid-template-columns:210px 1fr;gap:18px;align-items:start}
+.shot>div{min-width:0}
+.phone{position:relative;width:100%;aspect-ratio:9/16;border:2px solid rgba(255,255,255,.35);border-radius:18px;background:#000;overflow:hidden}
+.phone i{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;font-style:normal;font-size:11px;line-height:1.3;padding:2px;border-radius:8px;border:1.5px solid;overflow:hidden}
+.k-subject{border-color:#A4F4FD;background:rgba(0,210,255,.16)}
+.k-hand{border-color:#ffc9a3;background:rgba(255,160,100,.18)}
+.k-prop{border-color:rgba(255,255,255,.35);border-style:dashed!important;background:rgba(255,255,255,.05);color:var(--dim)}
+.k-text{border-color:#FFD400;border-style:dashed!important;background:rgba(255,212,0,.08);color:#FFE469}
+.phone .g{position:absolute;background:rgba(255,255,255,.12)}
+label.chk{display:flex;gap:9px;align-items:flex-start;padding:4px 0;cursor:pointer}
+label.chk input{margin-top:5px;width:16px;height:16px;flex:none;accent-color:#A4F4FD}
+.badge{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin:0 6px 6px 0;color:var(--dim)}
+.warn{border:1px solid rgba(255,190,80,.45);background:rgba(255,190,80,.08);border-radius:10px;padding:9px 12px;margin-top:12px;font-size:13px}
+details summary{cursor:pointer;font-weight:600}
+.stores{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px;font-size:13px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:#fff;text-decoration:none}
+.chip.on{background:#fff;color:#000;border-color:#fff;font-weight:700}
+.qr{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.qr img{border-radius:10px;background:#fff;flex:none}
+.qr>div{flex:1;min-width:220px;overflow-wrap:anywhere}
+.btn{border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:9px 18px;font:600 13px inherit;cursor:pointer}
+@media (max-width:700px){.grid3,.grid2{grid-template-columns:1fr}.shot{grid-template-columns:1fr}.phone{max-width:230px;margin:0 auto}}
+@media print{body{background:#fff;color:#000}.card{background:#fff;border-color:#bbb;break-inside:avoid}.dim,th,h4,.badge{color:#444}h2,a{color:#000}nav,.btn,.qr,.stores{display:none}.phone{background:#fff;border-color:#333}.phone i{color:#000}.warn{border-color:#000}}
+</style>
+</head>
+<body>
+<main>
+<nav><b>소성공인</b><span>›</span><a href="/ranking#ranking">트렌드 랭킹</a><span>›</span><span id="crumb">촬영 가이드</span></nav>
+<div id="root"><p class="dim">가이드를 불러오는 중입니다.</p></div>
+</main>
+<script>
+(function () {
+  'use strict';
+  var root = document.getElementById('root');
+  var id = location.pathname.split('/').filter(Boolean).pop();
+  var store = new URLSearchParams(location.search).get('store');
+  if (!store) { try { store = localStorage.getItem('ssg-store'); } catch (e) {} }
+  store = store || 'gukbap';
+  var Q = 'store=' + encodeURIComponent(store);
+
+  /* 글자는 모두 textContent로 넣는다 */
+  function el(tag, attrs) {
+    var e = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { if (k === 'text') e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); });
+    for (var i = 2; i < arguments.length; i++) add(e, arguments[i]);
+    return e;
+  }
+  function add(parent, child) {
+    if (child == null) return;
+    if (Array.isArray(child)) { child.forEach(function (c) { add(parent, c); }); return; }
+    parent.appendChild(typeof child === 'string' ? document.createTextNode(child) : child);
+  }
+  function list(items) { return el('ul', {}, items.map(function (t) { return el('li', { text: t }); })); }
+  function checks(items) { return items.map(function (t) { return el('label', { 'class': 'chk' }, el('input', { type: 'checkbox' }), el('span', { text: t })); }); }
+  function table(head, rows) {
+    return el('div', { 'class': 'scroll' }, el('table', {},
+      el('thead', {}, el('tr', {}, head.map(function (h) { return el('th', { text: h }); }))),
+      el('tbody', {}, rows.map(function (r) { return el('tr', {}, r.map(function (c) { return el('td', { text: String(c) }); })); }))));
+  }
+  function section(title) { return el('h2', { text: title }); }
+
+  function phone(layout) {
+    var p = el('div', { 'class': 'phone', 'aria-label': '화면 배치 그림' });
+    [['left:33.3%;top:0;width:1px;height:100%'], ['left:66.6%;top:0;width:1px;height:100%'], ['top:33.3%;left:0;height:1px;width:100%'], ['top:66.6%;left:0;height:1px;width:100%']]
+      .forEach(function (s) { p.appendChild(el('span', { 'class': 'g', style: s[0] })); });
+    layout.forEach(function (b) {
+      p.appendChild(el('i', { 'class': 'k-' + b.kind, text: b.label, style: 'left:' + +b.x + '%;top:' + +b.y + '%;width:' + +b.w + '%;height:' + +b.h + '%' }));
+    });
+    return p;
+  }
+
+  function shotCard(s, i, common, d) {
+    var cam = s.camera;
+    var body = el('div', {},
+      el('h3', { text: '촬영 ' + (i + 1) + '. ' + s.title }),
+      el('span', { 'class': 'badge', text: (s.type === 'video' ? '영상 약 ' + s.length_sec + '초' : '사진') }),
+      el('span', { 'class': 'badge', text: s.place }),
+      el('span', { 'class': 'badge', text: s.people }),
+      el('h4', { text: '카메라' }),
+      table(['위치', '높이·각도', '거리', '고정'], [[cam.position, cam.height, cam.distance, cam.mount]]),
+      el('h4', { text: '순서 (녹화 시작이 0초)' }),
+      table(['시간', '화면', '행동'], s.steps.map(function (t) { return [t.from + '~' + t.to + '초', t.screen, t.action]; })),
+      el('h4', { text: '소리' }), el('p', { text: s.sound }),
+      s.caution ? el('div', { 'class': 'warn', text: '주의: ' + s.caution }) : null,
+      el('h4', { text: '찍고 나서 볼 것' }),
+      list(s.pass.concat(common.every_shot_check)),
+      d.overlay ? [el('h4', { text: '찍기 전에 보는 가이드 영상' }), el('video', { src: '/api/trends/' + d.reference.id + '/preview/' + s.id + '.mp4?store=' + encodeURIComponent(d.store), controls: '', preload: 'none', playsinline: '', style: 'width:220px;max-width:100%;border-radius:12px;background:#000' })] : null);
+    return el('div', { 'class': 'card shot' }, el('div', {}, phone(s.layout), el('p', { 'class': 'dim', style: 'font-size:12px;text-align:center;margin-top:8px', text: '휴대폰 화면에 이렇게 보이게' })), body);
+  }
+
+  function render(d) {
+    var g = d.guide, c = d.common, r = d.reference, e = g.edit;
+    document.title = '소성공인 · ' + g.title;
+    /* 랭킹의 분야별 순위와 헷갈리지 않게 전체 순위라고 밝힌다. 제목의 해시태그는 화면에서만 뺀다. */
+    var rank = r.rank != null ? '전체 ' + r.rank + '위' : '';
+    var refTitle = String(r.title || '').replace(/#(?!\d+(?:\s|$))[^\s#]+/g, '').replace(/\s+/g, ' ').trim() || r.title;
+    document.getElementById('crumb').textContent = (rank ? rank + ' ' : '') + '촬영 가이드';
+    while (root.firstChild) root.removeChild(root.firstChild);
+
+    try { localStorage.setItem('ssg-store', d.store); } catch (e) {}
+    add(root, el('div', { 'class': 'stores' }, el('span', { 'class': 'dim', text: '가게 선택' }), d.stores.map(function (s) {
+      return el('a', { href: '/guide/' + id + '?store=' + encodeURIComponent(s.id), 'class': 'chip' + (s.id === d.store ? ' on' : ''), text: s.name });
+    })));
+    add(root, el('span', { 'class': 'badge', text: (rank ? rank + ' · ' : '') + (r.field || '') }));
+    add(root, el('span', { 'class': 'badge', text: c.store.name + ' · ' + c.store.persona }));
+    add(root, el('h1', { text: g.title }));
+    add(root, el('p', { 'class': 'dim', text: '촬영 ' + g.shots.length + '가지 · 완성본 약 ' + Math.round(e.duration_sec) + '초 · ' + c.flow.join(' → ') }));
+    /* 촬영 목록 화면은 이 PC에서만 열린다 */
+    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) add(root, el('p', {}, el('a', { href: '/results', text: '만든 영상 보기 →' })));
+
+    if (d.overlay) add(root, el('div', { 'class': 'card qr' },
+      el('img', { src: '/shoot/' + r.id + '/qr.svg?' + Q, width: '180', height: '180', alt: '촬영 화면 QR코드' }),
+      el('div', {},
+        el('h3', { text: '폰으로 촬영하기' }),
+        el('p', { 'class': 'dim', text: /^http:\/\/localhost/.test(d.shoot_url) ? 'USB로 PC와 연결하고 포트 전달을 켠 뒤, 폰 카메라로 QR을 찍어 크롬에서 엽니다.' : '폰 카메라로 QR을 찍고 크롬에서 연 뒤 접속 암호를 입력합니다.' }),
+        d.shoot_password ? el('p', {}, '접속 암호: ', el('b', { style: 'font-size:20px;letter-spacing:2px;font-family:monospace', text: d.shoot_password })) : null,
+        el('p', { 'class': 'dim', text: d.shoot_url }),
+        el('a', { 'class': 'btn', href: '/shoot/' + r.id + '?' + Q, style: 'display:inline-block;background:#fff;color:#000;text-decoration:none', text: '이 기기에서 촬영 화면 열기 →' }))));
+    add(root, section('먼저 지킬 세 가지'));
+    add(root, el('div', { 'class': 'grid3' }, c.principles.map(function (p) { return el('div', { 'class': 'card' }, el('h3', { text: p.title }), el('p', { 'class': 'dim', text: p.text })); })));
+
+    add(root, section('원본 영상'));
+    var ref = el('div', { 'class': 'card' });
+    var link = el('a', { target: '_blank', rel: 'noopener noreferrer', text: '원본 열기: ' + refTitle });
+    if (/^https:\/\//.test(r.source_url || '')) link.href = r.source_url;
+    add(ref, [el('p', {}, link), el('p', { 'class': 'dim', text: g.summary }),
+      el('div', { 'class': 'grid2' },
+        el('div', {}, el('h4', { text: '똑같이 하는 것' }), list(g.same)),
+        el('div', {}, el('h4', { text: '우리 가게에 맞게 바꾼 것' }), list(g.different)))]);
+    add(root, ref);
+
+    add(root, section('1. 준비'));
+    add(root, el('div', { 'class': 'card' },
+      el('h4', { text: '필요한 인원' }), table(['역할', '인원', '필요'], g.people.map(function (p) { return [p.role, p.count, p.need]; })),
+      el('h4', { text: '사용할 배경' }), table(['장소', '조건', '대신 쓸 곳', '쓰는 촬영'], g.backgrounds.map(function (b) { return [b.name, b.condition, b.alternative, b.shots]; })),
+      el('h4', { text: '소품' }), el('p', { text: g.props.join(', ') }),
+      el('h4', { text: '복장' }), el('p', { text: g.wardrobe }),
+      el('h4', { text: '미리 할 일' }), checks(g.prepare),
+      g.lyrics ? [el('h4', { text: '외울 가사' }), list(g.lyrics)] : null));
+    add(root, el('div', { 'class': 'grid2' },
+      el('div', { 'class': 'card' }, el('h3', { text: '휴대폰 설정' }), checks(c.settings)),
+      el('div', { 'class': 'card' }, el('h3', { text: '모든 촬영에 공통' }), list(c.always))));
+
+    add(root, section('2. 촬영'));
+    add(root, g.shots.map(function (s, i) { return shotCard(s, i, c, d); }));
+
+    add(root, section('3. 정리하기 전에'));
+    add(root, el('div', { 'class': 'card' }, checks(c.before_cleanup), el('h4', { text: '보내는 방법' }), list(c.send)));
+
+    add(root, section('4. 편집 구성 (편집 담당)'));
+    var num = {}; g.shots.forEach(function (s, i) { num[s.id] = i + 1; });
+    var rows = e.timeline.map(function (t) {
+      var work = [];
+      if (t.speed !== 1) work.push(t.speed + '배 속도');
+      if (t.zoom !== 1) work.push(t.zoom + '배 확대(' + t.focus + ')');
+      return [t.start + '~' + t.end + '초', '촬영 ' + num[t.source] + ' · ' + t.source_at + '초부터', t.anchor, work.join(', ') || '그대로',
+              t.captions.map(function (x) { return x.text.replace('\n', ' '); }).join(' / ')];
+    });
+    var styles = Object.keys(e.styles).map(function (k) {
+      var s = e.styles[k]; return [k, s.font, s.size + 'px', s.color, s.box || (s.outline_px ? s.outline + ' ' + s.outline_px + 'px' : '없음'), 'y=' + s.y];
+    });
+    var det = el('details', { 'class': 'card' }, el('summary', { text: '컷, 자막, 소리 구성 보기' }),
+      el('h4', { text: '컷 순서' }), table(['완성본', '원본', '기준 동작', '편집', '자막'], rows),
+      e.persistent ? [el('h4', { text: '처음부터 끝까지 떠 있는 자막' }), list(e.persistent.map(function (x) { return x.text.replace('\n', ' ') + ' (' + x.style + ')'; }))] : null,
+      e.top_band_px ? el('p', { text: '위 검정 띠 ' + e.top_band_px + 'px' + (e.bottom_band_px ? ', 아래 검정 띠 ' + e.bottom_band_px + 'px' : '') }) : null,
+      e.video_window ? el('p', { text: e.video_window }) : null,
+      e.align ? el('p', { text: e.align }) : null,
+      el('h4', { text: '자막 스타일' }), table(['이름', '글꼴', '크기', '색', '상자·외곽선', '위치'], styles),
+      el('h4', { text: '소리' }), el('p', { text: e.audio }),
+      el('h4', { text: '편집 규칙' }), list(c.edit.rules.concat([c.edit.on_missing_source])),
+      el('h4', { text: '하지 않는 것' }), list(c.edit.forbidden));
+    add(root, det);
+    add(root, el('button', { type: 'button', 'class': 'btn', id: 'print', text: '인쇄하기' }));
+    document.getElementById('print').addEventListener('click', function () { det.open = true; window.print(); });
+  }
+
+  function fail(msg) { while (root.firstChild) root.removeChild(root.firstChild); add(root, el('div', { 'class': 'card' }, el('p', { text: msg }), el('a', { href: '/ranking#ranking', text: '트렌드 랭킹으로 돌아가기' }))); }
+
+  if (!/^\d+$/.test(id)) { fail('영상을 찾지 못했습니다.'); return; }
+  fetch('/api/trends/' + id + '/guide?' + Q, { headers: { Accept: 'application/json' } })
+    .then(function (res) { if (!res.ok) throw new Error(); return res.json(); })
+    .then(render)
+    .catch(function () { fail('이 영상의 촬영 가이드를 불러오지 못했습니다.'); });
+})();
+</script>
+</body>
+</html>

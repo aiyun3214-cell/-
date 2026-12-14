@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}카드뉴스 확인 - 소성공인{% endblock %}
+{% block content %}
+<section class="hero small">
+  <h1>카드뉴스 확인</h1>
+  {% if ready %}<p>{{ store }} · {{ n }}장. 올리기 전에 카드를 한 장씩 확인해 주세요.</p>{% endif %}
+</section>
+
+{% if not ready %}
+<section class="card">
+  <p class="muted">이 마케팅에는 아직 만들어진 카드뉴스가 없습니다.</p>
+  <a class="btn ghost" href="/app/cards">카드뉴스 목록</a>
+</section>
+{% else %}
+<section class="card">
+  <h2>상태
+    {% if status == 'approved' %}<span class="status status-done">승인됨</span>
+    {% elif status == 'changed' %}<span class="status status-wait">승인 뒤 내용이 바뀜 · 다시 승인 필요</span>
+    {% else %}<span class="status status-wait">승인 전</span>{% endif %}
+  </h2>
+  {% if status == 'approved' %}
+  <p>{{ record.name }}({{ roles.get(record.role, '') }})님이 {{ record.at }}에 승인했습니다. 아래 카드를 올리면 됩니다.</p>
+  {% elif status == 'changed' %}
+  <p>{{ record.name }}님이 {{ record.at }}에 승인한 뒤 문구나 사진이 바뀌었습니다. 바뀐 카드를 다시 확인하고 승인해 주세요. <b>다시 승인하기 전에는 올리지 마세요.</b></p>
+  {% else %}
+  <p>아직 승인하지 않았습니다. 카드를 확인하고 승인해 주세요. <b>승인 전에는 올리지 마세요.</b></p>
+  {% endif %}
+
+  {% if blockers %}
+  <p class="errors">사실 검사에서 해결되지 않은 문제 {{ blockers|length }}건이 있어 카드를 만들거나 승인할 수 없습니다.</p>
+  <ul class="errors">{% for lv, w, m in blockers %}<li>{{ w }}: {{ m }}</li>{% endfor %}</ul>
+  {% endif %}
+  {% if warns %}
+  <h3>확인해 주세요 ({{ warns|length }}건)</h3>
+  <ul>{% for lv, w, m in warns %}<li>{{ w }}: {{ m }}</li>{% endfor %}</ul>
+  {% endif %}
+
+  <div class="actions">
+    {% if can_approve %}
+    <form method="post" action="/app/c/{{ cid }}/cards/approve" style="display:inline">
+      <button type="submit" class="btn">카드를 확인했고 승인합니다</button>
+    </form>
+    {% endif %}
+    {% if can_revoke %}
+    <form method="post" action="/app/c/{{ cid }}/cards/revoke" style="display:inline">
+      <button type="submit" class="btn ghost">승인 취소</button>
+    </form>
+    {% endif %}
+    <a class="btn ghost" href="/app/cards">목록</a>
+  </div>
+  <p class="hint">승인하는 사람: 로그인한 {{ me.name }}님({{ roles.get(role, '') }}). 승인 기록에 자동으로 남습니다.</p>
+</section>
+
+{% if rendered %}
+<section class="card">
+  <h2>카드 {{ n }}장</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px">
+    {% for i in range(1, n + 1) %}
+    <a href="/app/c/{{ cid }}/cards/img/{{ i }}.png?v={{ stamp }}" target="_blank" rel="noopener">
+      <img src="/app/c/{{ cid }}/cards/img/{{ i }}.png?v={{ stamp }}" alt="카드 {{ i }}장" loading="lazy"
+           style="width:100%;border-radius:10px;display:block;border:1px solid rgba(255,255,255,.15)">
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endif %}
+{% endblock %}

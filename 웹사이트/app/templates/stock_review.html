@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}재고 확인 - 소성공인{% endblock %}
+{% block content %}
+<section class="hero small">
+  <h1>{{ '읽은 내용을 확인해 주세요' if source == 'photo' else '남은 재고를 적어 주세요' }}</h1>
+  <p>저장 버튼을 누르기 전에는 아무것도 저장되지 않습니다.</p>
+</section>
+
+<section class="card">
+  {% if kind_name %}<p class="hint">사진 종류: {{ kind_name }}</p>{% endif %}
+  {% if warnings %}<ul>{% for w in warnings %}<li>{{ w }}</li>{% endfor %}</ul>{% endif %}
+  {% if errors %}<ul class="errors" role="alert">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+  <form method="post" action="/app/stock/save" class="form stock-form">
+    <input type="hidden" name="source" value="{{ source }}">
+    <table class="stock-table">
+      <thead><tr><th>품목</th><th>남은 수량</th><th>단위</th><th>사용 기한</th><th></th></tr></thead>
+      <tbody>
+      {% for x in rows %}
+      <tr>
+        <td><input name="name" value="{{ x.name }}" maxlength="40" aria-label="품목"></td>
+        <td><input name="quantity" value="{{ x.quantity }}" inputmode="decimal" maxlength="12" aria-label="남은 수량"></td>
+        <td><input name="unit" value="{{ x.unit }}" maxlength="10" aria-label="단위"></td>
+        <td><input name="expiry" value="{{ x.expiry }}" maxlength="30" aria-label="사용 기한"></td>
+        <td>{% if x.unsure %}<span class="status status-wait">확인 필요</span>{% endif %}{% if x.note %} <span class="hint">{{ x.note }}</span>{% endif %}</td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <p class="hint">필요 없는 줄은 품목 이름과 수량을 지우면 저장되지 않습니다.</p>
+    <button type="submit" class="btn">확인하고 저장</button>
+    <a class="btn ghost" href="/app/stock">취소</a>
+  </form>
+</section>
+<style>.form.stock-form{max-width:none}.stock-form .btn{align-self:flex-start}.stock-table input{width:100%;min-width:0}.stock-table td{padding:6px 4px}@media (max-width:600px){.stock-table input{padding-left:8px;padding-right:8px}}</style>
+{% endblock %}

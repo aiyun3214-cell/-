@@ -1,0 +1,362 @@
+<title>소성공인 동네 상권 분석서</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* 레이아웃: 위에서 아래로 읽는 한 열(최대 1040px). 고르는 칸 → 무료 요약 → 유료 상세 순서.
+   색: 랜딩페이지와 같은 어두운 바탕 + 청록 강조. 등급은 따로 정한 의미 색(높음=호박, 낮음=청록 계열). 어두운 화면 하나로 정함. */
+:root {
+  --bg: #0c0c0c;
+  --surface: #14171b;
+  --surface-2: #1b1f25;
+  --line: rgba(255,255,255,0.10);
+  --line-2: rgba(255,255,255,0.18);
+  --fg: #f3f6f9;
+  --fg-2: rgba(255,255,255,0.70);
+  --fg-3: rgba(255,255,255,0.48);
+  --accent: #00d2ff;
+  --accent-2: #a4f4fd;
+  --accent-soft: rgba(0,210,255,0.14);
+  --hi: #f2b44a;
+  --hi-soft: rgba(242,180,74,0.14);
+  --lo: #5ad1b0;
+  --lo-soft: rgba(90,209,176,0.14);
+  --mid: #aab6c3;
+  --mid-soft: rgba(170,182,195,0.14);
+  --font: Inter, "Noto Sans KR", system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 15px/1.65 var(--font); -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: break-word;
+  padding-block: 0 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1040px; margin: 0 auto; }
+h1, h2, h3 { margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
+p { margin: 0; }
+code { font: 500 0.92em ui-monospace, Consolas, monospace; background: var(--surface-2); padding: 1px 6px; border-radius: 4px; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* 위쪽 띠 */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 0; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }
+.top .base { color: var(--fg-3); font-size: 12.5px; text-align: right; }
+
+.hero { padding: 28px 0 8px; }
+.hero h1 { font-size: clamp(30px, 5.4vw, 52px); font-weight: 700; line-height: 1.12; }
+.hero h1 em { font-style: normal; color: var(--accent-2); }
+.hero p { margin-top: 14px; color: var(--fg-2); max-width: 56ch; font-size: 16px; }
+
+/* 고르는 칸 */
+.picker { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+.field { display: grid; gap: 6px; min-width: 0; }
+.field label { font-size: 12px; color: var(--fg-3); letter-spacing: 0.04em; }
+select { width: 100%; font: 500 15px/1.2 var(--font); color: var(--fg); background: var(--surface-2); border: 1px solid var(--line-2); border-radius: 10px; padding: 12px 12px; appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--fg-3) 50%), linear-gradient(135deg, var(--fg-3) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+select:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.tabs { margin-top: 18px; display: flex; gap: 6px; padding: 5px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; width: fit-content; max-width: 100%; }
+.tab { font: 600 14px/1 var(--font); color: var(--fg-2); background: transparent; border: 0; border-radius: 999px; padding: 11px 18px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.tab[aria-selected="true"] { background: var(--fg); color: #000; }
+.tab svg { flex: none; }
+
+/* 본문 */
+.panel { margin-top: 22px; display: grid; gap: 18px; }
+.sec { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; min-width: 0; }
+.sec h2 { font-size: 18px; font-weight: 600; }
+.sec .hint { color: var(--fg-3); font-size: 13px; margin-top: 4px; max-width: 70ch; }
+.lead { font-size: 17px; line-height: 1.7; color: var(--fg); max-width: 62ch; }
+.lead b { color: var(--accent-2); font-weight: 600; }
+.stats { margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+.stat { padding: 14px 16px 4px 0; display: grid; gap: 2px; align-content: start; }
+.stat .k { font-size: 12.5px; color: var(--fg-3); }
+.stat .v { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.stat .s { font-size: 12.5px; color: var(--fg-2); }
+
+.bars { margin-top: 14px; display: grid; gap: 9px; }
+.brow { display: grid; grid-template-columns: minmax(96px, 150px) minmax(0, 1fr) 92px; gap: 12px; align-items: center; font-size: 14px; }
+.brow .n { color: var(--fg-2); overflow-wrap: anywhere; }
+.brow.on .n { color: var(--accent-2); font-weight: 600; }
+.track { height: 10px; background: var(--surface-2); border-radius: 6px; overflow: hidden; }
+.fill { height: 100%; background: var(--accent); border-radius: 6px; min-width: 2px; }
+.brow.on .fill { background: var(--accent-2); }
+.brow .c { text-align: right; font-variant-numeric: tabular-nums; color: var(--fg-2); white-space: nowrap; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 6px 12px; font-size: 13.5px; font-weight: 500; border: 1px solid transparent; }
+.chip.hi { background: var(--hi-soft); color: var(--hi); }
+.chip.lo { background: var(--lo-soft); color: var(--lo); }
+.chip.mid { background: var(--mid-soft); color: var(--mid); }
+.chip.none { background: var(--surface-2); color: var(--fg-3); }
+
+.scroll { overflow-x: auto; margin-top: 14px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 520px; }
+th, td { text-align: right; padding: 9px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; font-variant-numeric: tabular-nums; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--fg-3); font-weight: 500; font-size: 12.5px; }
+tr.on td { background: var(--accent-soft); color: var(--accent-2); font-weight: 600; }
+
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.metric { display: grid; gap: 8px; align-content: start; }
+.metric .t { font-size: 13px; color: var(--fg-3); }
+.metric .big { font-size: 30px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.metric .big small { font-size: 14px; font-weight: 500; color: var(--fg-2); margin-left: 4px; }
+.metric p { color: var(--fg-2); font-size: 13.5px; max-width: 46ch; }
+.gauge { position: relative; height: 10px; border-radius: 6px; background: var(--surface-2); }
+.gauge i { position: absolute; top: -4px; width: 4px; height: 18px; border-radius: 2px; background: var(--accent-2); transform: translateX(-2px); }
+.gauge .ticks { position: absolute; inset: 0; display: flex; justify-content: space-between; pointer-events: none; }
+.scale { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--fg-3); margin-top: 6px; }
+
+.locks { margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.lock { border: 1px dashed var(--line-2); border-radius: 12px; padding: 16px; display: grid; gap: 6px; background: repeating-linear-gradient(135deg, transparent 0 10px, rgba(255,255,255,0.02) 10px 20px); }
+.lock b { font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.lock span { color: var(--fg-2); font-size: 13.5px; }
+.cta { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn { font: 600 14.5px/1 var(--font); border: 0; border-radius: 999px; padding: 14px 22px; cursor: pointer; background: #fff; color: #000; display: inline-flex; align-items: center; gap: 8px; }
+.btn:hover { background: var(--accent-2); }
+.note { color: var(--fg-3); font-size: 13px; }
+
+.demo { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: var(--hi-soft); color: var(--hi); font-size: 13.5px; }
+.demo svg { flex: none; margin-top: 2px; }
+.map { width: 100%; height: auto; display: block; margin-top: 12px; background: var(--surface-2); border-radius: 12px; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 12.5px; color: var(--fg-3); align-items: center; }
+.limits { display: grid; gap: 8px; margin-top: 12px; padding-left: 18px; color: var(--fg-2); font-size: 13.5px; max-width: 76ch; }
+footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--fg-3); font-size: 12.5px; display: grid; gap: 6px; max-width: 80ch; }
+
+@media (max-width: 720px) {
+  .picker { grid-template-columns: 1fr; }
+  .grid2 { grid-template-columns: 1fr; }
+  .brow { grid-template-columns: minmax(80px, 110px) minmax(0, 1fr) 76px; gap: 8px; }
+  .top .base { display: none; }
+  .tab { padding: 11px 14px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rect x="7" y="2" width="14" height="24" rx="4" fill="none" stroke="#ffffff" stroke-width="2"/><path d="M12 11l5 3-5 3z" fill="#ffffff"/></svg>
+      소성공인
+    </div>
+    <div class="base num" id="base"></div>
+  </div>
+
+  <header class="hero">
+    <h1>우리 동네 <em>상권 분석서</em></h1>
+    <p>동과 업종을 고르면 점포 수와 경쟁 정도를 한눈에 볼 수 있습니다. 요약은 누구나, 상세는 무료 신청 뒤에 볼 수 있습니다.</p>
+  </header>
+
+  <section class="picker" aria-label="분석 대상 고르기">
+    <div class="field"><label for="selGu">구</label><select id="selGu"></select></div>
+    <div class="field"><label for="selDong">행정동</label><select id="selDong"></select></div>
+    <div class="field"><label for="selInd">업종</label><select id="selInd"></select></div>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="보고서 종류">
+    <button class="tab" role="tab" id="tabFree" aria-selected="true" aria-controls="panelFree">무료 요약</button>
+    <button class="tab" role="tab" id="tabPaid" aria-selected="false" aria-controls="panelPaid">
+      <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      유료 상세
+    </button>
+  </div>
+
+  <main>
+    <div class="panel" id="panelFree" role="tabpanel" aria-labelledby="tabFree"></div>
+    <div class="panel" id="panelPaid" role="tabpanel" aria-labelledby="tabPaid" hidden></div>
+  </main>
+
+  <footer>
+    <div id="sources"></div>
+    <div>이 분석은 점포 수와 주민등록 인구로 계산한 것이며, 점포 수가 많다는 것은 경쟁이 많다는 뜻입니다. 사업의 결과를 알려 주는 값이 아닙니다.</div>
+    <div>시연 안내: 이 화면은 디자인 시연용입니다. 유료 상세의 값도 같은 파일에 들어 있어서, 실제 서비스에서는 서버가 무료 신청을 마친 사람에게만 내려보내야 합니다.</div>
+  </footer>
+</div>
+
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = function (n) { return n == null ? '-' : Number(n).toLocaleString('ko-KR'); };
+  var f1 = function (n) { return n == null ? '-' : Number(n).toLocaleString('ko-KR', { maximumFractionDigits: 1 }); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var indName = function (c) { return D.labelHint[c] || D.mids[c] || c; };
+
+  var selGu = $('selGu'), selDong = $('selDong'), selInd = $('selInd');
+  D.gus.forEach(function (g, i) { selGu.insertAdjacentHTML('beforeend', '<option value="' + i + '">' + esc(g.name) + '</option>'); });
+  D.industries.forEach(function (grp) {
+    var h = '<optgroup label="' + esc(grp.group) + '">';
+    grp.codes.forEach(function (c) { h += '<option value="' + c + '">' + esc(indName(c)) + '</option>'; });
+    selInd.insertAdjacentHTML('beforeend', h + '</optgroup>');
+  });
+  selInd.value = 'I212';
+  $('base').textContent = '점포 ' + D.meta.storeBase + ' · 인구 ' + D.meta.popBase + ' 기준';
+  $('sources').textContent = '출처: ' + D.meta.storeSource + ' / ' + D.meta.popSource + '. 점포 ' + fmt(D.meta.regionPlaces) + '곳, 광주 5개 구 행정동 ' + D.meta.regionDongs + '개.';
+
+  function fillDongs() {
+    var g = D.gus[+selGu.value];
+    var rows = g.dongs.slice().sort(function (a, b) { return b[2] - a[2]; });
+    selDong.innerHTML = rows.map(function (r) { return '<option value="' + r[0] + '">' + esc(r[1]) + '</option>'; }).join('');
+  }
+  fillDongs();
+
+  var chip = function (grade, label) {
+    var cls = grade === '높음' ? 'hi' : grade === '낮음' ? 'lo' : grade === '보통' ? 'mid' : 'none';
+    return '<span class="chip ' + cls + '">' + esc(label) + ' ' + esc(grade || '계산 안 함') + '</span>';
+  };
+  var bar = function (name, value, max, text, on) {
+    var w = max ? Math.max(0, Math.min(100, value / max * 100)) : 0;
+    return '<div class="brow' + (on ? ' on' : '') + '"><span class="n">' + esc(name) + '</span><div class="track"><div class="fill" style="width:' + w + '%"></div></div><span class="c">' + text + '</span></div>';
+  };
+  var gauge = function (pct) {
+    var p = Math.max(0, Math.min(100, pct || 0));
+    return '<div><div class="gauge" role="img" aria-label="광주 96개 동 중 상대 위치 ' + f1(p) + '"><i style="left:' + p + '%"></i></div><div class="scale"><span>적음</span><span>많음</span></div></div>';
+  };
+  var lockSvg = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+
+  function current() {
+    var g = D.gus[+selGu.value];
+    var row = g.dongs.filter(function (r) { return r[0] === selDong.value; })[0];
+    return { g: g, row: row, dong: D.dong[selDong.value], ind: selInd.value };
+  }
+
+  function renderFree() {
+    var c = current(), r = c.row, d = c.dong, ind = c.ind;
+    var total = r[2], rg = r[3], rgu = r[4], pop = r[5], per1k = r[7], low = r[8], pcr = r[9];
+    var nGu = c.g.dongs.length;
+    var fi = d.ind[ind] || [0, 0, null, null];
+    var h = '';
+    // 1) 한눈에
+    h += '<section class="sec"><h2>' + esc(c.g.name + ' ' + r[1]) + ' 한눈에 보기</h2>';
+    h += '<p class="lead" style="margin-top:12px">이 동에는 점포가 <b>' + fmt(total) + '곳</b> 있고, 광주 ' + D.meta.regionDongs + '개 동 중 <b>' + rg + '번째</b>로 많습니다. ' + esc(c.g.name) + ' ' + nGu + '개 동 중에서는 ' + rgu + '번째입니다. ';
+    h += low ? '주민이 3,000명 미만인 동이라 인구 대비 순위는 매기지 않았습니다.' : '주민 1,000명당 점포는 <b>' + f1(per1k) + '곳</b>입니다.';
+    h += '</p><div class="stats">';
+    h += '<div class="stat"><span class="k">점포 수</span><span class="v">' + fmt(total) + '</span><span class="s">' + D.meta.storeBase + ' 기준</span></div>';
+    h += '<div class="stat"><span class="k">주민등록 인구</span><span class="v">' + fmt(pop) + '</span><span class="s">세대 ' + fmt(r[6]) + ' · ' + D.meta.popBase + ' 기준</span></div>';
+    h += '<div class="stat"><span class="k">주민 1,000명당 점포</span><span class="v">' + f1(per1k) + '</span><span class="s">' + (low ? '순위 없음 (3,000명 미만)' : '광주 ' + (pcr || '-') + '번째') + '</span></div>';
+    h += '</div></section>';
+    // 2) 업종 구성
+    var max = d.comp.length ? d.comp[0][1] : 1;
+    h += '<section class="sec"><h2>이 동은 어떤 가게가 많을까</h2><p class="hint">업종 중분류별 점포 수 상위 ' + d.comp.length + '개입니다. 괄호는 동 전체 점포에서 차지하는 비중입니다.</p><div class="bars">';
+    d.comp.forEach(function (x) { h += bar(D.mids[x[0]] || x[0], x[1], max, fmt(x[1]) + '곳 (' + f1(x[2]) + '%)', x[0] === ind); });
+    h += '</div></section>';
+    // 3) 고른 업종
+    h += '<section class="sec"><h2>' + esc(indName(ind)) + '은(는) 이 동에서</h2>';
+    h += '<p class="lead" style="margin-top:12px">' + esc(r[1]) + '에 <b>' + fmt(fi[0]) + '곳</b>이 있고, 동 전체 점포의 ' + f1(fi[1]) + '%입니다.</p>';
+    h += '<div class="chips">' + chip(fi[2], '점포 수 기준 포화') + chip(fi[3], '반경 내 경쟁') + '</div>';
+    h += '<p class="hint" style="margin-top:12px">등급은 광주 96개 동과 비교한 상대 위치입니다(백분위 33 미만 낮음, 67 이상 높음). 수요 대비 포화를 뜻하지 않습니다.</p></section>';
+    // 4) 구 안 동 비교
+    var rows = c.g.dongs.slice().sort(function (a, b) { return b[2] - a[2]; });
+    h += '<section class="sec"><h2>' + esc(c.g.name) + ' 동별 비교</h2><p class="hint">점포 수가 많은 동부터 보여 줍니다.</p><div class="scroll"><table><thead><tr><th>행정동</th><th>점포 수</th><th>인구</th><th>주민 1,000명당</th><th>광주 순위</th></tr></thead><tbody>';
+    rows.forEach(function (x) {
+      h += '<tr' + (x[0] === r[0] ? ' class="on"' : '') + '><td>' + esc(x[1]) + '</td><td>' + fmt(x[2]) + '</td><td>' + fmt(x[5]) + '</td><td>' + (x[8] ? '-' : f1(x[7])) + '</td><td>' + (x[3] || '-') + '</td></tr>';
+    });
+    h += '</tbody></table></div></section>';
+    // 5) 잠긴 상세 안내
+    h += '<section class="sec"><h2>상세 분석서에서 더 볼 수 있는 것</h2><p class="hint">무료 신청을 마치면 같은 동·업종의 아래 내용을 볼 수 있습니다.</p><div class="locks">';
+    [['반경별 경쟁 강도', '300m·500m·1km 안의 같은 업종 점포 수와 지수'], ['포화도와 순위', '광주 ' + D.meta.regionDongs + '개 동 중 위치와 구 안 순위'], ['입지계수', '광주 전체 비중과 비교한 이 업종의 쏠림'],
+     ['인구 대비 점포', '주민 1,000명당 업종별 점포 수'], ['업종 다양성과 세부 업종', '업종이 얼마나 고르게 섞였는지, 소분류 상위'], ['250m 격자 밀집 지도', '구 안에서 점포가 몰린 지점']].forEach(function (x) {
+      h += '<div class="lock"><b>' + lockSvg + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></div>';
+    });
+    h += '</div><div class="cta"><button class="btn" type="button" id="goPaid">유료 상세 미리보기</button><span class="note">시연 화면입니다. 결제는 연결되어 있지 않습니다.</span></div></section>';
+    // 6) 한계
+    h += '<section class="sec"><h2>읽을 때 알아 둘 것</h2><ul class="limits">';
+    D.meta.limitations.forEach(function (t) { h += '<li>' + esc(t) + '</li>'; });
+    h += '</ul></section>';
+    $('panelFree').innerHTML = h;
+    var go = $('goPaid'); if (go) go.addEventListener('click', function () { setTab('paid'); window.scrollTo({ top: 0 }); });
+  }
+
+  function renderPaid() {
+    var c = current(), r = c.row, d = c.dong, ind = c.ind, p = d.paid.ind[ind] || {};
+    var nm = indName(ind);
+    var h = '<div class="demo">' + '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7v4M8 4.8v.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>' + '<span>유료 상세 시연 화면입니다. 결제와 열람 권한은 연결되어 있지 않습니다.</span></div>';
+    h += '<section class="sec"><h2>' + esc(c.g.name + ' ' + r[1] + ' · ' + nm) + ' 상세</h2><p class="hint">같은 업종의 다른 점포와 얼마나 가까이 있는지, 광주 다른 동과 비교해 어디쯤인지 보여 줍니다.</p></section>';
+    // 경쟁 강도
+    h += '<section class="sec"><h2>반경별 경쟁 강도</h2>';
+    if (p.r) {
+      var mx = Math.max(p.r[0], p.r[1], p.r[2], 1);
+      h += '<p class="hint">동의 대표점(동 안 점포 좌표의 중앙값)에서 반경 안에 있는 같은 업종 점포 수입니다.</p><div class="bars">';
+      h += bar('반경 300m', p.r[0], mx, fmt(p.r[0]) + '곳') + bar('반경 500m', p.r[1], mx, fmt(p.r[1]) + '곳') + bar('반경 1km', p.r[2], mx, fmt(p.r[2]) + '곳') + '</div>';
+      h += '<div class="grid2" style="margin-top:18px"><div class="metric"><span class="t">경쟁 지수 (500m 기준)</span><span class="big">' + f1(p.r[3]) + '<small>/ 100</small></span>' + gauge(p.r[3]) + '<p>광주 ' + D.meta.regionDongs + '개 동의 500m 점포 수와 비교한 상대 위치입니다. 100에 가까울수록 같은 업종이 가까이 많습니다.</p></div>';
+    } else { h += '<p class="hint">이 업종은 이 동에서 계산하지 않았습니다.</p><div class="grid2">'; }
+    // 포화도
+    if (p.sat) {
+      h += '<div class="metric"><span class="t">점포 수 기준 포화</span><span class="big">' + fmt(p.sat[0]) + '<small>곳 · 광주 ' + p.sat[2] + '번째</small></span>' + gauge(p.sat[1]) + '<p>이 동의 업종 점포 수를 광주 96개 동과 비교한 위치(백분위 ' + f1(p.sat[1]) + ')입니다.</p></div>';
+    }
+    h += '</div></section>';
+    // 입지계수 / 인구 대비 / 구 순위
+    h += '<section class="sec"><h2>비중과 인구 대비</h2><div class="grid2" style="margin-top:14px">';
+    if (p.lq != null) {
+      h += '<div class="metric"><span class="t">입지계수 (비중 비교)</span><span class="big">' + p.lq.toFixed(2) + '<small>배</small></span><p>이 동의 ' + esc(nm) + ' 비중이 광주 5개 구 전체 비중의 ' + p.lq.toFixed(2) + '배입니다. 1보다 크면 평균보다 이 업종이 몰려 있습니다.</p></div>';
+    }
+    if (p.pc) {
+      h += '<div class="metric"><span class="t">주민 1,000명당 업종 점포</span><span class="big">' + f1(p.pc[0]) + '<small>곳</small></span><div class="chips" style="margin:0">' + chip(p.pc[2], '인구 대비') + '</div><p>주민 3,000명 이상인 광주 동과 비교한 위치(백분위 ' + f1(p.pc[1]) + ')입니다. 주민등록 기준이라 유동 인구는 들어 있지 않습니다.</p></div>';
+    } else if (r[8]) {
+      h += '<div class="metric"><span class="t">주민 1,000명당 업종 점포</span><span class="big">-</span><p>주민 3,000명 미만 동은 값이 크게 흔들려 순위를 매기지 않습니다.</p></div>';
+    }
+    if (p.cmp) {
+      h += '<div class="metric"><span class="t">' + esc(c.g.name) + ' 안 순위</span><span class="big">' + p.cmp[0] + '<small>번째 / ' + p.cmp[2] + '개 동</small></span><p>업종 점포 수 기준입니다. 500m 반경 기준으로는 ' + p.cmp[1] + '번째입니다.</p></div>';
+    }
+    if (d.paid.div && d.paid.div[0] != null) {
+      h += '<div class="metric"><span class="t">업종 다양성 (이 동 전체)</span><span class="big">' + d.paid.div[0].toFixed(2) + '<small>/ 1.00 · 중분류 ' + d.paid.div[1] + '종</small></span>' + gauge(d.paid.div[0] * 100) + '<p>1에 가까울수록 여러 업종이 고르게 섞여 있습니다.</p></div>';
+    }
+    h += '</div></section>';
+    // 세부 업종
+    if (d.paid.small.length) {
+      var smx = d.paid.small[0][1];
+      h += '<section class="sec"><h2>이 동의 세부 업종 상위 ' + d.paid.small.length + '</h2><p class="hint">소분류 기준 점포 수입니다.</p><div class="bars">';
+      d.paid.small.forEach(function (x) { h += bar(D.smalls[x[0]] || x[0], x[1], smx, fmt(x[1]) + '곳'); });
+      h += '</div></section>';
+    }
+    // 격자 지도
+    h += '<section class="sec"><h2>' + esc(c.g.name) + ' 점포 밀집 지점</h2><p class="hint">약 250m 격자마다 점이 하나입니다. 점이 클수록 그 격자의 점포가 많습니다. 상위 3곳에 점포 수를 적었습니다.</p>' + mapSvg(c.g.cells) + '<div class="legend"><span>점 크기 = 격자 안 점포 수</span><span>북쪽이 위</span></div></section>';
+    $('panelPaid').innerHTML = h;
+  }
+
+  function mapSvg(cells) {
+    if (!cells.length) return '';
+    var lat0 = cells.reduce(function (s, x) { return s + x[0]; }, 0) / cells.length;
+    var kx = Math.cos(lat0 * Math.PI / 180);
+    var xs = cells.map(function (x) { return x[1] * kx; }), ys = cells.map(function (x) { return x[0]; });
+    var minx = Math.min.apply(null, xs), maxx = Math.max.apply(null, xs), miny = Math.min.apply(null, ys), maxy = Math.max.apply(null, ys);
+    var W = 640, H = 420, pad = 36;
+    var s = Math.min((W - 2 * pad) / Math.max(maxx - minx, 1e-9), (H - 2 * pad) / Math.max(maxy - miny, 1e-9));
+    var ox = (W - s * (maxx - minx)) / 2, oy = (H - s * (maxy - miny)) / 2;
+    var mx = Math.max.apply(null, cells.map(function (x) { return x[2]; }));
+    var top = cells.slice().sort(function (a, b) { return b[2] - a[2]; }).slice(0, 3);
+    var out = '<svg class="map" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="격자별 점포 수 분포">';
+    cells.forEach(function (x) {
+      var cx = ox + (x[1] * kx - minx) * s, cy = H - (oy + (x[0] - miny) * s);
+      var rad = 2.5 + 11 * Math.sqrt(x[2] / mx);
+      out += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + rad.toFixed(1) + '" fill="#00d2ff" fill-opacity="' + (0.25 + 0.55 * x[2] / mx).toFixed(2) + '"/>';
+    });
+    top.forEach(function (x) {
+      var cx = ox + (x[1] * kx - minx) * s, cy = H - (oy + (x[0] - miny) * s);
+      var tx = Math.min(Math.max(cx, 40), W - 40);
+      out += '<text x="' + tx.toFixed(1) + '" y="' + Math.max(cy - 17, 14).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="600" fill="#f3f6f9" font-family="Inter, Noto Sans KR, sans-serif">' + fmt(x[2]) + '곳</text>';
+    });
+    return out + '</svg>';
+  }
+
+  function setTab(which) {
+    var paid = which === 'paid';
+    $('tabFree').setAttribute('aria-selected', String(!paid));
+    $('tabPaid').setAttribute('aria-selected', String(paid));
+    $('panelFree').hidden = paid;
+    $('panelPaid').hidden = !paid;
+  }
+  function render() { renderFree(); renderPaid(); }
+  selGu.addEventListener('change', function () { fillDongs(); render(); });
+  selDong.addEventListener('change', render);
+  selInd.addEventListener('change', render);
+  $('tabFree').addEventListener('click', function () { setTab('free'); });
+  $('tabPaid').addEventListener('click', function () { setTab('paid'); });
+  // 처음 화면: 동구 충장동 (점포가 가장 많은 동 중 하나)
+  selGu.value = '0'; fillDongs();
+  if (selDong.querySelector('option[value="12210525"]')) selDong.value = '12210525';
+  render();
+})();
+</script>

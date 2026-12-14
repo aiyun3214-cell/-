@@ -1,0 +1,327 @@
+{
+  "name": "인구 월간 갱신 (행안부 → Supabase)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 인구 월간 갱신\n행정안전부 행정동 성별·연령별 인구(공공데이터포털 15097972)를 매달 받아 Supabase `dong_population_age`에 저장합니다.\n\n**처음 한 번 할 일**\n1. Supabase SQL Editor에서 `20261203_c_create_dong_population_age.sql` 실행\n2. 인증 정보 2개 만들기: 공공데이터포털 키(Query Auth, 이름 `serviceKey`), Supabase 키(Header Auth, 이름 `apikey`)\n3. 'Supabase에 저장' 노드의 주소에서 `여기에_프로젝트참조`를 내 프로젝트 참조로 바꾸기\n4. 맨 앞 '수동 시험' 노드로 Execute workflow를 눌러 96행 저장 확인 후 활성화",
+        "height": 300,
+        "width": 520
+      },
+      "id": "8a685b24-2a49-539f-8a3c-7c117be05acc",
+      "name": "설명",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -120,
+        -260
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "514d8bbe-2fbd-57f1-83ab-3aaedc5e3d53",
+      "name": "수동 시험",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "months",
+              "monthsInterval": 1,
+              "triggerAtDayOfMonth": 5,
+              "triggerAtHour": 6
+            }
+          ]
+        }
+      },
+      "id": "839dabea-8608-549b-9ad6-ae9b163a9e52",
+      "name": "매달 실행",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://infuser.odcloud.kr/oas/docs?namespace=15097972/v1",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "48006314-4c8c-5395-990a-b5f047b3ca7c",
+      "name": "Swagger 문서 받기",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        90
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// 월별 파일이 경로마다 하나씩 있다. summary 끝의 _YYYYMMDD 로 가장 최근 것을 고른다.\nconst doc = $input.first().json;\nconst found = [];\nfor (const [path, ops] of Object.entries(doc.paths || {})) {\n  const op = (ops && ops.get) || {};\n  const m = String(op.summary || '').match(/_(\\d{8})\\s*$/);\n  if (m) found.push({ path, date: m[1] });\n}\nif (!found.length) throw new Error('Swagger 문서에서 월별 인구 파일을 찾지 못했습니다. 문서 구조가 바뀌었는지 확인하세요.');\nfound.sort((a, b) => b.date.localeCompare(a.date));\nconst latest = found[0];\nreturn [{ json: {\n  path: latest.path,\n  baseDate: latest.date,\n  baseMonth: latest.date.slice(0, 4) + '-' + latest.date.slice(4, 6),\n  filesInDoc: found.length,\n} }];"
+      },
+      "id": "3f5a5f69-b553-5841-9e5f-0083483fdfae",
+      "name": "최신 월 파일 고르기",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        90
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// 한 페이지 1,000행. 전국 행정동이 약 3,600개라 4페이지면 되고, 여유로 5페이지까지 요청한다.\nconst { path } = $input.first().json;\nconst MAX_PAGES = 5;\nreturn Array.from({ length: MAX_PAGES }, (_, i) => ({ json: { path, page: i + 1 } }));"
+      },
+      "id": "11f9f8f6-4049-50c7-8079-81b37ce9dc51",
+      "name": "페이지 목록 만들기",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        90
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'https://api.odcloud.kr/api' + $json.path }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "page",
+              "value": "={{ $json.page }}"
+            },
+            {
+              "name": "perPage",
+              "value": "1000"
+            },
+            {
+              "name": "returnType",
+              "value": "JSON"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "f79b9b35-a6bb-5987-8b92-d41bdc599425",
+      "name": "인구 데이터 받기",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1040,
+        90
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "ssg-data-go-kr",
+          "name": "공공데이터포털 인증키"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// 광주 5개 구(시군구 코드 12210·12240·12270·12300·12330)의 행정동만 골라 10세 단위로 묶는다.\nconst GU = new Set(['12210', '12240', '12270', '12300', '12330']);\nconst base = $('최신 월 파일 고르기').first().json;\nconst rows = [];\nfor (const it of $input.all()) for (const r of (it.json.data || [])) rows.push(r);\nif (!rows.length) throw new Error('받은 인구 행이 없습니다. 인증키와 주소를 확인하세요.');\n\nconst out = [];\nfor (const r of rows) {\n  const code = String(r['행정기관코드']);\n  if (!GU.has(code.slice(0, 5))) continue;\n  const age = new Array(10).fill(0);\n  const sex = { m: new Array(10).fill(0), f: new Array(10).fill(0) };\n  for (const [k, v] of Object.entries(r)) {\n    const m = k.match(/^(\\d+)세(?:\\s*이상)?\\s*(남자|여자)$/);\n    if (!m) continue;\n    const g = Math.min(9, Math.floor(Number(m[1]) / 10));\n    age[g] += Number(v) || 0;\n    sex[m[2] === '남자' ? 'm' : 'f'][g] += Number(v) || 0;\n  }\n  const sum = age.reduce((a, b) => a + b, 0);\n  if (sum !== r['계']) throw new Error(`${r['읍면동명']}: 연령별 합 ${sum} 이(가) 총인구 ${r['계']} 와 다릅니다.`);\n  out.push({ json: {\n    adong_code: code.slice(0, 8),\n    base_month: base.baseMonth,\n    sigungu_code: code.slice(0, 5),\n    adong_name: r['읍면동명'],\n    total: r['계'], male: r['남자'], female: r['여자'],\n    age_00_09: age[0], age_10_19: age[1], age_20_29: age[2], age_30_39: age[3], age_40_49: age[4],\n    age_50_59: age[5], age_60_69: age[6], age_70_79: age[7], age_80_89: age[8], age_90_up: age[9],\n    age_sex: sex,\n  } });\n}\nif (out.length !== 96) throw new Error(`광주 행정동이 ${out.length}개입니다(기대 96개). 코드 체계나 동 수가 바뀌었는지 확인하세요.`);\nreturn out;"
+      },
+      "id": "f5cf369f-c848-50f6-9e44-29fcf6e6f55c",
+      "name": "광주 96개 동으로 정리",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        90
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Supabase에 한 번에 보내려고 96행을 한 묶음으로 만든다.\nconst rows = $input.all().map((i) => i.json);\nreturn [{ json: { rows, count: rows.length, baseMonth: rows[0].base_month } }];"
+      },
+      "id": "fb81d9f7-c794-523d-b2ee-063e97de59a8",
+      "name": "96개 동 묶음 만들기",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        90
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://여기에_프로젝트참조.supabase.co/rest/v1/dong_population_age?on_conflict=adong_code,base_month",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Prefer",
+              "value": "resolution=merge-duplicates,return=minimal"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.rows) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "acc5ae9c-8bad-5b78-91ee-557c8ce5fe25",
+      "name": "Supabase에 저장",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1820,
+        90
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "ssg-supabase-secret",
+          "name": "Supabase secret 키"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// 저장이 끝나면 결과를 한 줄로 남긴다(알림 노드를 이어 붙이기 좋은 자리).\nconst p = $('96개 동 묶음 만들기').first().json;\nreturn [{ json: { 결과: '저장 완료', 기준월: p.baseMonth, 저장한동수: p.count } }];"
+      },
+      "id": "746ec08d-a37b-57b5-a868-b4d111e5089a",
+      "name": "결과 남기기",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        90
+      ]
+    }
+  ],
+  "connections": {
+    "수동 시험": {
+      "main": [
+        [
+          {
+            "node": "Swagger 문서 받기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "매달 실행": {
+      "main": [
+        [
+          {
+            "node": "Swagger 문서 받기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Swagger 문서 받기": {
+      "main": [
+        [
+          {
+            "node": "최신 월 파일 고르기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "최신 월 파일 고르기": {
+      "main": [
+        [
+          {
+            "node": "페이지 목록 만들기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "페이지 목록 만들기": {
+      "main": [
+        [
+          {
+            "node": "인구 데이터 받기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "인구 데이터 받기": {
+      "main": [
+        [
+          {
+            "node": "광주 96개 동으로 정리",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "광주 96개 동으로 정리": {
+      "main": [
+        [
+          {
+            "node": "96개 동 묶음 만들기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "96개 동 묶음 만들기": {
+      "main": [
+        [
+          {
+            "node": "Supabase에 저장",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase에 저장": {
+      "main": [
+        [
+          {
+            "node": "결과 남기기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": []
+}

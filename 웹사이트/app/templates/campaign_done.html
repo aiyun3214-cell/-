@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% import "_steps.html" as st %}
+{% block title %}자료 접수 완료 - 소성공인{% endblock %}
+{% block content %}
+<section class="hero small">
+  <h1>자료를 잘 받았습니다</h1>
+  <p>{{ files|length }}개 파일이 올라왔습니다.</p>
+</section>
+{{ st.picked(c, gu_name, platform_names) }}
+<section class="card apply-card">
+  <h2>다음 단계는 준비 중입니다</h2>
+  <p>올려 주신 자료로 콘텐츠를 만들어 선택하신 플랫폼에 올리는 기능을 만들고 있습니다. 지금은 자료를 받는 데까지 됩니다.</p>
+  <div class="actions">
+    <a class="btn" href="/app">내 페이지로</a>
+    <a class="btn ghost" href="/app/c/{{ c.id }}/upload">파일 더 올리기</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,282 @@
+{
+ "video_id": "6YboWkInyfY",
+ "title": "사장님을 가져가 챌린지",
+ "summary": "카메라를 고정하고 한 번에 전신으로 춤추며, 위 검정 띠에 제목, 화면 위쪽에 가사 자막, 아래쪽에 반응 자막을 넣는 형식",
+ "same": [
+  "위 검정 띠에 두 줄 제목(첫 줄 강조 상자, 둘째 줄 하늘색)",
+  "고정 카메라, 한 번에 이어 찍기",
+  "밝은 벽과 입구 앞 전신",
+  "오른쪽 바닥의 가방 소품",
+  "빨강·보라 가사 자막과 노란 글자 검은 상자 반응 자막"
+ ],
+ "different": [
+  "원곡 가사 대신 우리 가게 문구"
+ ],
+ "people": [
+  {
+   "role": "춤추는 사람(사장님)",
+   "count": "1명",
+   "need": "필수"
+  },
+  {
+   "role": "촬영 담당",
+   "count": "1명",
+   "need": "필수"
+  }
+ ],
+ "backgrounds": [
+  {
+   "name": "가게 입구 옆 밝은 벽",
+   "condition": "오른쪽에 유리문, 바닥이 넓게 보임",
+   "alternative": "홀의 흰 벽 앞",
+   "shots": "촬영 1"
+  }
+ ],
+ "props": [
+  "포장 가방 1개(오른쪽 바닥)",
+  "원본을 틀어 둘 두 번째 화면",
+  "바닥 표시용 테이프"
+ ],
+ "wardrobe": "회색 후드 또는 무지 상하의 (원본과 같은 차림), 미끄럽지 않은 신발",
+ "prepare": [
+  "원본을 보며 10분 연습",
+  "촬영할 때 원곡을 다른 기기로 틀어 박자 맞추기(편집에서 소리를 맞추는 기준)",
+  "바닥 물기 닦기"
+ ],
+ "shots": [
+  {
+   "id": "C1",
+   "title": "춤 한 번에 이어 찍기",
+   "type": "video",
+   "length_sec": 22,
+   "place": "입구 옆 벽",
+   "people": "사장님",
+   "camera": {
+    "position": "정면",
+    "height": "가슴 높이에서 약간 내려다보기",
+    "distance": "약 2.5m",
+    "mount": "삼각대 고정"
+   },
+   "layout": [
+    {
+     "label": "위 검정 띠(편집)",
+     "x": 0,
+     "y": 0,
+     "w": 100,
+     "h": 20,
+     "kind": "text"
+    },
+    {
+     "label": "전신(팔 벌려도 안 잘리게)",
+     "x": 15,
+     "y": 32,
+     "w": 70,
+     "h": 55,
+     "kind": "subject"
+    },
+    {
+     "label": "가방",
+     "x": 72,
+     "y": 62,
+     "w": 16,
+     "h": 12,
+     "kind": "prop"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "정면에 서 있음",
+     "action": "원곡을 틀고 기다리기"
+    },
+    {
+     "from": 3,
+     "to": 7,
+     "screen": "두 팔을 올린 춤",
+     "action": "팔을 굽혀 머리 옆으로 올리고 무릎으로 박자 타기"
+    },
+    {
+     "from": 7,
+     "to": 11,
+     "screen": "몸을 낮추기",
+     "action": "무릎을 굽히고 두 팔을 아래 양옆으로"
+    },
+    {
+     "from": 11,
+     "to": 15,
+     "screen": "몸 틀기",
+     "action": "몸을 크게 틀며 한 팔 뻗기"
+    },
+    {
+     "from": 15,
+     "to": 19,
+     "screen": "처음 동작 반복",
+     "action": "팔 올리는 동작으로 돌아오기"
+    },
+    {
+     "from": 19,
+     "to": 22,
+     "screen": "정면 정지",
+     "action": "마지막 자세 유지"
+    }
+   ],
+   "sound": "원곡을 작게 틀어 둠(완성본에는 게시할 때 같은 곡을 다시 입힘)",
+   "pass": [
+    "팔을 끝까지 뻗어도 화면 안이다",
+    "발이 계속 보인다",
+    "중간에 끊지 않고 한 번에 췄다"
+   ],
+   "caution": "넘어지지 않게 바닥의 물기와 기름기를 먼저 닦습니다."
+  }
+ ],
+ "edit": {
+  "duration_sec": 16.0,
+  "styles": {
+   "band1": {
+    "font": "Pretendard ExtraBold",
+    "size": 70,
+    "color": "#111111",
+    "y": 150,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 0,
+    "box": "#BFF7FF"
+   },
+   "band2": {
+    "font": "Pretendard ExtraBold",
+    "size": 92,
+    "color": "#5FE3F5",
+    "y": 270,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 0,
+    "box": null
+   },
+   "lyric": {
+    "font": "Pretendard ExtraBold",
+    "size": 56,
+    "color": "#E32626",
+    "y": 700,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 5,
+    "box": null
+   },
+   "lyric2": {
+    "font": "Pretendard ExtraBold",
+    "size": 56,
+    "color": "#C43BE0",
+    "y": 700,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 5,
+    "box": null
+   },
+   "react": {
+    "font": "Pretendard ExtraBold",
+    "size": 56,
+    "color": "#FFE600",
+    "y": 1360,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 0,
+    "box": "#000000"
+   }
+  },
+  "timeline": [
+   {
+    "start": 0.0,
+    "end": 4.0,
+    "source": "C1",
+    "source_at": 3.0,
+    "anchor": "팔 올리는 첫 동작",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "뜨끈한 국밥~",
+      "style": "lyric"
+     },
+     {
+      "text": "시작부터 진심이네",
+      "style": "react"
+     }
+    ]
+   },
+   {
+    "start": 4.0,
+    "end": 8.0,
+    "source": "C1",
+    "source_at": 7.0,
+    "anchor": "무릎을 굽힘",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "돼지 순대~",
+      "style": "lyric"
+     },
+     {
+      "text": "사장님 20년 내공",
+      "style": "react"
+     }
+    ]
+   },
+   {
+    "start": 8.0,
+    "end": 12.0,
+    "source": "C1",
+    "source_at": 11.0,
+    "anchor": "몸을 틀기 시작",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "머리 따로~",
+      "style": "lyric2"
+     },
+     {
+      "text": "이 동작 어떻게 따라 해",
+      "style": "react"
+     }
+    ]
+   },
+   {
+    "start": 12.0,
+    "end": 16.0,
+    "source": "C1",
+    "source_at": 15.0,
+    "anchor": "처음 동작으로 돌아옴",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "청년국밥~",
+      "style": "lyric"
+     },
+     {
+      "text": "국밥집 맞습니다",
+      "style": "react"
+     }
+    ]
+   }
+  ],
+  "audio": "촬영 때 녹음된 원곡은 박자 맞추는 기준으로만 쓰고 지운다. 게시할 때 인스타그램 음원에서 같은 곡을 고른다.",
+  "top_band_px": 384,
+  "persistent": [
+   {
+    "text": "손맛과 흥을 겸비한",
+    "style": "band1"
+   },
+   {
+    "text": "사장님 챌린지",
+    "style": "band2"
+   }
+  ]
+ }
+}

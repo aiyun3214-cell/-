@@ -1,0 +1,471 @@
+{
+ "video_id": "_QKm4AZ4CH8",
+ "title": "국밥 룩북 LOOK 1~4",
+ "summary": "카메라를 고정하고 같은 자리에서 옷만 바꿔 전신을 보여 주며, 화면 가운데에 LOOK 번호를 넣는 형식",
+ "same": [
+  "카메라와 서는 위치를 끝까지 고정",
+  "머리부터 발끝까지 전신",
+  "화면 가운데 높이의 흰 세리프 글자 LOOK 번호",
+  "정면 포즈와 옆으로 돌아보는 포즈",
+  "마지막에 번호 대신 가게 이름"
+ ],
+ "different": [
+  "옷 코디 대신 앞치마를 바꾸며 메뉴 4가지를 소개"
+ ],
+ "people": [
+  {
+   "role": "사장님(모델)",
+   "count": "1명",
+   "need": "필수"
+  },
+  {
+   "role": "촬영 담당",
+   "count": "1명",
+   "need": "권장 (삼각대가 있으면 생략)"
+  }
+ ],
+ "backgrounds": [
+  {
+   "name": "홀의 단색 벽 앞",
+   "condition": "옆에 선반이나 소품 1~2개, 바닥이 보임, 낮의 밝은 빛",
+   "alternative": "가게 입구 안쪽 벽",
+   "shots": "촬영 1~4"
+  }
+ ],
+ "props": [
+  "앞치마 4벌(색이 서로 다르게)",
+  "쟁반",
+  "네 가지 국밥(끓지 않는 온도)",
+  "바닥에 서는 자리를 표시할 테이프",
+  "삼각대"
+ ],
+ "wardrobe": "LOOK마다 앞치마를 바꿈. 상의까지 바꾸면 원본에 더 가까움",
+ "prepare": [
+  "바닥에 발 자리를 테이프로 표시",
+  "삼각대 다리 위치도 테이프로 표시",
+  "4컷을 끝낼 때까지 삼각대를 건드리지 않기"
+ ],
+ "shots": [
+  {
+   "id": "C1",
+   "title": "LOOK 1: 돼지국밥",
+   "type": "video",
+   "length_sec": 12,
+   "place": "홀 벽 앞",
+   "people": "사장님",
+   "camera": {
+    "position": "정면",
+    "height": "허리 높이",
+    "distance": "전신이 들어오는 약 2.5~3m",
+    "mount": "삼각대 고정(4컷 동안 이동 금지)"
+   },
+   "layout": [
+    {
+     "label": "전신(머리~발)",
+     "x": 27,
+     "y": 14,
+     "w": 46,
+     "h": 74,
+     "kind": "subject"
+    },
+    {
+     "label": "LOOK 글자 자리",
+     "x": 22,
+     "y": 47,
+     "w": 56,
+     "h": 7,
+     "kind": "text"
+    },
+    {
+     "label": "선반·소품",
+     "x": 2,
+     "y": 38,
+     "w": 20,
+     "h": 40,
+     "kind": "prop"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "표시한 자리에 서 있음",
+     "action": "움직이지 않기"
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "screen": "정면 전신",
+     "action": "쟁반을 허리 높이로 들고 정면 보기"
+    },
+    {
+     "from": 6,
+     "to": 9,
+     "screen": "자세 변화",
+     "action": "한쪽 발에 체중을 옮기고 고개를 살짝 기울이기"
+    },
+    {
+     "from": 9,
+     "to": 12,
+     "screen": "정지",
+     "action": "움직이지 않기"
+    }
+   ],
+   "sound": "소리는 쓰지 않음 (음악은 편집에서)",
+   "pass": [
+    "머리 위와 발 아래에 여백이 있다",
+    "발이 테이프 자리에 있다",
+    "돼지국밥 쟁반이 보인다",
+    "눈을 감지 않았다"
+   ],
+   "caution": "전신 촬영 중에는 끓는 뚝배기를 들지 않습니다."
+  },
+  {
+   "id": "C2",
+   "title": "LOOK 2: 순대국밥",
+   "type": "video",
+   "length_sec": 12,
+   "place": "홀 벽 앞",
+   "people": "사장님",
+   "camera": {
+    "position": "정면",
+    "height": "허리 높이",
+    "distance": "전신이 들어오는 약 2.5~3m",
+    "mount": "삼각대 고정(4컷 동안 이동 금지)"
+   },
+   "layout": [
+    {
+     "label": "전신(머리~발)",
+     "x": 27,
+     "y": 14,
+     "w": 46,
+     "h": 74,
+     "kind": "subject"
+    },
+    {
+     "label": "LOOK 글자 자리",
+     "x": 22,
+     "y": 47,
+     "w": 56,
+     "h": 7,
+     "kind": "text"
+    },
+    {
+     "label": "선반·소품",
+     "x": 2,
+     "y": 38,
+     "w": 20,
+     "h": 40,
+     "kind": "prop"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "표시한 자리에 서 있음",
+     "action": "움직이지 않기"
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "screen": "정면 전신",
+     "action": "한 손은 앞치마 주머니, 한 손에 쟁반"
+    },
+    {
+     "from": 6,
+     "to": 9,
+     "screen": "자세 변화",
+     "action": "카메라를 보며 어깨를 살짝 돌리기"
+    },
+    {
+     "from": 9,
+     "to": 12,
+     "screen": "정지",
+     "action": "움직이지 않기"
+    }
+   ],
+   "sound": "소리는 쓰지 않음 (음악은 편집에서)",
+   "pass": [
+    "머리 위와 발 아래에 여백이 있다",
+    "발이 테이프 자리에 있다",
+    "순대국밥 쟁반이 보인다",
+    "눈을 감지 않았다"
+   ],
+   "caution": "전신 촬영 중에는 끓는 뚝배기를 들지 않습니다."
+  },
+  {
+   "id": "C3",
+   "title": "LOOK 3: 머리국밥",
+   "type": "video",
+   "length_sec": 12,
+   "place": "홀 벽 앞",
+   "people": "사장님",
+   "camera": {
+    "position": "정면",
+    "height": "허리 높이",
+    "distance": "전신이 들어오는 약 2.5~3m",
+    "mount": "삼각대 고정(4컷 동안 이동 금지)"
+   },
+   "layout": [
+    {
+     "label": "전신(머리~발)",
+     "x": 27,
+     "y": 14,
+     "w": 46,
+     "h": 74,
+     "kind": "subject"
+    },
+    {
+     "label": "LOOK 글자 자리",
+     "x": 22,
+     "y": 47,
+     "w": 56,
+     "h": 7,
+     "kind": "text"
+    },
+    {
+     "label": "선반·소품",
+     "x": 2,
+     "y": 38,
+     "w": 20,
+     "h": 40,
+     "kind": "prop"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "표시한 자리에 서 있음",
+     "action": "움직이지 않기"
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "screen": "정면 전신",
+     "action": "정면에서 쟁반 보이기"
+    },
+    {
+     "from": 6,
+     "to": 9,
+     "screen": "자세 변화",
+     "action": "한 걸음 옆으로 갔다가 제자리"
+    },
+    {
+     "from": 9,
+     "to": 12,
+     "screen": "정지",
+     "action": "움직이지 않기"
+    }
+   ],
+   "sound": "소리는 쓰지 않음 (음악은 편집에서)",
+   "pass": [
+    "머리 위와 발 아래에 여백이 있다",
+    "발이 테이프 자리에 있다",
+    "머리국밥 쟁반이 보인다",
+    "눈을 감지 않았다"
+   ],
+   "caution": "전신 촬영 중에는 끓는 뚝배기를 들지 않습니다."
+  },
+  {
+   "id": "C4",
+   "title": "LOOK 4: 따로국밥",
+   "type": "video",
+   "length_sec": 12,
+   "place": "홀 벽 앞",
+   "people": "사장님",
+   "camera": {
+    "position": "정면",
+    "height": "허리 높이",
+    "distance": "전신이 들어오는 약 2.5~3m",
+    "mount": "삼각대 고정(4컷 동안 이동 금지)"
+   },
+   "layout": [
+    {
+     "label": "전신(머리~발)",
+     "x": 27,
+     "y": 14,
+     "w": 46,
+     "h": 74,
+     "kind": "subject"
+    },
+    {
+     "label": "LOOK 글자 자리",
+     "x": 22,
+     "y": 47,
+     "w": 56,
+     "h": 7,
+     "kind": "text"
+    },
+    {
+     "label": "선반·소품",
+     "x": 2,
+     "y": 38,
+     "w": 20,
+     "h": 40,
+     "kind": "prop"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "표시한 자리에 서 있음",
+     "action": "움직이지 않기"
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "screen": "정면 전신",
+     "action": "몸을 옆으로 돌리고 서기"
+    },
+    {
+     "from": 6,
+     "to": 9,
+     "screen": "자세 변화",
+     "action": "고개만 돌려 카메라 돌아보기"
+    },
+    {
+     "from": 9,
+     "to": 12,
+     "screen": "정지",
+     "action": "움직이지 않기"
+    }
+   ],
+   "sound": "소리는 쓰지 않음 (음악은 편집에서)",
+   "pass": [
+    "머리 위와 발 아래에 여백이 있다",
+    "발이 테이프 자리에 있다",
+    "따로국밥 쟁반이 보인다",
+    "눈을 감지 않았다"
+   ],
+   "caution": "전신 촬영 중에는 끓는 뚝배기를 들지 않습니다."
+  }
+ ],
+ "edit": {
+  "duration_sec": 12.0,
+  "styles": {
+   "look": {
+    "font": "Noto Serif KR Bold",
+    "size": 110,
+    "color": "#FFFFFF",
+    "y": 960,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 2,
+    "box": null
+   },
+   "menu": {
+    "font": "Noto Serif KR Bold",
+    "size": 54,
+    "color": "#FFFFFF",
+    "y": 1070,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 3,
+    "box": null
+   }
+  },
+  "timeline": [
+   {
+    "start": 0.0,
+    "end": 2.5,
+    "source": "C1",
+    "source_at": 4.0,
+    "anchor": "정면 자세 완성",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "LOOK 1",
+      "style": "look"
+     },
+     {
+      "text": "돼지국밥",
+      "style": "menu"
+     }
+    ]
+   },
+   {
+    "start": 2.5,
+    "end": 5.0,
+    "source": "C2",
+    "source_at": 4.0,
+    "anchor": "정면 자세 완성",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "LOOK 2",
+      "style": "look"
+     },
+     {
+      "text": "순대국밥",
+      "style": "menu"
+     }
+    ]
+   },
+   {
+    "start": 5.0,
+    "end": 7.5,
+    "source": "C3",
+    "source_at": 4.0,
+    "anchor": "정면 자세 완성",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "LOOK 3",
+      "style": "look"
+     },
+     {
+      "text": "머리국밥",
+      "style": "menu"
+     }
+    ]
+   },
+   {
+    "start": 7.5,
+    "end": 10.0,
+    "source": "C4",
+    "source_at": 5.0,
+    "anchor": "고개를 돌려 돌아보기",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "LOOK 4",
+      "style": "look"
+     },
+     {
+      "text": "따로국밥",
+      "style": "menu"
+     }
+    ]
+   },
+   {
+    "start": 10.0,
+    "end": 12.0,
+    "source": "C1",
+    "source_at": 7.0,
+    "anchor": "고개를 기울이기",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "청년국밥",
+      "style": "look"
+     }
+    ]
+   }
+  ],
+  "audio": "현장음은 지우고, 게시할 때 인스타그램 음원에서 비트가 있는 곡을 골라 2.5초마다 장면이 바뀌게 한다.",
+  "align": "네 컷의 발 위치와 머리 높이가 겹치도록 위치를 맞춘다"
+ }
+}

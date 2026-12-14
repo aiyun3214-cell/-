@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 가게 · 소성공인</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+.hello{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.store-line{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.store-line span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:rgba(255,255,255,.8)}
+.svc{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.svc a{border-radius:20px;padding:24px;text-decoration:none;display:flex;flex-direction:column;gap:10px;min-height:210px;transition:transform .15s}
+.svc a:hover{transform:translateY(-2px)}
+.svc .tag{align-self:flex-start}
+.svc h3{margin:6px 0 0;font-size:21px;letter-spacing:-.02em}
+.svc p{margin:0;font-size:14px;color:var(--mute);line-height:1.6}
+.svc .go{margin-top:auto;font-size:14px;font-weight:600;color:var(--cyan-l)}
+.svc a.off .go{color:var(--faint)}
+.meter{margin-top:6px;height:8px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--cyan-l))}
+.up{margin-top:16px;border-radius:20px;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(90deg,rgba(0,210,255,.1),rgba(11,37,81,.25))}
+.recent{margin-top:16px}
+.weekly-cta{margin-top:24px;color:#fff}
+.weekly-cta:hover{transform:translateY(-1px)}
+@media (max-width:1024px){.svc{grid-template-columns:1fr 1fr}.svc a:last-child{grid-column:1/-1;min-height:0}}
+@media (max-width:760px){.svc{grid-template-columns:1fr}.svc a{min-height:0}}
+</style>
+</head>
+<body data-page="app" data-need="member" data-title="내 가게">
+<header id="top"></header>
+<main id="main">
+  <div class="wrap">
+    <div class="hello">
+      <div>
+        <div class="eyebrow">내 가게</div>
+        <h1 class="page" id="hi"></h1>
+        <div class="store-line" id="store"></div>
+      </div>
+      <span id="plan-tag"></span>
+    </div>
+
+    <a class="up glass weekly-cta" href="weekly.html" id="c-weekly" style="text-decoration:none">
+      <div>
+        <span class="tag free" id="w-tag"></span>
+        <b style="display:block;margin-top:8px;font-size:18px">이번 주 서비스</b>
+        <div class="muted" style="font-size:14px;margin-top:4px" id="w-desc"></div>
+      </div>
+      <span class="btn sm" id="w-go"></span>
+    </a>
+
+    <div class="svc">
+      <a class="glass" href="report.html" id="c-report">
+        <span class="tag free" id="r-tag"></span>
+        <h3>상권 보고서</h3>
+        <p id="r-desc"></p>
+        <span class="go">보고서 열기 →</span>
+      </a>
+      <a class="glass" href="posts.html" id="c-posts">
+        <span class="tag" id="p-tag"></span>
+        <h3>게시글 만들기</h3>
+        <p id="p-desc"></p>
+        <div class="meter" aria-hidden="true" id="meter-w"><i id="meter"></i></div>
+        <p class="faint" id="refill"></p>
+        <span class="go" id="p-go"></span>
+      </a>
+      <a class="glass" href="reels.html" id="c-reels">
+        <span class="tag" id="v-tag"></span>
+        <h3>릴스 제작기</h3>
+        <p>요즘 뜨는 형식을 골라 가이드대로 찍으면 세로 영상으로 편집합니다.</p>
+        <span class="go" id="v-go"></span>
+      </a>
+    </div>
+
+    <div class="up glass" id="up" hidden>
+      <div><b id="up-h"></b><div class="muted" style="font-size:14px;margin-top:4px" id="up-d"></div></div>
+      <a class="btn" href="plans.html">요금제 보기</a>
+    </div>
+
+    <section class="card glass recent">
+      <h2 style="margin:0;font-size:17px">최근 만든 게시글</h2>
+      <div id="recent" style="margin-top:10px"></div>
+    </section>
+  </div>
+</main>
+<footer class="foot"><div class="wrap"><span>© 소성공인 · 팀 개치네쒜 × 오셜</span><a href="index.html">처음 화면</a></div></footer>
+<script src="assets/app.js"></script>
+<script>
+SSG.ready(function () {
+  var m = SSG.member(), paid = SSG.isPaid(), e = SSG.esc;
+  document.getElementById('hi').innerHTML = e(m.store) + ' <span class="shiny">' + e(m.name) + ' 님</span>';
+  document.getElementById('store').innerHTML = ['광주 ' + m.gu + ' ' + m.dong, m.industry, m.ig, m.blog]
+    .filter(Boolean).map(function (t) { return '<span>' + e(t) + '</span>'; }).join('');
+  var plan = SSG.plan(), info = SSG.info();
+  document.getElementById('plan-tag').innerHTML = SSG.planTag();
+  document.getElementById('r-tag').textContent = paid ? '상세 전체' : '요약 · 아래쪽 모자이크';
+  document.getElementById('r-desc').textContent = '광주 ' + m.gu + ' · ' + m.industry + ' 기준으로 열립니다.' + (paid ? ' PDF로 저장할 수 있어요.' : '');
+  var pt = document.getElementById('p-tag');
+  if (paid) {
+    pt.className = 'tag free'; pt.textContent = '주 ' + SSG.quota() + '개';
+    document.getElementById('p-desc').innerHTML = '인스타그램·네이버 블로그 게시글. 이번 주 남은 토큰 <b>' + SSG.left() + ' / ' + SSG.quota() + '</b>개';
+    document.getElementById('meter').style.width = (SSG.left() / SSG.quota() * 100) + '%';
+    document.getElementById('refill').textContent = '다음 충전 ' + SSG.nextRefill();
+    document.getElementById('p-go').textContent = '게시글 만들기 →';
+  } else {
+    pt.className = 'tag lock'; pt.textContent = '라이트부터';
+    document.getElementById('p-desc').textContent = '인스타그램·네이버 블로그 게시글. 라이트는 주 20개, 기본은 주 50개를 만들어요.';
+    document.getElementById('meter-w').hidden = true;
+    document.getElementById('p-go').textContent = '무엇을 하는지 보기 →';
+    document.getElementById('c-posts').classList.add('off');
+  }
+  var vt = document.getElementById('v-tag');
+  vt.className = 'tag ' + (paid ? 'free' : 'lock');
+  vt.textContent = paid ? SSG.reelsUnit() + ' ' + SSG.reelsQuota() + '개 · 남은 ' + SSG.reelsLeft() + '개' : '라이트부터';
+  document.getElementById('v-go').textContent = paid ? '릴스 만들기 →' : '무엇을 하는지 보기 →';
+  if (!paid) document.getElementById('c-reels').classList.add('off');
+  if (plan !== 'basic') {   // 무료 → 라이트, 라이트 → 기본 안내
+    document.getElementById('up').hidden = false;
+    document.getElementById('up-h').textContent = plan === 'free' ? '라이트 플랜(월 4,900원)으로 올리면' : '기본 플랜(월 9,900원)으로 올리면';
+    document.getElementById('up-d').textContent = plan === 'free'
+      ? '상세 보고서 전체 + PDF · 게시글 주 20개 · 릴스 주 2개 · 이번 주 서비스'
+      : '게시글 주 50개 · 릴스 하루 1개 · 상권 조언 챗봇 하루 20회';
+  }
+  /* 이번 주 서비스: 유료면 지난주 입력 여부, 무료면 잠금 + 시뮬레이션 안내 */
+  var wk = SSG.get('weekly') || [];
+  var wt = document.getElementById('w-tag');
+  if (paid) {
+    wt.textContent = '매주 월요일';
+    document.getElementById('w-desc').textContent = wk.length
+      ? '기록 ' + wk.length + '주. 지난주 매출과 재료 남은 양을 적으면 이번 주 손님 서비스와 알릴 글이 나옵니다.'
+      : '지난주 매출과 재료 남은 양을 적으면, 버려질 재료로 손님 서비스(공짜 덤·조건부 덤)를 정하고 알리는 글·배달앱 공지까지 만들어 드려요.';
+    document.getElementById('w-go').textContent = wk.length ? '이번 주 서비스 보기' : '매출·재고 적기';
+    document.getElementById('c-weekly').href = 'weekly.html#live';
+  } else {
+    wt.className = 'tag lock'; wt.textContent = '라이트·기본 플랜';
+    document.getElementById('w-desc').textContent = '매출·재고로 이번 주 손님 서비스와 알릴 글을 매주 정해 드려요. 가상 가게 4곳(국밥·카페·빵집·포차) 9주 시뮬레이션으로 먼저 보세요.';
+    document.getElementById('w-go').textContent = '시뮬레이션 보기';
+  }
+  var ps = SSG.posts();
+  document.getElementById('recent').innerHTML = ps.length
+    ? '<table><thead><tr><th>날짜</th><th>올릴 곳</th><th>내용</th></tr></thead><tbody>' + ps.slice(0, 5).map(function (p) {
+        return '<tr><td>' + e(p.date) + '</td><td>' + e(p.channel) + '</td><td>' + e(p.title) + '</td></tr>'; }).join('') + '</tbody></table>'
+    : '<p class="muted" style="margin:0;font-size:14px">아직 없습니다. <a href="posts.html">첫 게시글 만들기</a></p>';
+});
+</script>
+</body>
+</html>

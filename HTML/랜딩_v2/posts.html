@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>게시글 만들기 · 소성공인</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+.lay{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.tokbox{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.tokbox .n{font-size:30px;font-weight:700;letter-spacing:-.02em}
+.tokbox .n small{font-size:15px;color:var(--mute);font-weight:500}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.drop{border:1px dashed rgba(255,255,255,.25);border-radius:14px;padding:18px;text-align:center;font-size:14px;color:var(--mute);cursor:pointer;display:block}
+.drop:hover{border-color:var(--cyan-l)}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.preview{border-radius:20px;padding:0;overflow:hidden}
+.pv-head{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:14px}
+.pv-head .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--navy))}
+.pv-img{aspect-ratio:1;background:rgba(255,255,255,.03);display:flex;align-items:center;justify-content:center;color:var(--faint);font-size:13px}
+.pv-img img{width:100%;height:100%;object-fit:cover}
+.pv-body{padding:18px;font-size:14px;line-height:1.75;white-space:pre-wrap}
+.pv-body h3{margin:0 0 10px;font-size:19px;line-height:1.4;white-space:normal}
+.pv-act{display:flex;gap:8px;padding:0 18px 18px;flex-wrap:wrap}
+.empty{padding:60px 24px;text-align:center;color:var(--faint);font-size:14px}
+@media (max-width:900px){.lay{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="posts" data-need="member" data-title="게시글 만들기">
+<header id="top"></header>
+<main id="main">
+  <div class="wrap">
+    <div class="eyebrow">게시글 만들기</div>
+    <h1 class="page">사진과 내용만 넣으면<br><span class="shiny">게시글이 됩니다.</span></h1>
+
+    <div id="lockbox"></div>
+    <section class="card glass tokbox" style="margin-top:22px" id="tokbox">
+      <div>
+        <div class="faint">이번 주 남은 토큰 · 게시글 1개에 1토큰</div>
+        <div class="n" id="tok-n"></div>
+      </div>
+      <div style="text-align:right">
+        <div class="faint" id="refill"></div>
+        <div id="tok-up" style="margin-top:8px"></div>
+      </div>
+    </section>
+
+    <div class="lay" id="lay">
+      <form class="card glass form" id="f" novalidate>
+        <div class="field"><label>올릴 곳</label>
+          <div class="seg" role="radiogroup" aria-label="올릴 곳">
+            <label><input type="radio" name="ch" value="인스타그램" checked><span>인스타그램</span></label>
+            <label><input type="radio" name="ch" value="네이버 블로그"><span>네이버 블로그</span></label>
+          </div>
+        </div>
+        <div class="field"><label>사진 <span class="faint">(최대 10장, 이 화면에서만 보이고 올라가지 않아요)</span></label>
+          <label class="drop">사진 고르기<input type="file" id="photos" accept="image/*" multiple></label>
+          <div class="thumbs" id="thumbs"></div>
+        </div>
+        <div class="field"><label for="note">알리고 싶은 내용</label>
+          <textarea id="note" maxlength="600" placeholder="예: 겨울 한정 따로국밥 시작했어요. 점심 11시~3시, 공깃밥 무료 추가." required></textarea>
+          <div class="err">알리고 싶은 내용을 적어 주세요.</div></div>
+        <div class="field"><label for="tone">말투</label>
+          <select id="tone"><option>친근하게</option><option>정중하게</option><option>짧고 굵게</option></select></div>
+        <button class="btn" type="submit" id="go">게시글 만들기 · 토큰 1개</button>
+      </form>
+
+      <section class="preview glass" aria-live="polite">
+        <div id="pv"><div class="empty">왼쪽을 채우고 만들면 여기에 게시글이 나와요.</div></div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="foot"><div class="wrap"><span>© 소성공인 · 팀 개치네쒜 × 오셜</span><a href="index.html">처음 화면</a></div></footer>
+<script src="assets/app.js"></script>
+<script>
+SSG.ready(function () {
+  var m = SSG.member(), e = SSG.esc, firstImg = null;
+
+  /* 무료 플랜: 게시글은 라이트(월 4,900원)부터 */
+  if (!SSG.isPaid()) {
+    document.getElementById('tokbox').hidden = true; document.getElementById('lay').hidden = true;
+    document.getElementById('lockbox').innerHTML = '<div class="gate glass" style="margin-top:22px"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#A4F4FD" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>' +
+      '<h2>게시글 만들기는 라이트 플랜부터 열려요</h2><p>무료 플랜은 상권 보고서 열람만 됩니다. 라이트(월 4,900원)는 게시글 주 20개, 기본(월 9,900원)은 주 50개를 만들 수 있어요.</p>' +
+      '<div class="row"><a class="btn" href="plans.html">요금제 보기</a><a class="btn ghost" href="report.html">상권 보고서 먼저 보기</a></div></div>';
+    return;
+  }
+
+  /* 「이번 주 할 일」에서 넘어오면 올릴 곳·내용을 미리 채운다 */
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.get('note')) document.getElementById('note').value = q.get('note');
+    var qch = q.get('ch');
+    if (qch) document.querySelectorAll('input[name=ch]').forEach(function (r) { r.checked = (r.value === qch); });
+    if (q.get('from') === 'weekly') {
+      var hint = document.createElement('p'); hint.className = 'notice'; hint.style.margin = '0';
+      hint.textContent = '「이번 주 할 일」에서 넘어왔어요. 내용은 고쳐도 됩니다. 가게 사진을 함께 넣어 주세요.';
+      document.getElementById('f').prepend(hint);
+    }
+  } catch (x) { /* 주소 읽기 실패 시 빈 칸으로 시작 */ }
+
+  function tokens() {
+    var left = SSG.left(), q = SSG.quota();
+    document.getElementById('tok-n').innerHTML = left + '<small> / ' + q + '개</small>';
+    document.getElementById('refill').textContent = '다음 충전 ' + SSG.nextRefill() + ' · ' + q + '개로';
+    document.getElementById('tok-up').innerHTML = SSG.plan() === 'basic' ? '<span class="tag paid">기본 플랜 · 주 50개</span>' : '<a class="btn sm" href="plans.html">기본 플랜으로 주 50개</a>';
+    var pill = document.querySelector('.tok-pill'); if (pill) pill.innerHTML = '<i></i>토큰 ' + left + ' / ' + q;
+    var go = document.getElementById('go');
+    go.disabled = left <= 0;
+    go.textContent = left > 0 ? '게시글 만들기 · 토큰 1개' : '이번 주 토큰을 다 썼어요';
+  }
+  tokens();
+
+  document.getElementById('photos').addEventListener('change', function () {
+    var files = Array.prototype.slice.call(this.files, 0, 10);
+    firstImg = files[0] ? URL.createObjectURL(files[0]) : null;
+    document.getElementById('thumbs').innerHTML = files.map(function (f) { return '<img alt="" src="' + URL.createObjectURL(f) + '">'; }).join('');
+  });
+
+  function draft(ch, note, tone) {
+    var lines = note.split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean);
+    var head = lines[0] || note;
+    var place = '광주 ' + m.gu + ' ' + m.dong;
+    var end = { '친근하게': '편하게 들러 주세요 :)', '정중하게': '찾아 주시면 정성껏 모시겠습니다.', '짧고 굵게': '지금 오세요.' }[tone];
+    var word = { '백반/한정식': '맛집', '카페': '카페', '빵/도넛': '빵집', '요리 주점': '술집' }[m.industry] || '맛집';
+    var tags = ['#광주' + word, '#' + m.dong.replace(/\s/g, '') + word, '#' + m.store.replace(/\s/g, ''), '#' + m.gu + word];
+    if (ch === '인스타그램') {
+      return { title: head, html: e('📍 ' + place + ' ' + m.store + '\n\n' + lines.join('\n') + '\n\n' + end + '\n\n' + tags.join(' ')) };
+    }
+    return { title: '[' + m.dong + '] ' + m.store + ' — ' + head,
+      html: '<h3>' + e('[' + m.dong + '] ' + m.store + ' — ' + head) + '</h3>' + e('안녕하세요, ' + place + '에 있는 ' + m.store + '입니다.\n\n' + lines.join('\n\n') + '\n\n' + end + '\n\n' + tags.join(' ')) };
+  }
+
+  document.getElementById('f').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var note = document.getElementById('note'), ok = !!note.value.trim();
+    note.closest('.field').classList.toggle('bad', !ok);
+    if (!ok) { note.focus(); return; }
+    if (!SSG.useToken()) { tokens(); return; }
+    var ch = document.querySelector('input[name=ch]:checked').value, tone = document.getElementById('tone').value;
+    var d = draft(ch, note.value, tone);
+    var img = firstImg ? '<img alt="올린 첫 사진" src="' + firstImg + '">' : '사진 없음';
+    document.getElementById('pv').innerHTML =
+      '<div class="pv-head"><span class="av"></span><b>' + e(m.ig || m.store) + '</b><span class="tag free" style="margin-left:auto">' + e(ch) + '</span></div>' +
+      (ch === '인스타그램' ? '<div class="pv-img">' + img + '</div>' : '') +
+      '<div class="pv-body" id="txt">' + d.html + '</div>' +
+      '<div class="pv-act"><button class="btn sm" type="button" id="copy">글 복사</button><button class="btn ghost sm" type="button" disabled title="게시 연동은 이후에 붙입니다">' + e(ch) + '에 바로 올리기 (준비 중)</button></div>' +
+      '<p class="notice" style="margin:0 18px 18px">시안 화면입니다. 실제 서비스에서는 AI가 사진과 내용을 보고 글을 씁니다. 지금은 적은 내용으로 틀만 채웠어요.</p>';
+    document.getElementById('copy').addEventListener('click', function () {
+      var t = document.getElementById('txt').innerText, b = this;
+      try { navigator.clipboard.writeText(t).then(function () { b.textContent = '복사했어요'; }, function () { b.textContent = '복사 안 됨'; }); } catch (x) { b.textContent = '복사 안 됨'; }
+    });
+    var now = new Date();
+    SSG.addPost({ date: (now.getMonth() + 1) + '/' + now.getDate(), channel: ch, title: d.title.slice(0, 40) });
+    tokens();
+  });
+});
+</script>
+</body>
+</html>

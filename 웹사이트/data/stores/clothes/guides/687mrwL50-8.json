@@ -1,0 +1,570 @@
+{
+ "video_id": "687mrwL50-8",
+ "title": "새 옷가게에서 입어 볼 4가지",
+ "summary": "큰 컬러 제목의 표지 뒤에 번호가 붙은 항목을 하나씩 보여 주고, 위에 이름과 설명 띠, 가운데에 한 문장을 넣는 형식",
+ "same": [
+  "표지: 뒷모습이 큰 대상을 올려다보는 구도 + 컬러 큰 제목",
+  "번호.이름 + 검은 설명 띠 + 가운데 한 문장",
+  "대상을 향해 걷는 뒷모습",
+  "손에 든 것을 카메라 가까이 보여 주기",
+  "아래에서 올려다보는 넓은 샷"
+ ],
+ "different": [
+  "여행지 대신 매장에서 입어 볼 4가지"
+ ],
+ "people": [
+  {
+   "role": "사장님(모델)",
+   "count": "1명",
+   "need": "필수"
+  },
+  {
+   "role": "촬영 담당",
+   "count": "1명",
+   "need": "필수"
+  }
+ ],
+ "backgrounds": [
+  {
+   "name": "가게 간판 앞",
+   "condition": "간판이 모두 보이는 낮",
+   "alternative": "가게 유리문 앞",
+   "shots": "촬영 1"
+  },
+  {
+   "name": "매장 안 통로",
+   "condition": "옷걸이까지 가는 길이 비어 있음",
+   "alternative": "입구에서 거울까지",
+   "shots": "촬영 2"
+  },
+  {
+   "name": "매장 안 단색 벽 앞",
+   "condition": "옆에 옷걸이 하나, 바닥이 보이고 밝음",
+   "alternative": "매장 입구 안쪽 벽",
+   "shots": "촬영 3~5"
+  }
+ ],
+ "props": [
+  "겉옷, 상의, 바지, 완성 코디",
+  "옷걸이"
+ ],
+ "wardrobe": "촬영 1·2는 밝은 단색 상의, 촬영 5는 완성 코디",
+ "prepare": [
+  "촬영 1은 낮에 먼저",
+  "간판 앞에 차량이나 손님이 없을 때"
+ ],
+ "shots": [
+  {
+   "id": "C1",
+   "title": "표지: 간판을 올려다보는 뒷모습",
+   "type": "video",
+   "length_sec": 12,
+   "place": "가게 앞",
+   "people": "사장님",
+   "camera": {
+    "position": "뒤쪽",
+    "height": "무릎 높이에서 위로",
+    "distance": "3~5m",
+    "mount": "촬영 담당 고정"
+   },
+   "layout": [
+    {
+     "label": "간판",
+     "x": 12,
+     "y": 8,
+     "w": 76,
+     "h": 40,
+     "kind": "prop"
+    },
+    {
+     "label": "제목 자리",
+     "x": 8,
+     "y": 20,
+     "w": 84,
+     "h": 28,
+     "kind": "text"
+    },
+    {
+     "label": "뒷모습",
+     "x": 28,
+     "y": 66,
+     "w": 44,
+     "h": 32,
+     "kind": "subject"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "시작 자세",
+     "action": "움직이지 않고 기다리기"
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "screen": "올려다봄",
+     "action": "고개를 천천히 들기"
+    },
+    {
+     "from": 6,
+     "to": 9,
+     "screen": "다가감",
+     "action": "간판 쪽으로 한 걸음"
+    },
+    {
+     "from": 9,
+     "to": 12,
+     "screen": "정지",
+     "action": "움직이지 않고 기다리기"
+    }
+   ],
+   "sound": "말하지 않아도 됩니다 (음악은 편집에서)",
+   "pass": [
+    "간판이 잘리지 않는다",
+    "얼굴이 보이지 않는다"
+   ],
+   "caution": null
+  },
+  {
+   "id": "C2",
+   "title": "1번: 옷걸이로 걸어가는 뒷모습",
+   "type": "video",
+   "length_sec": 14,
+   "place": "매장 통로",
+   "people": "사장님",
+   "camera": {
+    "position": "통로 끝",
+    "height": "가슴 높이",
+    "distance": "2~4m",
+    "mount": "삼각대 고정"
+   },
+   "layout": [
+    {
+     "label": "옷걸이",
+     "x": 10,
+     "y": 18,
+     "w": 80,
+     "h": 60,
+     "kind": "prop"
+    },
+    {
+     "label": "걸어가는 뒷모습",
+     "x": 36,
+     "y": 36,
+     "w": 30,
+     "h": 52,
+     "kind": "subject"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "시작 자세",
+     "action": "움직이지 않고 기다리기"
+    },
+    {
+     "from": 3,
+     "to": 8,
+     "screen": "걸어감",
+     "action": "옷걸이까지 천천히 걷기"
+    },
+    {
+     "from": 8,
+     "to": 11,
+     "screen": "겉옷을 꺼냄",
+     "action": "겉옷 하나를 꺼내 들기"
+    },
+    {
+     "from": 11,
+     "to": 14,
+     "screen": "정지",
+     "action": "움직이지 않고 기다리기"
+    }
+   ],
+   "sound": "말하지 않아도 됩니다 (음악은 편집에서)",
+   "pass": [
+    "걷는 내내 전신이 보인다"
+   ],
+   "caution": null
+  },
+  {
+   "id": "C3",
+   "title": "2번: 옷감을 카메라 가까이",
+   "type": "video",
+   "length_sec": 13,
+   "place": "옷걸이 앞",
+   "people": "사장님 손",
+   "camera": {
+    "position": "정면",
+    "height": "손 높이",
+    "distance": "약 30cm",
+    "mount": "촬영 담당 고정"
+   },
+   "layout": [
+    {
+     "label": "뒤: 옷걸이(흐리게)",
+     "x": 0,
+     "y": 5,
+     "w": 100,
+     "h": 50,
+     "kind": "prop"
+    },
+    {
+     "label": "손에 든 상의",
+     "x": 12,
+     "y": 32,
+     "w": 74,
+     "h": 42,
+     "kind": "subject"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "시작 자세",
+     "action": "움직이지 않고 기다리기"
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "screen": "손이 올라옴",
+     "action": "상의 앞부분을 손으로 잡아 올리기"
+    },
+    {
+     "from": 6,
+     "to": 10,
+     "screen": "옷감이 크게",
+     "action": "카메라 30cm 앞에서 멈추기"
+    },
+    {
+     "from": 10,
+     "to": 13,
+     "screen": "정지",
+     "action": "움직이지 않고 기다리기"
+    }
+   ],
+   "sound": "말하지 않아도 됩니다 (음악은 편집에서)",
+   "pass": [
+    "초점이 옷감에 맞았다"
+   ],
+   "caution": null
+  },
+  {
+   "id": "C4",
+   "title": "3번: 아래에서 올려다본 바지",
+   "type": "video",
+   "length_sec": 13,
+   "place": "매장 안",
+   "people": "사장님",
+   "camera": {
+    "position": "낮은 위치",
+    "height": "무릎 아래에서 위로",
+    "distance": "약 1.5m",
+    "mount": "삼각대 낮게"
+   },
+   "layout": [
+    {
+     "label": "전신(아래에서)",
+     "x": 22,
+     "y": 8,
+     "w": 56,
+     "h": 86,
+     "kind": "subject"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "시작 자세",
+     "action": "움직이지 않고 기다리기"
+    },
+    {
+     "from": 3,
+     "to": 7,
+     "screen": "올려다본 전신",
+     "action": "한쪽 다리를 앞으로 내고 서기"
+    },
+    {
+     "from": 7,
+     "to": 10,
+     "screen": "자세 바꿈",
+     "action": "주머니에 손 넣기"
+    },
+    {
+     "from": 10,
+     "to": 13,
+     "screen": "정지",
+     "action": "움직이지 않고 기다리기"
+    }
+   ],
+   "sound": "말하지 않아도 됩니다 (음악은 편집에서)",
+   "pass": [
+    "발끝이 잘리지 않는다"
+   ],
+   "caution": null
+  },
+  {
+   "id": "C5",
+   "title": "4번: 완성 코디 전신",
+   "type": "video",
+   "length_sec": 12,
+   "place": "매장 벽 앞",
+   "people": "사장님",
+   "camera": {
+    "position": "정면",
+    "height": "허리 높이",
+    "distance": "전신이 들어오는 약 2.5~3m",
+    "mount": "삼각대 고정"
+   },
+   "layout": [
+    {
+     "label": "전신(머리~발)",
+     "x": 27,
+     "y": 12,
+     "w": 46,
+     "h": 76,
+     "kind": "subject"
+    },
+    {
+     "label": "자막 자리",
+     "x": 20,
+     "y": 47,
+     "w": 60,
+     "h": 8,
+     "kind": "text"
+    },
+    {
+     "label": "옷걸이",
+     "x": 2,
+     "y": 30,
+     "w": 20,
+     "h": 50,
+     "kind": "prop"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "시작 자세",
+     "action": "움직이지 않고 기다리기"
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "screen": "정면",
+     "action": "정면 보고 서기"
+    },
+    {
+     "from": 6,
+     "to": 9,
+     "screen": "한 바퀴",
+     "action": "천천히 한 바퀴 돌기"
+    },
+    {
+     "from": 9,
+     "to": 12,
+     "screen": "정지",
+     "action": "움직이지 않고 기다리기"
+    }
+   ],
+   "sound": "말하지 않아도 됩니다 (음악은 편집에서)",
+   "pass": [
+    "전신이 보인다"
+   ],
+   "caution": null
+  }
+ ],
+ "edit": {
+  "duration_sec": 14.5,
+  "styles": {
+   "cover1": {
+    "font": "Pretendard ExtraBold",
+    "size": 150,
+    "color": "#FF3E8A",
+    "y": 480,
+    "x": "center",
+    "outline": "#FFFFFF",
+    "outline_px": 10,
+    "box": null
+   },
+   "cover2": {
+    "font": "Pretendard ExtraBold",
+    "size": 140,
+    "color": "#FFC400",
+    "y": 660,
+    "x": "center",
+    "outline": "#14235C",
+    "outline_px": 12,
+    "box": null
+   },
+   "cover3": {
+    "font": "Pretendard ExtraBold",
+    "size": 120,
+    "color": "#E0233C",
+    "y": 830,
+    "x": "center",
+    "outline": "#FFFFFF",
+    "outline_px": 14,
+    "box": null
+   },
+   "name": {
+    "font": "Pretendard ExtraBold",
+    "size": 78,
+    "color": "#FFFFFF",
+    "y": 390,
+    "x": "center",
+    "outline": "#1E4FD8",
+    "outline_px": 8,
+    "box": null
+   },
+   "desc": {
+    "font": "Pretendard ExtraBold",
+    "size": 40,
+    "color": "#FFFFFF",
+    "y": 480,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 0,
+    "box": "#000000"
+   },
+   "mid": {
+    "font": "Pretendard ExtraBold",
+    "size": 64,
+    "color": "#FFFFFF",
+    "y": 960,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 5,
+    "box": null
+   }
+  },
+  "timeline": [
+   {
+    "start": 0.0,
+    "end": 2.5,
+    "source": "C1",
+    "source_at": 3.0,
+    "anchor": "고개를 들기 시작",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "금남로4가",
+      "style": "cover1"
+     },
+     {
+      "text": "새 옷가게",
+      "style": "cover2"
+     },
+     {
+      "text": "입어 볼 4가지",
+      "style": "cover3"
+     }
+    ]
+   },
+   {
+    "start": 2.5,
+    "end": 5.5,
+    "source": "C2",
+    "source_at": 4.0,
+    "anchor": "걷기 시작한 뒤",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "1.겉옷",
+      "style": "name"
+     },
+     {
+      "text": "문 연 지 1주일",
+      "style": "desc"
+     },
+     {
+      "text": "들어와서 먼저 걸쳐 보기",
+      "style": "mid"
+     }
+    ]
+   },
+   {
+    "start": 5.5,
+    "end": 8.5,
+    "source": "C3",
+    "source_at": 5.0,
+    "anchor": "옷감이 가운데에 옴",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "2.상의",
+      "style": "name"
+     },
+     {
+      "text": "가까이에서 보기",
+      "style": "desc"
+     },
+     {
+      "text": "옷감 한번 만져 보세요",
+      "style": "mid"
+     }
+    ]
+   },
+   {
+    "start": 8.5,
+    "end": 11.5,
+    "source": "C4",
+    "source_at": 4.0,
+    "anchor": "자세를 잡은 뒤",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "3.바지",
+      "style": "name"
+     },
+     {
+      "text": "입었을 때 모습",
+      "style": "desc"
+     },
+     {
+      "text": "아래에서 보면 이렇게",
+      "style": "mid"
+     }
+    ]
+   },
+   {
+    "start": 11.5,
+    "end": 14.5,
+    "source": "C5",
+    "source_at": 6.0,
+    "anchor": "돌기 시작",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "4.완성 코디",
+      "style": "name"
+     },
+     {
+      "text": "금남로4가",
+      "style": "desc"
+     },
+     {
+      "text": "직접 입어 보러 오세요",
+      "style": "mid"
+     }
+    ]
+   }
+  ],
+  "audio": "현장음은 지우고, 게시할 때 인스타그램 음원에서 박자가 있는 곡을 고른다."
+ }
+}

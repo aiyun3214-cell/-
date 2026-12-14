@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block title %}신청이 접수되었습니다 - 소성공인{% endblock %}
+{% block content %}
+<section class="hero small">
+  <h1>신청이 접수되었습니다</h1>
+  <p>이제 상세 분석 보고서를 볼 수 있습니다. 아래는 {{ gu_name }} · {{ industry[2] }} 요약입니다.</p>
+  <a class="btn" href="/app">내 페이지로 가기</a>
+</section>
+{{ m.free_summary(gu_name, s.overview, s.selected, s.large_composition, s.food_mid_composition,
+                  s.competition, s.sel, s.comp_available) }}
+{% if dong %}
+<section class="card">
+  <h2>{{ dong.name }} · {{ industry[2] }} 상세 분석 보고서</h2>
+  <p>업종 구성, 광주광역시 안 순위, 점포 분포 지도와 밀집 구역, 근접 경쟁, 비슷한 행정동 비교까지 담았습니다. PDF로 저장할 수 있습니다.</p>
+  <a class="btn" href="/report?dong={{ dong.code }}&industry={{ industry[1] }}">상세 보고서 보기</a>
+</section>
+{% endif %}
+<section class="card">
+  <p>{{ gu_name }} 전체의 행정동별 현황과 점포가 몰린 구역은 상권분석 화면에서 볼 수 있습니다.</p>
+  <a class="btn" href="/analysis?gu={{ gu }}{% if industry[0] == 'sub' %}&sub={{ industry[1] }}{% else %}&large={{ industry[1] }}{% endif %}">상권분석 화면으로 가기</a>
+</section>
+<section class="card">
+  <h2>다음은 가게 홍보</h2>
+  <p>홍보 게시글과 트렌드 릴스 제작을 신청하면 만들어서 인스타그램이나 네이버 블로그에 올려 드립니다.</p>
+  <a class="btn" href="/app/content/new">콘텐츠 신청하기</a>
+  <a class="btn ghost" href="/ranking#ranking">트렌드 랭킹 보기</a>
+</section>
+{{ m.limitations(limitations) }}
+{% endblock %}

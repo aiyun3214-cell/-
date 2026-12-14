@@ -1,0 +1,157 @@
+{
+ "video_id": "_QKm4AZ4CH8",
+ "shots": {
+  "C1": {
+   "camera": "rear",
+   "tilt": {
+    "down": 0,
+    "tol": 6
+   },
+   "setup": "삼각대를 정면 약 2.5~3m, 허리 높이에 두고 4컷이 끝날 때까지 건드리지 않습니다.",
+   "shapes": [
+    {
+     "shape": "person_full",
+     "x": 25,
+     "y": 11,
+     "w": 50,
+     "h": 76,
+     "color": "person",
+     "label": "LOOK 1",
+     "labelAt": "top"
+    },
+    {
+     "shape": "rack",
+     "x": 1,
+     "y": 30,
+     "w": 24,
+     "h": 52,
+     "color": "prop",
+     "label": "옷걸이"
+    },
+    {
+     "shape": "foot_marks",
+     "x": 34,
+     "y": 84,
+     "w": 32,
+     "h": 6,
+     "color": "food",
+     "label": "발 자리"
+    }
+   ]
+  },
+  "C2": {
+   "camera": "rear",
+   "tilt": {
+    "down": 0,
+    "tol": 6
+   },
+   "setup": "삼각대를 정면 약 2.5~3m, 허리 높이에 두고 4컷이 끝날 때까지 건드리지 않습니다.",
+   "shapes": [
+    {
+     "shape": "person_full_bag",
+     "x": 25,
+     "y": 11,
+     "w": 50,
+     "h": 76,
+     "color": "person",
+     "label": "LOOK 2",
+     "labelAt": "top"
+    },
+    {
+     "shape": "rack",
+     "x": 1,
+     "y": 30,
+     "w": 24,
+     "h": 52,
+     "color": "prop",
+     "label": "옷걸이"
+    },
+    {
+     "shape": "foot_marks",
+     "x": 34,
+     "y": 84,
+     "w": 32,
+     "h": 6,
+     "color": "food",
+     "label": "발 자리"
+    }
+   ]
+  },
+  "C3": {
+   "camera": "rear",
+   "tilt": {
+    "down": 0,
+    "tol": 6
+   },
+   "setup": "삼각대를 정면 약 2.5~3m, 허리 높이에 두고 4컷이 끝날 때까지 건드리지 않습니다.",
+   "shapes": [
+    {
+     "shape": "person_full",
+     "x": 25,
+     "y": 11,
+     "w": 50,
+     "h": 76,
+     "color": "person",
+     "label": "LOOK 3",
+     "labelAt": "top"
+    },
+    {
+     "shape": "rack",
+     "x": 1,
+     "y": 30,
+     "w": 24,
+     "h": 52,
+     "color": "prop",
+     "label": "옷걸이"
+    },
+    {
+     "shape": "foot_marks",
+     "x": 34,
+     "y": 84,
+     "w": 32,
+     "h": 6,
+     "color": "food",
+     "label": "발 자리"
+    }
+   ]
+  },
+  "C4": {
+   "camera": "rear",
+   "tilt": {
+    "down": 0,
+    "tol": 6
+   },
+   "setup": "삼각대를 정면 약 2.5~3m, 허리 높이에 두고 4컷이 끝날 때까지 건드리지 않습니다.",
+   "shapes": [
+    {
+     "shape": "person_full_back",
+     "x": 25,
+     "y": 11,
+     "w": 50,
+     "h": 76,
+     "color": "person",
+     "label": "LOOK 4",
+     "labelAt": "top"
+    },
+    {
+     "shape": "rack",
+     "x": 1,
+     "y": 30,
+     "w": 24,
+     "h": 52,
+     "color": "prop",
+     "label": "옷걸이"
+    },
+    {
+     "shape": "foot_marks",
+     "x": 34,
+     "y": 84,
+     "w": 32,
+     "h": 6,
+     "color": "food",
+     "label": "발 자리"
+    }
+   ]
+  }
+ }
+}

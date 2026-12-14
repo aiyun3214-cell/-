@@ -1,0 +1,410 @@
+{
+ "video_id": "y5PRP0nQvvc",
+ "title": "20년차 국밥집 사장님 출근 코디",
+ "summary": "얼굴은 화면 밖에 두고 같은 자리에서 옷을 바꿔 보여 주며, 첫 화면에 제목, 이후에는 큰 영어 단어 하나를 가운데에 넣는 형식",
+ "same": [
+  "턱 아래부터 발까지(얼굴 안 보임)",
+  "행거와 가방이 있는 밝은 배경",
+  "첫 화면의 두 줄 제목 + 작은 정보 한 줄",
+  "가운데 큰 흰 세리프 영어 단어",
+  "가까이 보는 컷과 전신 컷"
+ ],
+ "different": [
+  "여행 코디 대신 국밥집 출근 차림",
+  "키·몸무게 대신 가게 정보"
+ ],
+ "people": [
+  {
+   "role": "사장님(모델)",
+   "count": "1명",
+   "need": "필수"
+  },
+  {
+   "role": "촬영 담당",
+   "count": "1명",
+   "need": "권장"
+  }
+ ],
+ "backgrounds": [
+  {
+   "name": "밝은 벽 + 앞치마 걸이",
+   "condition": "걸이에 앞치마와 수건이 걸림, 바닥이 보임",
+   "alternative": "흰 벽 앞에 의자 하나",
+   "shots": "촬영 1~3"
+  }
+ ],
+ "props": [
+  "옷걸이(행거)",
+  "앞치마 3벌",
+  "수건, 두건, 장화나 운동화",
+  "국밥 쟁반(끓지 않는 온도)",
+  "바닥 테이프"
+ ],
+ "wardrobe": "차림 3가지: ① 앞치마 ② 앞치마+두건 ③ 앞치마+두건+국밥 쟁반",
+ "prepare": [
+  "발 자리와 삼각대 자리를 테이프로 표시",
+  "화면 위 끝이 턱에 오게 맞추기"
+ ],
+ "shots": [
+  {
+   "id": "C1",
+   "title": "코디 1: 앞치마",
+   "type": "video",
+   "length_sec": 15,
+   "place": "밝은 벽 앞",
+   "people": "사장님",
+   "camera": {
+    "position": "정면",
+    "height": "허리 높이",
+    "distance": "턱~발이 들어오는 약 1.8m",
+    "mount": "삼각대 고정(3컷 동안 이동 금지)"
+   },
+   "layout": [
+    {
+     "label": "턱 아래~발",
+     "x": 20,
+     "y": 0,
+     "w": 60,
+     "h": 94,
+     "kind": "subject"
+    },
+    {
+     "label": "단어 자리",
+     "x": 12,
+     "y": 40,
+     "w": 76,
+     "h": 10,
+     "kind": "text"
+    },
+    {
+     "label": "행거·앞치마",
+     "x": 66,
+     "y": 3,
+     "w": 32,
+     "h": 55,
+     "kind": "prop"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "표시한 자리",
+     "action": "움직이지 않기"
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "screen": "정면",
+     "action": "두 팔을 자연스럽게 내리고 서기"
+    },
+    {
+     "from": 6,
+     "to": 9,
+     "screen": "손동작",
+     "action": "한 손을 들어 머리 뒤로(원본 자세)"
+    },
+    {
+     "from": 9,
+     "to": 12,
+     "screen": "자세 바꿈",
+     "action": "앞치마 끈 매기"
+    },
+    {
+     "from": 12,
+     "to": 15,
+     "screen": "정지",
+     "action": "움직이지 않기"
+    }
+   ],
+   "sound": "소리는 쓰지 않음",
+   "pass": [
+    "얼굴이 화면에 나오지 않는다",
+    "발끝이 잘리지 않는다",
+    "앞치마가 구겨지지 않았다"
+   ],
+   "caution": null
+  },
+  {
+   "id": "C2",
+   "title": "코디 2: 두건 더하기",
+   "type": "video",
+   "length_sec": 15,
+   "place": "밝은 벽 앞",
+   "people": "사장님",
+   "camera": {
+    "position": "정면",
+    "height": "허리 높이",
+    "distance": "턱~발이 들어오는 약 1.8m",
+    "mount": "삼각대 고정(3컷 동안 이동 금지)"
+   },
+   "layout": [
+    {
+     "label": "턱 아래~발",
+     "x": 20,
+     "y": 0,
+     "w": 60,
+     "h": 94,
+     "kind": "subject"
+    },
+    {
+     "label": "단어 자리",
+     "x": 12,
+     "y": 40,
+     "w": 76,
+     "h": 10,
+     "kind": "text"
+    },
+    {
+     "label": "행거·앞치마",
+     "x": 66,
+     "y": 3,
+     "w": 32,
+     "h": 55,
+     "kind": "prop"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "표시한 자리",
+     "action": "움직이지 않기"
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "screen": "정면",
+     "action": "두 손을 옆으로 살짝 벌리기"
+    },
+    {
+     "from": 6,
+     "to": 9,
+     "screen": "손동작",
+     "action": "앞치마 밑단 잡기"
+    },
+    {
+     "from": 9,
+     "to": 12,
+     "screen": "자세 바꿈",
+     "action": "한 걸음 옆으로"
+    },
+    {
+     "from": 12,
+     "to": 15,
+     "screen": "정지",
+     "action": "움직이지 않기"
+    }
+   ],
+   "sound": "소리는 쓰지 않음",
+   "pass": [
+    "얼굴이 화면에 나오지 않는다",
+    "발끝이 잘리지 않는다",
+    "앞치마가 구겨지지 않았다"
+   ],
+   "caution": null
+  },
+  {
+   "id": "C3",
+   "title": "코디 3: 국밥 쟁반",
+   "type": "video",
+   "length_sec": 15,
+   "place": "밝은 벽 앞",
+   "people": "사장님",
+   "camera": {
+    "position": "정면",
+    "height": "허리 높이",
+    "distance": "턱~발이 들어오는 약 1.8m",
+    "mount": "삼각대 고정(3컷 동안 이동 금지)"
+   },
+   "layout": [
+    {
+     "label": "턱 아래~발",
+     "x": 20,
+     "y": 0,
+     "w": 60,
+     "h": 94,
+     "kind": "subject"
+    },
+    {
+     "label": "단어 자리",
+     "x": 12,
+     "y": 40,
+     "w": 76,
+     "h": 10,
+     "kind": "text"
+    },
+    {
+     "label": "행거·앞치마",
+     "x": 66,
+     "y": 3,
+     "w": 32,
+     "h": 55,
+     "kind": "prop"
+    }
+   ],
+   "steps": [
+    {
+     "from": 0,
+     "to": 3,
+     "screen": "표시한 자리",
+     "action": "움직이지 않기"
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "screen": "정면",
+     "action": "두 손을 주머니에 넣기"
+    },
+    {
+     "from": 6,
+     "to": 9,
+     "screen": "손동작",
+     "action": "한쪽 무릎을 살짝 굽히기"
+    },
+    {
+     "from": 9,
+     "to": 12,
+     "screen": "자세 바꿈",
+     "action": "국밥 쟁반을 들어 보이기"
+    },
+    {
+     "from": 12,
+     "to": 15,
+     "screen": "정지",
+     "action": "움직이지 않기"
+    }
+   ],
+   "sound": "소리는 쓰지 않음",
+   "pass": [
+    "얼굴이 화면에 나오지 않는다",
+    "발끝이 잘리지 않는다",
+    "앞치마가 구겨지지 않았다"
+   ],
+   "caution": null
+  }
+ ],
+ "edit": {
+  "duration_sec": 12.5,
+  "styles": {
+   "head": {
+    "font": "Noto Serif KR Bold",
+    "size": 76,
+    "color": "#FFFFFF",
+    "y": 820,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 4,
+    "box": null
+   },
+   "info": {
+    "font": "Pretendard ExtraBold",
+    "size": 46,
+    "color": "#FFFFFF",
+    "y": 1010,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 3,
+    "box": null
+   },
+   "word": {
+    "font": "Noto Serif KR Regular",
+    "size": 150,
+    "color": "#FFFFFF",
+    "y": 900,
+    "x": "center",
+    "outline": "#000000",
+    "outline_px": 1,
+    "box": null
+   }
+  },
+  "timeline": [
+   {
+    "start": 0.0,
+    "end": 3.0,
+    "source": "C1",
+    "source_at": 6.0,
+    "anchor": "손을 머리 뒤로",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "20년차 국밥집\n사장님 출근 코디",
+      "style": "head"
+     },
+     {
+      "text": "청년국밥",
+      "style": "info"
+     }
+    ]
+   },
+   {
+    "start": 3.0,
+    "end": 5.0,
+    "source": "C1",
+    "source_at": 9.0,
+    "anchor": "앞치마 끈 매기",
+    "speed": 1.0,
+    "zoom": 1.5,
+    "focus": "허리",
+    "captions": [
+     {
+      "text": "APRON",
+      "style": "word"
+     }
+    ]
+   },
+   {
+    "start": 5.0,
+    "end": 7.5,
+    "source": "C2",
+    "source_at": 3.0,
+    "anchor": "두 손 벌리기",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "HEADBAND",
+      "style": "word"
+     }
+    ]
+   },
+   {
+    "start": 7.5,
+    "end": 9.5,
+    "source": "C2",
+    "source_at": 6.0,
+    "anchor": "밑단 잡기",
+    "speed": 1.0,
+    "zoom": 1.5,
+    "focus": "앞치마",
+    "captions": [
+     {
+      "text": "DETAIL",
+      "style": "word"
+     }
+    ]
+   },
+   {
+    "start": 9.5,
+    "end": 12.5,
+    "source": "C3",
+    "source_at": 9.0,
+    "anchor": "쟁반 들어 보이기",
+    "speed": 1.0,
+    "zoom": 1.0,
+    "focus": "화면 가운데",
+    "captions": [
+     {
+      "text": "GUKBAP",
+      "style": "word"
+     }
+    ]
+   }
+  ],
+  "audio": "현장음은 지우고, 게시할 때 인스타그램 음원에서 비트가 있는 곡을 고른다.",
+  "align": "세 컷의 발 위치가 겹치도록 맞춘다"
+ }
+}

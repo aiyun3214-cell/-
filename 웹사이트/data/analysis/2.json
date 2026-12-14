@@ -1,0 +1,17 @@
+{
+  "basis": {"text": "대표 프레임 4장", "frames": 4},
+  "scenes": [
+    {"ref": "대표 이미지", "description": "줄무늬 니트에 체크 셔츠, 와이드 카고 청바지를 입은 모델이 같은 방 중앙에 전신으로 서 있음", "caption_position": "중앙(허리 높이)", "caption_style": "흰색 세리프 글자 'LOOK 3', 짙은 그림자", "sound": null},
+    {"ref": "자동 프레임 1", "description": "붉은 패딩과 검은 카고 팬츠 차림으로 같은 위치·같은 각도에서 전신 촬영", "caption_position": "중앙(가슴 높이)", "caption_style": "흰색 세리프 글자 'LOOK 2', 그림자", "sound": null},
+    {"ref": "자동 프레임 2", "description": "검은 숏패딩과 밝은 와이드 데님 차림으로 옆을 보고 선 전신 샷", "caption_position": "중앙(가슴 높이)", "caption_style": "흰색 세리프 글자 'LOOK 4'", "sound": null},
+    {"ref": "자동 프레임 3", "description": "카모 패턴 퍼 후드 점퍼와 워싱 데님 차림의 전신 샷. 글자가 브랜드명으로 바뀜", "caption_position": "중앙(가슴 높이)", "caption_style": "흰색 세리프 글자 'YEMOMILE', 양옆에 같은 글자가 흐리게 번짐", "sound": null}
+  ],
+  "hook": "대표 이미지: 정면 전신 샷과 중앙의 'LOOK 3' 번호 자막으로 룩북 형식을 바로 알림",
+  "cut_rhythm": "프레임마다 코디가 다르고 자막 번호가 바뀜(룩마다 한 컷씩, 컷 길이는 확인 불가)",
+  "transition": null,
+  "composition": "같은 방, 같은 자리에 모델을 세로 화면 중앙 전신으로 고정하고 옷만 바꿈",
+  "caption": "화면 중앙에 흰색 세리프 'LOOK 번호' 한 줄, 마지막 프레임은 브랜드명",
+  "sound": null,
+  "shop_version": "룩북의 고정 구도와 번호 자막만 빌려, 홀의 같은 자리에서 사장이 상차림을 바꿔 가며 보여 주고 마지막 자막은 가게 이름으로 하기.",
+  "why_popular": "배경과 구도를 고정해 옷 차이만 눈에 들어오게 만든 룩북 구성입니다. LOOK 번호 자막이 룩을 세어 주어 끝까지 보게 만드는 장치로 보입니다. 마지막 프레임의 브랜드명으로 브랜드 노출까지 이어집니다."
+}

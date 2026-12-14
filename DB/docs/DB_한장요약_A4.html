@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Supabase DB 한 장 요약</title>
+<style>
+  @page { size: A4; margin: 9mm 10mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif; font-size: 9pt; line-height: 1.4; color: #111827; }
+  h1 { font-size: 15pt; margin: 0 0 1mm; letter-spacing: -0.2px; }
+  .sub { color: #6b7280; font-size: 8pt; margin-bottom: 2.5mm; }
+  h2 { font-size: 9.6pt; margin: 0 0 1.2mm; padding: 0.6mm 2mm; background: #eef2ff; border-left: 2.2mm solid #4f46e5; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm 3.2mm; }
+  .box { break-inside: avoid; }
+  .full { grid-column: 1 / -1; }
+  table { border-collapse: collapse; width: 100%; font-size: 8pt; }
+  th, td { border: 0.3mm solid #d1d5db; padding: 0.7mm 1.5mm; vertical-align: top; text-align: left; }
+  th { background: #f3f4f6; font-weight: 700; white-space: nowrap; }
+  td:first-child { white-space: nowrap; }
+  ul { margin: 0; padding-left: 4mm; }
+  li { margin: 0.3mm 0; }
+  code { font-family: Consolas, monospace; font-size: 7.7pt; background: #f3f4f6; padding: 0 0.8mm; border-radius: 0.8mm; }
+  .tag { display: inline-block; white-space: nowrap; padding: 0 1.4mm; border-radius: 1mm; font-size: 7.4pt; font-weight: 700; color: #fff; }
+  .b1 { background: #2563eb; } .b2 { background: #0f9d58; } .b3 { background: #d97706; } .b4 { background: #7c3aed; } .b5 { background: #db2777; }
+  .warn li::marker { color: #dc2626; }
+  .foot { margin-top: 2.2mm; color: #6b7280; font-size: 7.4pt; border-top: 0.3mm solid #d1d5db; padding-top: 1mm; }
+  .num { font-weight: 700; }
+</style>
+</head>
+<body>
+<h1>Supabase DB 한 장 요약 — 지역산업연계 데이터 분석 서비스</h1>
+<div class="sub">2026-12-03 기준 · 표 <span class="num">31개</span> · 컬럼 <span class="num">316개</span> · 광주 5개 구, 행정동 96개 · 점포 76,445곳 · 외래키 없음(연결은 같은 코드를 쓰는 약속) · 모든 표 RLS 켬</div>
+
+<div class="grid">
+
+<div class="box full">
+<h2>1. 표 31개는 5묶음으로 기억</h2>
+<table>
+<tr><th>묶음</th><th>개수</th><th>표</th><th>한 줄 요약</th></tr>
+<tr><td><span class="tag b1">상가·상권</span></td><td>8</td><td><code>stores</code> <code>store_road</code> <code>metric_*</code> 6개</td><td>점포 76,445곳과 거기서 계산한 지표(격자·경쟁·다양성·입지계수)</td></tr>
+<tr><td><span class="tag b2">인구·통계</span></td><td>5</td><td><code>dong_population</code> <code>dong_population_age</code> <code>dong_floating_population</code> <code>dong_business_stats</code> <code>gu_closure_stats</code></td><td>동네 사람: 주민, 연령, 유동, 사업체·종사자, 구별 폐업자</td></tr>
+<tr><td><span class="tag b3">서비스·콘텐츠</span></td><td>9</td><td><code>members</code> <code>member_sessions</code> <code>leads</code> <code>content_requests</code> <code>content_payments</code> <code>campaigns</code> <code>campaign_files</code> <code>trend_videos</code> <code>data_meta</code></td><td>웹사이트가 쓰는 회원·신청·결제·마케팅, 트렌드 영상, 자료 기준일</td></tr>
+<tr><td><span class="tag b4">관리자</span></td><td>4</td><td><code>admin_users</code> <code>admin_audit_log</code> <code>access_grants</code> <code>content_request_events</code></td><td>관리자 계정, 작업 기록, 열람 권한, 신청 상태 이력</td></tr>
+<tr><td><span class="tag b5">자동 수집·분석</span></td><td>5</td><td><code>analysis_reports</code> <code>sns_keyword_stats</code> <code>sns_trend_posts</code> <code>content_references</code> <code>video_trend_reports</code></td><td>n8n이 채우는 상권분석보고서, SNS 관심도·인기 글, 참고자료, 영상 트렌드</td></tr>
+</table>
+</div>
+
+<div class="box">
+<h2>2. 표를 잇는 열쇠 4개</h2>
+<table>
+<tr><th><code>store_id</code></th><td>점포 한 곳의 번호 (점포 단위 표들)</td></tr>
+<tr><th><code>adong_code</code></th><td>행정동 8자리, 예: 충장동 12210525 (동 단위 표들)</td></tr>
+<tr><th><code>sigungu_code</code></th><td>구 5자리 (구 단위 비교·폐업)</td></tr>
+<tr><th><code>sub_code</code></th><td>세부 업종 코드 14개 (카페 I21201 등)</td></tr>
+</table>
+<div style="margin-top:1.2mm"><b>중심 표 3개</b>: <code>stores</code>(점포) · <code>dong_population</code>(동 단위 허브) · <code>analysis_reports</code>(최종 보고서 1,266개 = 점포가 있는 동 × 업종 조합)</div>
+</div>
+
+<div class="box">
+<h2>3. 지금 차 있나, 비어 있나</h2>
+<table>
+<tr><th>차 있음 17개</th><td>점포·지표 8개, 인구·통계 5개, <code>data_meta</code>, <code>trend_videos</code>(156행), <code>analysis_reports</code>(1,266행), <code>video_trend_reports</code>(1행)</td></tr>
+<tr><th>비어 있음 14개</th><td><b>서비스 7개</b>(웹사이트를 연결하기 전이라 정상), <b>관리자 4개</b>(화면 없음), <b>SNS 3개</b>(<code>sns_keyword_stats</code> <code>sns_trend_posts</code> <code>content_references</code> — 업종 수집이 아직 안 끝남)</td></tr>
+</table>
+<div style="margin-top:1.2mm"><b>데이터 출처</b>: 상가정보(API·CSV 2026-09) · 주민등록(2026-10) · 연령별 인구(API) · 유동인구(소상공인365 <b>파일</b>, 자동 불가) · 사업체·폐업(KOSIS) · SNS(데이터 수집기) · 유튜브(API)</div>
+</div>
+
+<div class="box">
+<h2>4. 손으로 고치면 안 되는 표</h2>
+<ul>
+<li><code>metric_*</code> 7개는 <b>점포에서 계산한 결과</b>라 손으로 고쳐도 다음 계산 때 덮어씁니다.</li>
+<li><code>analysis_reports</code>, <code>video_trend_reports</code>, <code>sns_*</code>, <code>content_references</code>는 <b>n8n이 만든 결과</b>입니다. 같은 키(동·업종·기준월 등)는 덮어씁니다.</li>
+<li>원본(<code>stores</code>, 인구·사업체·폐업)이 바뀌면 지표와 보고서를 다시 계산해야 합니다.</li>
+<li>AI가 쓰는 칸(<code>ai_commentary</code>, <code>reference_md</code>, <code>summary_md</code>)은 <b>비어 있을 수 있습니다</b>(숫자 점검에 걸리거나 OpenAI 실패 시).</li>
+</ul>
+</div>
+
+<div class="box">
+<h2>5. 사고가 나기 쉬운 곳</h2>
+<ul class="warn">
+<li><b><code>python -m app.loader</code>를 Supabase에 돌리지 말 것</b> — 점포 등 10개 표를 지우고 CSV로 다시 채웁니다.</li>
+<li><b>DB 비밀번호·secret 키는 서버에서만</b>. 채팅, 문서, 코드, 깃에 넣지 않습니다.</li>
+<li><b>외래키가 없음</b> — 연결 값이 틀려도 DB가 막지 않습니다. <code>tools/check_tables.py</code>로 점검합니다.</li>
+<li><b>개인정보</b> — <code>leads</code>·<code>members</code>(이름·연락처), <code>stores.name</code>(개인 이름 상호). 공개 전에 정해야 합니다.</li>
+<li><b>새 표는 SQL로 먼저 만들고 RLS를 켤 것</b> — 웹사이트가 스스로 만든 표는 RLS가 꺼집니다.</li>
+</ul>
+</div>
+
+<div class="box">
+<h2>6. 물어보면 먼저 말할 자료의 한계</h2>
+<ul>
+<li>상가 자료는 <b>2026-09 한 시점</b> → 변화·추세는 못 봅니다.</li>
+<li>폐업은 <b>구 단위·연 단위 합계</b> → 폐업률이 아닙니다.</li>
+<li>유동인구는 <b>한 달치</b>이고 단위가 불분명 → 동끼리 상대 비교만.</li>
+<li>인스타그램은 <b>영상 게시물 여부</b>만 알 수 있고 릴스인지는 모릅니다.</li>
+<li>경쟁 등급의 백분위는 광주 전체 점포 기준(업종 구분 없음), 점포 5곳 미만 보고서 277개는 통계가 흔들립니다.</li>
+</ul>
+</div>
+
+<div class="box">
+<h2>7. 자동화(n8n)와 웹사이트 연결 상태</h2>
+<ul>
+<li>워크플로 5개: 상가 API·지표(매달 3일) · 인구(5일) · 보고서(6일) · SNS(업종 2주·트렌드 매주) · 쇼츠·릴스(매주). <b>모두 아직 Active 꺼짐</b>, n8n이 켜져 있는 PC에서만 돕니다.</li>
+<li>미해결: SNS 업종 수집(호출 84번)이 끝나지 않음, 유튜브는 하루 검색 한도 초과(오후 5시쯤 초기화).</li>
+<li>웹사이트: 필요한 표 18개가 DB에 모두 있음. <b>접속은 아직 안 함</b>(DB 비밀번호 필요).</li>
+</ul>
+</div>
+
+<div class="box full">
+<h2>8. 어디를 보면 되나</h2>
+<table>
+<tr><th>한 번에 훑기·면담 질문</th><td><code>docs/DB_숙지자료.md</code></td><th>표·컬럼 하나하나</th><td><code>docs/DB설계서.md</code> · 테이블 명세서(hwpx)</td><th>표 사이 연결</th><td><code>제출자료/ERD/ERD_문서용_A4세로.png</code></td></tr>
+<tr><th>겪은 문제와 해결</th><td><code>docs/트러블슈팅_기록.md</code></td><th>n8n 자동화</th><td><code>n8n/README_자동화.md</code></td><th>웹사이트 연결</th><td><code>docs/웹사이트_DB연결_가이드.md</code></td></tr>
+</table>
+</div>
+
+</div>
+<div class="foot">점검: <code>.venv\Scripts\python.exe -I -X utf8 tools\check_tables.py</code> (표·컬럼·행 수를 DB와 대조, 읽기 전용) · 이 요약은 2026-12-03 DB 상태 기준입니다. 표를 더하거나 지우면 설계서와 함께 다시 만듭니다.</div>
+</body>
+</html>

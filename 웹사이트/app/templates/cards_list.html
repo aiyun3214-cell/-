@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}카드뉴스 - 소성공인{% endblock %}
+{% block content %}
+<section class="hero small">
+  <h1>카드뉴스</h1>
+  <p>{% if staff %}팀 담당자로 모든 가게의 카드뉴스를 볼 수 있습니다.{% else %}내 가게의 카드뉴스를 확인하고 승인합니다.{% endif %}</p>
+</section>
+<section class="card">
+  {% if rows %}
+  <table>
+    <thead><tr><th>마케팅 번호</th><th>가게</th><th class="r">장 수</th><th>상태</th><th></th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.cid }}</td><td>{{ r.store }}</td><td class="r">{{ r.slides }}장</td>
+      <td>
+        {% if r.status == 'approved' %}<span class="status status-done">승인됨</span> <span class="muted">{{ r.record.name }}({{ roles.get(r.record.role, '') }}) · {{ r.record.at }}</span>
+        {% elif r.status == 'changed' %}<span class="status status-wait">승인 뒤 변경됨 · 다시 승인 필요</span>
+        {% else %}<span class="status status-wait">승인 전</span>{% endif %}
+      </td>
+      <td class="r"><a href="/app/c/{{ r.cid }}/cards">확인하기</a></td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">확인할 카드뉴스가 아직 없습니다.</p>
+  {% endif %}
+</section>
+<p class="muted"><a href="/app">내 페이지로</a></p>
+{% endblock %}

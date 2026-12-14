@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="ko">
+<!-- 연결본: scripts/apply_hooks.py가 HTML 원본에서 만든 파일입니다. 직접 고치지 말고 원본을 고친 뒤 다시 실행하세요. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소성공인 — 상권 분석부터 릴스까지, 우리 가게 버전으로</title>
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+<link rel="alternate icon" type="image/png" href="/static/icon-192.png">
+<link rel="apple-touch-icon" href="/static/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0c0c0c}
+a{color:#fff}a:hover{color:#A4F4FD}
+*{box-sizing:border-box}
+.glass{background:rgba(255,255,255,.015);backdrop-filter:blur(6px);box-shadow:inset 0 1px 1px rgba(255,255,255,.1);position:relative;overflow:hidden}
+.glass::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.4px;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,.12) 20%,rgba(255,255,255,0) 40%,rgba(255,255,255,0) 60%,rgba(255,255,255,.12) 80%,rgba(255,255,255,.45));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.shiny{background-image:linear-gradient(to right,#091020 0%,#0B2551 12.5%,#A4F4FD 32.5%,#00d2ff 50%,#0B2551 67.5%,#091020 87.5%,#091020 100%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shiny 6s linear infinite}
+@keyframes shiny{0%{background-position:200% center}100%{background-position:-200% center}}
+@media (max-width:1024px){.lg-only{display:none !important}.app-body{grid-template-columns:1fr 1fr !important}}
+@media (max-width:760px){.md-only{display:none !important}.app-body{grid-template-columns:1fr !important;height:auto !important}}
+@media (min-width:761px){.sm-only{display:none !important}}
+</style>
+<style>html{scroll-behavior:smooth}</style>
+</head>
+<body>
+<div style="font-family:Inter,'Noto Sans KR',system-ui,sans-serif;background:#0c0c0c;color:#fff;width:100%;position:relative;overflow:hidden;-webkit-font-smoothing:antialiased;word-break:keep-all">
+
+<!-- 배경 (실제 구현 시 루프 영상 자리) -->
+<div aria-hidden="true" style="position:absolute;left:50%;top:-180px;width:1400px;height:1100px;transform:translateX(-50%);pointer-events:none;background:radial-gradient(40% 30% at 62% 38%,rgba(0,210,255,.28),transparent 70%),radial-gradient(30% 45% at 40% 55%,rgba(11,37,81,.9),transparent 70%),radial-gradient(22% 18% at 70% 30%,rgba(164,244,253,.22),transparent 70%)"></div>
+
+<!-- 1 NAV -->
+<nav style="position:relative;max-width:1152px;margin:0 auto;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+<a href="#top" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:700;font-size:17px">
+<svg width="30" height="30" viewBox="11 11.5 42 42" aria-hidden="true"><circle cx="32" cy="20.5" r="6.2" fill="#00d2ff"></circle><path d="M18 47.5 32 33.5l14 14" fill="none" stroke="#fff" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+소성공인
+</a>
+<div class="md-only" style="display:flex;gap:32px;font-size:14px;font-weight:500">
+<a href="#report" style="color:rgba(255,255,255,.7);text-decoration:none">상권 보고서</a>
+<a href="#ranking" style="color:rgba(255,255,255,.7);text-decoration:none">트렌드 랭킹</a>
+<a href="#rebuild" style="color:rgba(255,255,255,.7);text-decoration:none">릴스 만들기</a>
+<a href="#how" style="color:rgba(255,255,255,.7);text-decoration:none">이용 방법</a>
+<a href="#contact" style="color:rgba(255,255,255,.7);text-decoration:none">문의</a>
+</div>
+<a data-slot="apply" href="/#apply" class="md-only" style="display:inline-flex;align-items:center;gap:6px;background:#fff;color:#000;border-radius:999px;padding:11px 18px;font-size:14px;font-weight:600;text-decoration:none">무료로 시작<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+<button type="button" class="sm-only" aria-label="메뉴 열기" style="width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+</nav>
+
+<!-- 2 HERO -->
+<section id="top" style="position:relative;padding:clamp(56px,9vw,112px) 24px 72px;text-align:center;display:flex;flex-direction:column;align-items:center">
+<h1 style="margin:0;font-size:clamp(38px,6.6vw,80px);font-weight:700;letter-spacing:-0.035em;line-height:1.08">상권 분석부터 릴스까지,<br><span class="shiny">우리 가게 버전으로.</span></h1>
+<p style="margin:32px 0 0;max-width:520px;color:rgba(255,255,255,.62);font-size:17px;line-height:1.6">가게 자리를 정하기 전에는 우리 동네 상권을 숫자로 확인하고, 문을 연 뒤에는 요즘 뜨는 릴스를 우리 가게에 맞게 만들어요. 창업 준비부터 홍보까지 함께해요.</p>
+<div id="start" style="margin-top:36px;display:flex;flex-direction:column;align-items:center;gap:12px">
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px">
+<a data-slot="apply" href="/#apply" style="display:inline-flex;align-items:center;gap:8px;background:#fff;color:#000;border-radius:999px;padding:15px 24px;font-size:15px;font-weight:600;text-decoration:none">무료 상권 보고서 받기<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+<a href="#ranking" style="display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:999px;padding:15px 24px;font-size:15px;font-weight:500;text-decoration:none">릴스 트렌드 보기</a>
+</div>
+<span style="font-size:13px;color:rgba(255,255,255,.45)">예비 창업자와 동네 가게 사장님을 위한 상권 분석 · 홍보 콘텐츠 도우미</span>
+</div>
+</section>
+
+<!-- 2-1 두 가지 서비스 -->
+<section id="report" style="position:relative;max-width:1152px;margin:0 auto;padding:0 24px clamp(48px,7vw,88px)">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
+<div class="glass" style="border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:12px">
+<div style="font-size:13px;color:rgba(255,255,255,.45)">01 · 창업 전</div>
+<div style="font-size:26px;font-weight:600;letter-spacing:-0.02em">우리 동네 상권 분석 보고서</div>
+<p style="margin:0;font-size:14px;color:rgba(255,255,255,.7);line-height:1.6">동과 업종을 고르면 점포 수와 광주광역시 안 순위, 같은 업종이 몰린 구역을 한 장으로 정리해 드려요. PDF로 저장할 수 있어요.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:rgba(255,255,255,.6)"><span style="border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:5px 12px">광주광역시 5개 구 · 96개 행정동</span><span style="border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:5px 12px">공공 상가정보</span><span style="border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:5px 12px">주민등록 인구</span></div>
+<div style="margin-top:auto;padding-top:10px"><a data-slot="apply" href="/#apply" style="display:inline-flex;align-items:center;gap:8px;background:#fff;color:#000;border-radius:999px;padding:12px 20px;font-size:14px;font-weight:600;text-decoration:none">무료로 보고서 받기<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></div>
+</div>
+<div class="glass" style="border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:12px">
+<div style="font-size:13px;color:rgba(255,255,255,.45)">02 · 문을 연 뒤</div>
+<div style="font-size:26px;font-weight:600;letter-spacing:-0.02em">요즘 뜨는 릴스, 우리 가게 버전</div>
+<p style="margin:0;font-size:14px;color:rgba(255,255,255,.7);line-height:1.6">주간 트렌드 랭킹에서 마음에 드는 형식을 고르고 원하는 장면만 적으세요. 컷 편집과 자막, 음악까지 들어간 릴스로 완성해 드려요.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:rgba(255,255,255,.6)"><span style="border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:5px 12px">주간 트렌드 랭킹</span><span style="border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:5px 12px">촬영 가이드</span><span style="border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:5px 12px">자동 편집</span></div>
+<div style="margin-top:auto;padding-top:10px"><a href="#ranking" style="display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:999px;padding:12px 20px;font-size:14px;font-weight:500;text-decoration:none">트렌드 랭킹 보기<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></div>
+</div>
+</div>
+</section>
+
+<!-- APP BAR STRIP -->
+<div style="position:relative;height:40px;background:rgba(0,0,0,.4);backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1)">
+<div style="max-width:1152px;margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.7)">
+<div style="display:flex;gap:18px;align-items:center"><b style="color:#fff">소성공인</b><span>홈</span><span>트렌드 랭킹</span><span class="md-only">릴스 만들기</span><span class="md-only">내 릴스</span><span class="md-only">내 가게</span></div>
+<span>[N]주차 랭킹 · 매주 갱신</span>
+</div>
+</div>
+
+<!-- 3 PRODUCT MOCKUP: 트렌드 랭킹 -->
+<section id="ranking" style="position:relative;max-width:1152px;margin:0 auto;padding:clamp(48px,7vw,96px) 24px">
+<div style="border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:rgba(14,16,20,.92)">
+<div style="height:40px;display:flex;align-items:center;padding:0 16px;border-bottom:1px solid rgba(255,255,255,.08);position:relative">
+<div style="display:flex;gap:8px" aria-hidden="true"><span style="width:12px;height:12px;border-radius:50%;background:#ff5f57"></span><span style="width:12px;height:12px;border-radius:50%;background:#febc2e"></span><span style="width:12px;height:12px;border-radius:50%;background:#28c840"></span></div>
+<span style="position:absolute;left:50%;transform:translateX(-50%);font-size:12px;color:rgba(255,255,255,.5)">소성공인 — 트렌드 랭킹</span>
+</div>
+<div class="app-body" style="display:grid;grid-template-columns:220px 1fr 1fr;height:560px">
+<!-- sidebar -->
+<div class="lg-only" style="border-right:1px solid rgba(255,255,255,.08);background:rgba(0,0,0,.3);padding:16px;display:flex;flex-direction:column;gap:4px;font-size:13px">
+<button type="button" style="margin-bottom:14px;border:0;border-radius:8px;background:#fff;color:#000;font-size:12px;font-weight:600;padding:10px 12px;font-family:inherit;text-align:left">+ 새 릴스 만들기</button>
+<div style="padding:8px 10px;color:rgba(255,255,255,.6)">홈</div>
+<div style="display:flex;justify-content:space-between;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.1)"><span>트렌드 랭킹</span><span style="color:rgba(255,255,255,.5)">NEW</span></div>
+<div style="padding:8px 10px;color:rgba(255,255,255,.6)">릴스 만들기</div>
+<div style="display:flex;justify-content:space-between;padding:8px 10px;color:rgba(255,255,255,.6)"><span>내 릴스</span><span>[N]</span></div>
+<div style="padding:8px 10px;color:rgba(255,255,255,.6)">내 가게</div>
+<div style="margin:18px 10px 8px;font-size:11px;letter-spacing:.12em;color:rgba(255,255,255,.4)">분야</div>
+<div data-slot="filter" data-filter="all" tabindex="0" role="button" style="display:flex;align-items:center;gap:8px;padding:6px 10px;color:rgba(255,255,255,.75)"><span style="width:8px;height:8px;border-radius:50%;background:#00d2ff"></span>전체</div>
+<div data-slot="filter" data-filter="패션" tabindex="0" role="button" style="display:flex;align-items:center;gap:8px;padding:6px 10px;color:rgba(255,255,255,.75)"><span style="width:8px;height:8px;border-radius:50%;background:#A4F4FD"></span>패션</div>
+<div data-slot="filter" data-filter="여행" tabindex="0" role="button" style="display:flex;align-items:center;gap:8px;padding:6px 10px;color:rgba(255,255,255,.75)"><span style="width:8px;height:8px;border-radius:50%;background:#f59e0b"></span>여행</div>
+<div data-slot="filter" data-filter="챌린지,밈" tabindex="0" role="button" style="display:flex;align-items:center;gap:8px;padding:6px 10px;color:rgba(255,255,255,.75)"><span style="width:8px;height:8px;border-radius:50%;background:#10b981"></span>챌린지 · 밈</div>
+<div data-slot="filter" data-filter="음식" tabindex="0" role="button" style="display:flex;align-items:center;gap:8px;padding:6px 10px;color:rgba(255,255,255,.75)"><span style="width:8px;height:8px;border-radius:50%;background:#e879f9"></span>음식 · 맛집</div>
+</div>
+<!-- ranking list -->
+<div style="border-right:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;min-width:0">
+<div style="padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px;color:rgba(255,255,255,.45);display:flex;justify-content:space-between"><span>이번 주 인기 형식</span><span>트렌드 점수순</span></div>
+<div data-slot="rows" style="flex:1;min-height:0;overflow-y:auto"><div data-slot="row" style="display:flex;gap:12px;align-items:center;padding:12px 16px;background:rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.06)"><b data-slot="rank" style="width:18px;font-size:15px">1</b><div data-slot="thumb" aria-hidden="true" style="width:36px;height:56px;border-radius:6px;background:linear-gradient(160deg,#0B2551,#00d2ff)"></div><div style="flex:1;min-width:0"><div data-slot="title" style="font-size:13px;font-weight:600">전·후 전환 + 비트 컷</div><div data-slot="meta" style="font-size:12px;color:rgba(255,255,255,.5);margin-top:3px">패션 · 릴스</div></div><span data-slot="score" style="font-size:13px;font-weight:600">[점수]</span></div>
+<div data-slot="row" style="display:flex;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.06)"><b data-slot="rank" style="width:18px;font-size:15px">2</b><div data-slot="thumb" aria-hidden="true" style="width:36px;height:56px;border-radius:6px;background:linear-gradient(160deg,#1f2937,#A4F4FD)"></div><div style="flex:1;min-width:0"><div data-slot="title" style="font-size:13px;font-weight:600">[형식 이름]</div><div data-slot="meta" style="font-size:12px;color:rgba(255,255,255,.5);margin-top:3px">여행 · 쇼츠</div></div><span data-slot="score" style="font-size:13px;font-weight:600">[점수]</span></div>
+<div data-slot="row" style="display:flex;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.06)"><b data-slot="rank" style="width:18px;font-size:15px">3</b><div data-slot="thumb" aria-hidden="true" style="width:36px;height:56px;border-radius:6px;background:linear-gradient(160deg,#3f2a0b,#f59e0b)"></div><div style="flex:1;min-width:0"><div data-slot="title" style="font-size:13px;font-weight:600">[형식 이름]</div><div data-slot="meta" style="font-size:12px;color:rgba(255,255,255,.5);margin-top:3px">챌린지 · 릴스</div></div><span data-slot="score" style="font-size:13px;font-weight:600">[점수]</span></div>
+<div data-slot="row" style="display:flex;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.06)"><b data-slot="rank" style="width:18px;font-size:15px">4</b><div data-slot="thumb" aria-hidden="true" style="width:36px;height:56px;border-radius:6px;background:linear-gradient(160deg,#052e1c,#10b981)"></div><div style="flex:1;min-width:0"><div data-slot="title" style="font-size:13px;font-weight:600">[형식 이름]</div><div data-slot="meta" style="font-size:12px;color:rgba(255,255,255,.5);margin-top:3px">음식 · 쇼츠</div></div><span data-slot="score" style="font-size:13px;font-weight:600">[점수]</span></div>
+<div data-slot="row" style="display:flex;gap:12px;align-items:center;padding:12px 16px"><b data-slot="rank" style="width:18px;font-size:15px">5</b><div data-slot="thumb" aria-hidden="true" style="width:36px;height:56px;border-radius:6px;background:linear-gradient(160deg,#2e0b33,#e879f9)"></div><div style="flex:1;min-width:0"><div data-slot="title" style="font-size:13px;font-weight:600">[형식 이름]</div><div data-slot="meta" style="font-size:12px;color:rgba(255,255,255,.5);margin-top:3px">밈 · 릴스</div></div><span data-slot="score" style="font-size:13px;font-weight:600">[점수]</span></div></div>
+</div>
+<!-- detail -->
+<div data-slot="panel" style="padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0;font-size:13px;line-height:1.6"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:16px">형식 분석</b><span data-slot="badge" style="font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.7)">1위 · 패션</span></div><div data-slot="basis-wrap" hidden><span data-slot="basis" style="font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.7)"></span></div>
+<div style="display:grid;grid-template-columns:72px 1fr;row-gap:8px;column-gap:12px">
+<span data-slot="hook-label" style="color:rgba(255,255,255,.45)">훅</span><span data-slot="hook">[첫 장면 설명]</span>
+<span data-slot="rhythm-label" style="color:rgba(255,255,255,.45)">컷 리듬</span><span data-slot="rhythm">비트에 맞춘 0.5초 컷</span>
+<span data-slot="transition-label" style="color:rgba(255,255,255,.45)">전환</span><span data-slot="transition">전 → 후 전환</span>
+<span data-slot="composition-label" style="color:rgba(255,255,255,.45)">구도</span><span data-slot="composition">[구도]</span>
+<span data-slot="caption-label" style="color:rgba(255,255,255,.45)">자막</span><span data-slot="caption">[자막 스타일]</span><span data-slot="sound-label" hidden style="color:rgba(255,255,255,.45)">소리</span><span data-slot="sound" hidden></span>
+</div>
+<div class="glass" data-slot="shop-box" style="border-radius:12px;padding:14px;background:rgba(0,210,255,.05)"><div style="font-size:12px;color:#A4F4FD;font-weight:600;margin-bottom:6px">우리 가게용으로 바꾸면</div><div data-slot="stores" role="group" aria-label="가게 선택" style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 8px"></div><div data-slot="shop-persona" hidden style="font-size:12px;color:rgba(255,255,255,.5);margin-bottom:6px"></div><div data-slot="shop-text" style="color:rgba(255,255,255,.88)">빈 그릇 → 비트에 맞춰 완성된 순대국밥으로 전환, 0.5초 컷 6개</div>
+</div>
+<span style="font-size:12px;color:rgba(255,255,255,.4)">원본 영상은 링크·썸네일·통계로만 보여드려요</span>
+<a data-slot="make" href="#rebuild" style="margin-top:auto;align-self:flex-start;background:#fff;color:#000;border-radius:999px;padding:11px 20px;font-size:13px;font-weight:600;text-decoration:none">이걸로 만들기 →</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 4 HOW: 4단계 -->
+<section id="how" style="position:relative;max-width:1152px;margin:0 auto;padding:clamp(40px,6vw,80px) 24px">
+<div style="display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.8)"><span style="width:6px;height:6px;border-radius:50%;background:#fff"></span>이용 방법</div>
+<h2 style="margin:18px 0 40px;font-size:clamp(28px,3.6vw,44px);font-weight:600;letter-spacing:-0.03em;line-height:1.15">고르고, 적으면, 끝.</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px">
+<div class="glass" style="border-radius:18px;padding:24px"><div style="font-size:13px;color:rgba(255,255,255,.45)">01</div><div style="font-size:18px;font-weight:600;margin-top:14px">가게 정보 연결</div><p style="margin:10px 0 0;font-size:14px;color:rgba(255,255,255,.6);line-height:1.6">메뉴, 가격, 사진, 강점, 영업시간, SNS 계정을 처음 한 번만 등록해요.</p></div>
+<div class="glass" style="border-radius:18px;padding:24px"><div style="font-size:13px;color:rgba(255,255,255,.45)">02</div><div style="font-size:18px;font-weight:600;margin-top:14px">영상 뽑기</div><p style="margin:10px 0 0;font-size:14px;color:rgba(255,255,255,.6);line-height:1.6">주간 트렌드 랭킹에서 마음에 드는 영상을 골라요. 분야는 상관없어요.</p></div>
+<div class="glass" style="border-radius:18px;padding:24px"><div style="font-size:13px;color:rgba(255,255,255,.45)">03</div><div style="font-size:18px;font-weight:600;margin-top:14px">원하는 장면 적기</div><p style="margin:10px 0 0;font-size:14px;color:rgba(255,255,255,.6);line-height:1.6">찍고 싶은 장면을 적으면 AI가 컷별 길이와 자막이 담긴 콘티를 만들어요.</p></div>
+<div class="glass" style="border-radius:18px;padding:24px"><div style="font-size:13px;color:rgba(255,255,255,.45)">04</div><div style="font-size:18px;font-weight:600;margin-top:14px">릴스 완성</div><p style="margin:10px 0 0;font-size:14px;color:rgba(255,255,255,.6);line-height:1.6">컷 편집, 세로 화면, 자막, 음악까지 자동으로. 수정 요청하고 내려받으면 돼요.</p></div>
+</div>
+</section>
+
+<!-- 5 PROMPT REBUILD -->
+<section id="rebuild" style="position:relative;max-width:1152px;margin:0 auto;padding:clamp(56px,8vw,112px) 24px;display:flex;flex-wrap:wrap;gap:clamp(40px,6vw,64px);align-items:flex-start">
+<div style="flex:1 1 420px;min-width:0">
+<div style="display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.8)"><span style="width:6px;height:6px;border-radius:50%;background:#fff"></span>프롬프트 재구축<span style="padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.5)">AI</span></div>
+<h2 style="margin:20px 0 0;font-size:clamp(30px,4.4vw,52px);font-weight:600;letter-spacing:-0.03em;line-height:1.12">패션 릴스가<br>국밥 릴스가 되는 방법.</h2>
+<p style="margin:24px 0 0;max-width:440px;color:rgba(255,255,255,.6);font-size:16px;line-height:1.6">유행은 음식 밖에서 먼저 뜨는 경우가 많아요. 다른 분야에서 뜬 형식을 분석해서 우리 가게 메뉴와 강점에 맞는 제작 프롬프트로 바꿔 드려요.</p>
+<div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:8px">
+<span style="font-size:12px;color:rgba(255,255,255,.7);padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)">훅</span>
+<span style="font-size:12px;color:rgba(255,255,255,.7);padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)">컷 리듬</span>
+<span style="font-size:12px;color:rgba(255,255,255,.7);padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)">전환</span>
+<span style="font-size:12px;color:rgba(255,255,255,.7);padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)">구도</span>
+<span style="font-size:12px;color:rgba(255,255,255,.7);padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)">자막 스타일</span>
+</div>
+</div>
+<div class="glass" style="flex:1 1 420px;min-width:0;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px">
+<div style="font-size:12px;color:rgba(255,255,255,.5)">예시 · 재구축 과정</div>
+<div class="glass" style="border-radius:12px;padding:16px"><div style="font-size:12px;color:rgba(255,255,255,.5)">트렌드 형식 · 패션 릴스</div><div style="font-size:15px;font-weight:600;margin-top:6px">전·후 전환 + 비트 컷 0.5초</div></div>
+<div class="glass" style="border-radius:12px;padding:16px"><div style="font-size:12px;color:rgba(255,255,255,.5)">내 가게 정보</div><div style="font-size:15px;font-weight:600;margin-top:6px">순대국밥 9,000원 · 20년 같은 육수 · 정겹게</div></div>
+<div class="glass" style="border-radius:12px;padding:16px;background:rgba(0,210,255,.05)"><div style="font-size:12px;color:#A4F4FD">우리 가게용 프롬프트</div><div style="font-size:15px;font-weight:600;margin-top:6px">빈 그릇 → 비트에 맞춰 완성된 국밥으로 전환, 0.5초 컷 6개</div></div>
+<div class="glass" style="border-radius:12px;padding:16px"><div style="font-size:12px;color:rgba(255,255,255,.5)">원하는 장면</div><div style="font-size:15px;font-weight:600;margin-top:6px">"[사장님이 적는 장면]"</div><div style="font-size:12px;color:rgba(255,255,255,.5);margin-top:8px">→ 콘티 확인 → AI 편집 → 미리보기 · 수정 → 내려받기</div></div>
+</div>
+</section>
+
+<!-- 6 사장님 고민 -->
+<section style="position:relative;max-width:1152px;margin:0 auto;padding:clamp(56px,8vw,112px) 24px;border-top:1px solid rgba(255,255,255,.1)">
+<blockquote style="margin:0 auto;max-width:760px;text-align:center;font-size:clamp(24px,3.2vw,38px);font-weight:600;letter-spacing:-0.02em;line-height:1.35">"인스타 스레드 블로그 유튜브<br>다 어려워요"</blockquote>
+<p style="margin:18px 0 0;text-align:center;font-size:13px;color:rgba(255,255,255,.45)">유튜브 자영업 마케팅 영상 댓글 중 · 팀 자체 분석(고민·질문 댓글 197건)</p>
+<div style="margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+<figure class="glass" style="margin:0;border-radius:18px;padding:26px"><div style="font-size:40px;font-weight:600;letter-spacing:-0.03em">41,659곳</div><p style="margin:10px 0 0;font-size:14px;color:rgba(255,255,255,.7);line-height:1.6">2025년, 5년 이상 영업한 음식점 폐업 수. 2007년 이후 최다.</p><figcaption style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:12px;color:rgba(255,255,255,.45)">국세청 국세통계포털 · 파이낸셜뉴스 2026.7.6</figcaption></figure>
+<figure class="glass" style="margin:0;border-radius:18px;padding:26px"><div style="font-size:40px;font-weight:600;letter-spacing:-0.03em">27.2%</div><p style="margin:10px 0 0;font-size:14px;color:rgba(255,255,255,.7);line-height:1.6">디지털·스마트 기술을 활용하는 소상공인 비율.</p><figcaption style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:12px;color:rgba(255,255,255,.45)">중소벤처기업부 · 2024년 기준 소상공인실태조사</figcaption></figure>
+<figure class="glass" style="margin:0;border-radius:18px;padding:26px"><div style="font-size:40px;font-weight:600;letter-spacing:-0.03em">21분</div><p style="margin:10px 0 0;font-size:14px;color:rgba(255,255,255,.7);line-height:1.6">숏폼 1회 평균 연속 시청 시간. 손님은 이미 숏폼에 있어요.</p><figcaption style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:12px;color:rgba(255,255,255,.45)">컨슈머인사이트 2025 상반기 · 지디넷코리아 2025.8.17</figcaption></figure>
+</div>
+</section>
+
+<!-- 7 수집 출처 -->
+<section style="position:relative;max-width:1152px;margin:0 auto;padding:clamp(32px,5vw,64px) 24px;text-align:center">
+<div style="font-size:12px;letter-spacing:.2em;color:rgba(255,255,255,.4)">매주 이곳에서 트렌드를 모아요</div>
+<div style="margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;font-size:14px;font-weight:600;color:rgba(255,255,255,.55)">
+<span>유튜브 쇼츠</span><span>인스타그램 릴스</span><span>팀 큐레이션</span><span>공공데이터포털 상가(상권)정보</span>
+</div>
+</section>
+
+<!-- 8 저작권 안심 (워터마크 섹션) -->
+<section style="position:relative;padding:40px 20px 80px;display:flex;flex-direction:column;align-items:center">
+<div aria-hidden="true" style="max-width:1100px;width:100%;text-align:center;font-size:clamp(48px,9.5vw,136px);font-weight:800;letter-spacing:-0.05em;line-height:1">
+<div style="color:rgba(255,255,255,.92)">상권 분석부터 릴스까지,</div>
+<div style="background:linear-gradient(to right,#091020,#0B2551 25%,#A4F4FD 65%,#00d2ff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent">우리 가게 버전으로.</div>
+</div>
+<div style="margin-top:-32px;width:100%;max-width:1100px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;position:relative">
+<div style="background:linear-gradient(135deg,rgba(0,0,0,.72),rgba(0,0,0,.45));backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);border-radius:40px;padding:40px 28px;min-height:260px;display:flex;flex-direction:column;gap:14px">
+<div style="font-size:15px;color:rgba(255,255,255,.6)">저작권 안심 01</div><div style="font-size:24px;font-weight:600">원본은 내려받지 않아요</div><p style="margin:0;font-size:14px;color:rgba(255,255,255,.6);line-height:1.6">트렌드 영상은 링크, 썸네일, 통계로만 보여드리고 원본을 저장하거나 다시 쓰지 않아요.</p>
+</div>
+<div style="background:linear-gradient(135deg,rgba(0,0,0,.72),rgba(0,0,0,.45));backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);border-radius:40px;padding:40px 28px;min-height:260px;display:flex;flex-direction:column;gap:14px">
+<div style="font-size:15px;color:rgba(255,255,255,.6)">저작권 안심 02</div><div style="font-size:24px;font-weight:600">형식만 가져와요</div><p style="margin:0;font-size:14px;color:rgba(255,255,255,.6);line-height:1.6">훅, 컷 리듬, 전환 같은 형식 정보만 분석하고, 영상은 사장님 가게 사진과 장면으로 새로 만들어요.</p>
+</div>
+<div style="background:linear-gradient(135deg,rgba(0,0,0,.86),rgba(0,0,0,.6));backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);border-radius:40px;padding:40px 28px;min-height:260px;display:flex;flex-direction:column;gap:14px">
+<div style="font-size:15px;color:rgba(255,255,255,.6)">저작권 안심 03</div><div style="font-size:24px;font-weight:600">음악은 무료 음원만</div><p style="margin:0;font-size:14px;color:rgba(255,255,255,.6);line-height:1.6">편집에 들어가는 음악은 저작권 걱정 없는 무료 음원만 사용해요.</p>
+</div>
+</div>
+</section>
+
+<!-- 9 FINAL CTA -->
+<section id="contact" style="position:relative;max-width:1152px;margin:0 auto;padding:clamp(56px,8vw,128px) 24px">
+<div class="glass" style="border-radius:28px;padding:clamp(56px,8vw,96px) 32px;text-align:center;background:radial-gradient(600px circle at 50% 0%,rgba(255,255,255,.06),transparent 70%)">
+<h2 style="margin:0;font-size:clamp(32px,5vw,64px);font-weight:600;letter-spacing:-0.03em;line-height:1.1">원하는 장면만 적으세요.<br>릴스는 저희가 만들게요.</h2>
+<p style="margin:24px auto 0;max-width:420px;color:rgba(255,255,255,.6);font-size:15px;line-height:1.6">촬영도 편집도 처음이어도 괜찮아요. 가게 정보 연결부터 시작해 보세요.</p>
+<div style="margin-top:32px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px">
+<a data-slot="apply" href="/#apply" style="background:#fff;color:#000;border-radius:999px;padding:14px 24px;font-size:15px;font-weight:600;text-decoration:none">무료로 시작</a>
+<a href="#contact" style="border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:999px;padding:14px 24px;font-size:15px;font-weight:500;text-decoration:none">도입 문의</a>
+</div>
+</div>
+<div style="margin-top:56px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:12px;color:rgba(255,255,255,.4)"><span>© 소성공인 · 팀 개치네쒜 × 오셜</span><span>공공데이터포털 이용허락범위 내 사용 · 개인정보처리방침</span></div>
+</section>
+
+</div>
+<style>
+[data-slot="row"][data-has-video="1"],[data-slot="filter"]{cursor:pointer}
+[data-slot="title"]{overflow-wrap:anywhere}
+/* 랭킹은 제목을 자르지 않고 10위까지 한 번에 보인다: 원본의 창 높이 고정(560px)을 풀고, 형식 분석 칸은 스크롤을 따라온다.
+   overflow:clip은 둥근 모서리를 지키면서 sticky를 막지 않는다. */
+#ranking .app-body{height:auto !important}
+div:has(>#ranking),#ranking>div{overflow:clip !important}
+#ranking [data-slot="panel"]{align-self:start;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto}
+@media (max-width:760px){#ranking [data-slot="panel"]{position:static;max-height:none}}
+[data-slot="row"]:focus-visible,[data-slot="filter"]:focus-visible,.ssg-modal button:focus-visible,.ssg-modal a:focus-visible{outline:2px solid #A4F4FD;outline-offset:-2px}
+.ssg-modal{position:fixed;inset:0;z-index:1000;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.72);font-family:Inter,'Noto Sans KR',system-ui,sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
+.ssg-modal:not([hidden]){display:flex}
+.ssg-dialog{width:min(100%,520px);max-height:94vh;overflow:auto;border-radius:18px;border:1px solid rgba(255,255,255,.1);background:rgba(14,16,20,.98);color:#fff;padding:18px 18px 20px;font-size:13px;line-height:1.6}
+.ssg-head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.ssg-title{margin:0;font-size:15px;font-weight:600;line-height:1.4;min-width:0;overflow-wrap:anywhere}
+.ssg-close{flex:none;width:32px;height:32px;border-radius:999px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:#fff;font-size:18px;line-height:1;cursor:pointer;font-family:inherit}
+.ssg-player{margin:14px auto 0;background:#000;border-radius:12px;overflow:hidden;aspect-ratio:9/16;height:min(60vh,540px);max-width:100%}
+.ssg-player.ssg-wide{aspect-ratio:16/9;height:auto;width:100%}
+.ssg-player iframe{display:block;width:100%;height:100%;border:0}
+.ssg-note{margin:14px 0 0;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:rgba(255,255,255,.7)}
+.ssg-make{display:block;margin-top:14px;text-align:center;background:#fff;color:#000;border-radius:999px;padding:11px 20px;font-size:13px;font-weight:600;text-decoration:none}
+.ssg-make[hidden],.ssg-link[hidden]{display:none}
+.ssg-link{display:inline-block;margin-top:12px;font-size:13px;font-weight:600;color:#A4F4FD}
+.ssg-sec{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)}
+.ssg-sec h3{margin:0 0 6px;font-size:12px;font-weight:600;color:#A4F4FD}
+.ssg-sec p{margin:0;color:rgba(255,255,255,.88)}
+.ssg-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.ssg-tbl th,.ssg-tbl td{padding:6px 8px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.06)}
+.ssg-tbl th{color:rgba(255,255,255,.45);font-weight:500;white-space:nowrap}
+</style>
+
+<div class="ssg-modal" data-slot="modal" hidden role="dialog" aria-modal="true" aria-labelledby="ssg-modal-title">
+<div class="ssg-dialog">
+<div class="ssg-head"><h2 class="ssg-title" id="ssg-modal-title" data-slot="modal-title"></h2><button type="button" class="ssg-close" data-slot="modal-close" aria-label="닫기">&times;</button></div>
+<div class="ssg-player" data-slot="modal-player"></div>
+<div class="ssg-note" data-slot="modal-note" hidden></div>
+<a class="ssg-make" data-slot="modal-make" hidden>이걸로 만들기 →</a>
+<a class="ssg-link" data-slot="modal-link" target="_blank" rel="noopener noreferrer">원본에서 보기</a>
+<div class="ssg-sec" data-slot="modal-why-wrap" hidden><h3>인기 이유</h3><p data-slot="modal-why"></p></div>
+<div class="ssg-sec" data-slot="modal-scenes-wrap" hidden><h3>장면별 분석</h3><div style="overflow-x:auto" data-slot="modal-scenes"></div></div>
+</div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var EMBED_HOSTS = { 'www.youtube-nocookie.com': 1, 'www.tiktok.com': 1, 'www.instagram.com': 1 };
+  var LINK_DOMAINS = ['youtube.com', 'youtu.be', 'tiktok.com', 'instagram.com'];
+  var SEL_BG = 'rgba(255,255,255,.05)', ROW_BORDER = '1px solid rgba(255,255,255,.06)', FILTER_ON = 'rgba(255,255,255,.1)';
+  var root = document.getElementById('ranking');
+  if (!root) return;
+  var box = root.querySelector('[data-slot="rows"]');
+  if (!box) return;
+  function q(sel, ctx) { return (ctx || root).querySelector(sel); }
+  function qa(sel, ctx) { return [].slice.call((ctx || root).querySelectorAll(sel)); }
+  function slot(row, name) { return row.querySelector('[data-slot="' + name + '"]'); }
+
+  var baseRows = qa('[data-slot="row"]', box), n = baseRows.length;
+  baseRows.forEach(function (r) {
+    r._orig = { rank: slot(r, 'rank').textContent, title: slot(r, 'title').textContent, meta: slot(r, 'meta').textContent };
+  });
+  var pool = baseRows.slice(), items = [], persona = '', filter = 'all', selectedId = null, lastFocus = null, openId = null;
+  var store = new URLSearchParams(location.search).get('store');
+  if (!store) { try { store = localStorage.getItem('ssg-store'); } catch (e) {} }
+  store = store || 'gukbap';
+  function guideHref(it) { return '/guide/' + encodeURIComponent(it.id) + '?store=' + encodeURIComponent(store); }
+
+  function httpsUrl(u) { try { var p = new URL(u); return p.protocol === 'https:' ? p : null; } catch (e) { return null; } }
+  function domainOk(host, list) { return list.some(function (d) { return host === d || host.slice(-d.length - 1) === '.' + d; }); }
+
+  /* ---------- 목록 ---------- */
+  function visible() {
+    if (filter === 'all') return items;
+    var set = filter.split(',');
+    return items.filter(function (it) { return set.indexOf(it.field) >= 0; });
+  }
+  function clearThumb(th) { qa('img', th).forEach(function (im) { im.parentNode.removeChild(im); }); }
+  function setThumb(th, url) {
+    if (!httpsUrl(url)) return;               // 주소가 없거나 https가 아니면 그라데이션 칸 그대로
+    var im = new Image();
+    im.alt = ''; im.decoding = 'async'; im.loading = 'lazy'; im.referrerPolicy = 'no-referrer';
+    im.style.cssText = 'display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit';
+    im.onerror = function () { if (im.parentNode) im.parentNode.removeChild(im); };   // 만료·깨짐 -> 그라데이션 칸
+    th.appendChild(im);
+    im.src = url;
+  }
+  function metaText(it) { return (it.field ? it.field + ' · ' : '') + it.platform_label; }
+  /* 화면에서만 해시태그를 뺀다(#1처럼 숫자뿐인 것은 둔다). 태그만 있는 제목은 그대로. */
+  function cleanTitle(t) { return String(t || '').replace(/#(?!\d+(?:\s|$))[^\s#]+/g, '').replace(/\s+/g, ' ').trim() || t; }
+  /* 전체에서는 전체 순위, 분야를 고르면 그 분야 안에서 1위부터 */
+  function shownRank(it) {
+    if (filter === 'all') return it.rank;
+    var i = visible().indexOf(it);
+    return i >= 0 ? i + 1 : it.rank;
+  }
+
+  function render() {
+    var vis = visible();
+    var count = filter === 'all' ? Math.max(vis.length, n) : vis.length;
+    while (pool.length < count) {
+      var src = baseRows[pool.length % n], c = src.cloneNode(true);
+      box.appendChild(c); pool.push(c);
+    }
+    pool.forEach(function (row, j) {
+      if (j >= count) { row.style.display = 'none'; row._item = null; return; }
+      var it = vis[j], o = baseRows[j % n]._orig, th = slot(row, 'thumb');
+      row.style.display = 'flex';
+      row.style.borderBottom = j < count - 1 ? ROW_BORDER : 'none';
+      clearThumb(th);
+      row._item = it || null;
+      if (it) {
+        var rank = shownRank(it);
+        slot(row, 'rank').textContent = rank != null ? String(rank) : '';
+        slot(row, 'title').textContent = cleanTitle(it.title);
+        slot(row, 'meta').textContent = metaText(it);
+        setThumb(th, it.thumbnail_url);
+        row.setAttribute('data-has-video', '1');
+        row.setAttribute('tabindex', '0');
+        row.setAttribute('role', 'button');
+        row.setAttribute('aria-label', cleanTitle(it.title));
+        row.setAttribute('title', cleanTitle(it.title));
+      } else {
+        slot(row, 'rank').textContent = o.rank;
+        slot(row, 'title').textContent = o.title;
+        slot(row, 'meta').textContent = o.meta;
+        ['data-has-video', 'tabindex', 'role', 'aria-label', 'title'].forEach(function (a) { row.removeAttribute(a); });
+      }
+      row.style.background = it && it.id === selectedId ? SEL_BG : 'none';
+    });
+  }
+
+  /* ---------- 형식 분석 패널 ---------- */
+  var LINES = [['hook', 'hook'], ['rhythm', 'cut_rhythm'], ['transition', 'transition'],
+               ['composition', 'composition'], ['caption', 'caption'], ['sound', 'sound']];
+  function showPanel(it) {
+    var a = it.analysis;
+    q('[data-slot="make"]').setAttribute('href', it.has_guide ? guideHref(it) : '#rebuild');
+    var rank = shownRank(it);
+    q('[data-slot="badge"]').textContent = (rank != null ? rank + '위' : '') + (it.field ? (rank != null ? ' · ' : '') + it.field : '');
+    LINES.forEach(function (p) {
+      var v = a && a[p[1]], val = q('[data-slot="' + p[0] + '"]'), lab = q('[data-slot="' + p[0] + '-label"]');
+      if (v) { val.textContent = v; val.hidden = false; lab.hidden = false; }
+      else { val.textContent = ''; val.hidden = true; lab.hidden = true; }   // 근거 없는 줄은 숨긴다
+    });
+    var bw = q('[data-slot="basis-wrap"]');
+    if (a && a.basis) { q('[data-slot="basis"]').textContent = 'AI 분석 · ' + a.basis; bw.hidden = false; }
+    else bw.hidden = true;
+    // '우리 가게용으로 바꾸면': shop_version이 있는 영상에서만 보이고, 값으로 문장을 바꾼다(없으면 샘플 문구라 숨김).
+    var sv = a && a.shop_version, sbox = q('[data-slot="shop-box"]'), sp = q('[data-slot="shop-persona"]');
+    if (sv) {
+      q('[data-slot="shop-text"]').textContent = sv;
+      if (persona) { sp.textContent = persona + ' 기준'; sp.hidden = false; } else { sp.hidden = true; }
+      sbox.hidden = false;
+    } else {
+      sbox.hidden = true;
+    }
+  }
+  function select(it) {
+    selectedId = it.id;
+    pool.forEach(function (r) { r.style.background = r._item && r._item.id === selectedId ? SEL_BG : 'none'; });
+    showPanel(it);
+  }
+
+  /* ---------- 분야 걸러 보기 ---------- */
+  function markFilters() {
+    qa('[data-slot="filter"]').forEach(function (f) {
+      var on = f.getAttribute('data-filter') === filter;
+      f.style.background = on ? FILTER_ON : '';
+      f.style.borderRadius = on ? '8px' : '';
+      f.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function setFilter(v) {
+    filter = v; markFilters(); render();
+    var vis = visible();
+    /* 고른 영상이 남아 있어도 순위 표시가 바뀌므로 패널을 다시 그린다 */
+    if (vis.length) select(vis.filter(function (it) { return it.id === selectedId; })[0] || vis[0]);
+  }
+  qa('[data-slot="filter"]').forEach(function (f) {
+    f.addEventListener('click', function () { setFilter(f.getAttribute('data-filter')); });
+    f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setFilter(f.getAttribute('data-filter')); } });
+  });
+
+  /* ---------- 재생 모달 ---------- */
+  var modal = document.querySelector('[data-slot="modal"]');
+  function m(name) { return modal.querySelector('[data-slot="' + name + '"]'); }
+  var currentFrame = null;
+  var BLOCKED = '이 영상은 임베드가 막혀 있어 여기서 재생할 수 없어요. 원본에서 보기를 눌러 주세요.';
+  function showBlocked() {
+    stopPlayer();
+    m('modal-player').hidden = true;
+    var note = m('modal-note'); note.textContent = BLOCKED; note.hidden = false;
+  }
+  window.addEventListener('message', function (e) {
+    if (e.origin !== 'https://www.youtube-nocookie.com' || !currentFrame || e.source !== currentFrame.contentWindow) return;
+    var d; try { d = JSON.parse(e.data); } catch (x) { return; }
+    if (d && d.event === 'onError') showBlocked();      // 100·101·150 등: 재생할 수 없는 영상
+  });
+  function stopPlayer() {
+    currentFrame = null;
+    var player = m('modal-player');
+    qa('iframe', player).forEach(function (f) { f.src = 'about:blank'; f.parentNode.removeChild(f); });   // 재생 중지
+  }
+  function openModal(it) {
+    lastFocus = document.activeElement; openId = it.id;
+    m('modal-title').textContent = cleanTitle(it.title);
+    var make = m('modal-make');
+    if (it.has_guide) { make.href = guideHref(it); make.hidden = false; }
+    else { make.removeAttribute('href'); make.hidden = true; }
+    var player = m('modal-player'), note = m('modal-note'), link = m('modal-link');
+    stopPlayer();
+    player.className = 'ssg-player' + (it.kind === 'video' && it.platform === 'youtube' ? ' ssg-wide' : '');
+    var emb = httpsUrl(it.embed_url), src = httpsUrl(it.source_url);
+    if (src && domainOk(src.hostname, LINK_DOMAINS)) { link.href = src.href; link.hidden = false; } else { link.removeAttribute('href'); link.hidden = true; }
+    if (it.embeddable && emb && EMBED_HOSTS[emb.hostname]) {
+      var f = document.createElement('iframe');
+      f.title = cleanTitle(it.title);
+      f.setAttribute('allow', 'autoplay; encrypted-media; fullscreen');
+      f.setAttribute('allowfullscreen', '');
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      player.hidden = false; note.hidden = true;
+      player.appendChild(f);
+      currentFrame = f;
+      var u = new URL(emb.href);
+      if (u.hostname === 'www.youtube-nocookie.com') {      // 임베드가 막힌 영상을 알아내기 위한 메시지 연결
+        u.searchParams.set('enablejsapi', '1'); u.searchParams.set('origin', location.origin);
+        f.addEventListener('load', function () {
+          try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), 'https://www.youtube-nocookie.com'); } catch (e) {}
+        });
+      }
+      f.src = u.href;
+    } else {
+      player.hidden = true; note.hidden = false;
+      note.textContent = BLOCKED;
+    }
+    m('modal-why-wrap').hidden = true; m('modal-scenes-wrap').hidden = true;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    m('modal-close').focus();
+    fetch('/api/trends/' + encodeURIComponent(it.id), { headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && openId === it.id) fillDetail(d); })
+      .catch(function () {});
+  }
+  function fillDetail(d) {
+    var a = d.analysis;
+    if (!a) return;
+    if (a.why_popular) { m('modal-why').textContent = a.why_popular; m('modal-why-wrap').hidden = false; }
+    var sc = a.scenes || [];
+    if (!sc.length) return;
+    var hasSound = sc.some(function (s) { return s.sound; });
+    var cols = [['화면', 'ref'], ['장면 설명', 'description'], ['자막', 'caption']];
+    if (hasSound) cols.push(['소리', 'sound']);
+    var tbl = document.createElement('table'); tbl.className = 'ssg-tbl';
+    var tr = document.createElement('tr');
+    cols.forEach(function (c) { var th = document.createElement('th'); th.textContent = c[0]; tr.appendChild(th); });
+    var thead = document.createElement('thead'); thead.appendChild(tr); tbl.appendChild(thead);
+    var tb = document.createElement('tbody');
+    sc.forEach(function (s) {
+      var row = document.createElement('tr');
+      cols.forEach(function (c) {
+        var td = document.createElement('td'), v;
+        if (c[1] === 'caption') v = [s.caption_position, s.caption_style].filter(Boolean).join(' / ');
+        else v = s[c[1]];
+        td.textContent = v || '';
+        row.appendChild(td);
+      });
+      tb.appendChild(row);
+    });
+    tbl.appendChild(tb);
+    var wrap = m('modal-scenes');
+    while (wrap.firstChild) wrap.removeChild(wrap.firstChild);
+    wrap.appendChild(tbl);
+    m('modal-scenes-wrap').hidden = false;
+  }
+  function closeModal() {
+    if (modal.hidden) return;
+    stopPlayer(); modal.hidden = true; openId = null;
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  m('modal-close').addEventListener('click', closeModal);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function (e) {
+    if (modal.hidden) return;
+    if (e.key === 'Escape') { closeModal(); return; }
+    if (e.key === 'Tab') {
+      var f = [m('modal-close'), m('modal-make'), m('modal-link')].filter(function (x) { return x && !x.hidden; });
+      var i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+
+  /* ---------- 행 클릭: 선택 + 재생 ---------- */
+  function rowItem(e) { var r = e.target.closest ? e.target.closest('[data-slot="row"]') : null; return r && r._item; }
+  box.addEventListener('click', function (e) { var it = rowItem(e); if (it) { select(it); openModal(it); } });
+  box.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var it = rowItem(e); if (it) { e.preventDefault(); select(it); openModal(it); }
+  });
+
+  /* ---------- 불러오기와 가게 선택 ---------- */
+  function drawStores(list) {
+    var box = q('[data-slot="stores"]');
+    if (!box) return;
+    while (box.firstChild) box.removeChild(box.firstChild);
+    list.forEach(function (s) {
+      var b = document.createElement('button'), on = s.id === store;
+      b.type = 'button'; b.textContent = s.name; b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.style.cssText = 'font:600 12px inherit;font-family:inherit;border-radius:999px;padding:5px 12px;cursor:pointer;border:1px solid ' +
+        (on ? '#fff;background:#fff;color:#000' : 'rgba(255,255,255,.25);background:transparent;color:#fff');
+      b.addEventListener('click', function () {
+        if (s.id === store) return;
+        store = s.id;
+        try { localStorage.setItem('ssg-store', store); } catch (e) {}
+        load();
+      });
+      box.appendChild(b);
+    });
+  }
+  function load() {
+    fetch('/api/trends?store=' + encodeURIComponent(store), { headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.items || !d.items.length) return;   // 영상이 없으면 자리 표시 그대로
+        items = d.items; persona = typeof d.shop_persona === 'string' ? d.shop_persona : '';
+        store = d.store || store;
+        drawStores(d.stores || []);
+        markFilters(); render();
+        var keep = visible().filter(function (it) { return it.id === selectedId; })[0];
+        select(keep || visible()[0]);
+      })
+      .catch(function () {});
+  }
+  load();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+{
+  "name": "상권분석보고서 자동 생성 (Supabase → 보고서 표)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 상권분석보고서 자동 생성\nSupabase에 있는 점포 경쟁·입지·인구·유동인구·사업체·폐업·(있으면) SNS 표를 읽어 **행정동 × 업종(14개) 보고서**를 만들고 `analysis_reports` 표에 저장합니다. 본문은 규칙으로 만들고, 끝의 'AI 해설'만 OpenAI가 통계를 보고 씁니다(통계에 없는 숫자가 있으면 그 해설은 버림).\n\n**처음 한 번 할 일**\n1. SQL Editor에서 `20261209_a_create_report_and_sns_tables.sql` 실행\n2. 인증 정보 2개: `Supabase secret 키`(Header Auth, 이름 `apikey`), `OpenAI 키`(Header Auth, 이름 `Authorization`, 값 `Bearer 키`)\n3. '읽을 목록 만들기'의 `base` 주소를 내 프로젝트 주소로 바꾸기\n4. 'AI 해설 요청 만들기'의 MODEL 을 쓸 수 있는 모델로 바꾸고, 처음엔 MAX_REPORTS 를 5로 줄여 시험\n5. '수동 시험'으로 실행 → 확인 후 활성화. AI 없이 쓰려면 'OpenAI에 해설 요청' 노드를 끄면 됩니다",
+        "height": 340,
+        "width": 560
+      },
+      "id": "d83478cb-f54f-5d03-a7f5-4f4be15ba25a",
+      "name": "설명",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -120,
+        -300
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "f12488ab-49fa-5f52-9a4b-40ebc93b4cac",
+      "name": "수동 시험",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "months",
+              "monthsInterval": 1,
+              "triggerAtDayOfMonth": 6,
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "id": "6dcddaee-e167-5856-8752-7a0c87ef8285",
+      "name": "매달 실행",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// 읽을 표와 쪽(1,000행씩)을 목록으로 만든다. 프로젝트 주소는 여기 한 곳에서만 고친다.\nconst base = 'https://여기에_프로젝트참조.supabase.co';\nconst T = [\n  ['data_meta', 'select=*', 1],\n  ['metric_comp_summary', 'select=*&order=scope_type,scope_code,sub_code', 2],\n  ['metric_lq', 'select=*&order=sigungu_code,sub_code', 1],\n  ['metric_diversity', 'select=*&order=adong_code', 1],\n  ['dong_population', 'select=*&order=adong_code', 1],\n  ['dong_population_age', 'select=*&order=adong_code,base_month', 1],\n  ['dong_floating_population', 'select=*&order=adong_code,base_month', 1],\n  ['dong_business_stats', 'select=adong_code,year,industry,establishments,workers,flag,note&order=adong_code,year,industry', 9],\n  ['gu_closure_stats', 'select=*&order=sigungu_code,year', 1],\n  ['sns_keyword_stats', 'select=*&topic_type=eq.industry&order=topic_key,source,period_end', 1],   // 아직 없거나 비어 있어도 괜찮다(SNS 문단만 빠진다)\n];\nconst out = [];\nfor (const [table, query, pages] of T) for (let p = 0; p < pages; p++) {\n  out.push({ json: { base, table, offset: p * 1000, url: `${base}/rest/v1/${table}?${query}&limit=1000&offset=${p * 1000}` } });\n}\nreturn out;"
+      },
+      "id": "79fe11f6-b9d0-56b0-834f-d81f108a6edc",
+      "name": "읽을 목록 만들기",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        90
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 60000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "34fd0ef8-330a-5696-9579-700b386b035d",
+      "name": "Supabase에서 읽기",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        520,
+        90
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "ssg-supabase-secret",
+          "name": "Supabase secret 키"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// 받은 표를 합쳐 동 × 업종 보고서를 만든다. 문장은 규칙으로 만든다(AI가 쓰지 않는다).\nconst SUBS = [{\"code\": \"G20405\", \"name\": \"편의점\", \"large\": \"소매\", \"words\": [\"편의점\"]}, {\"code\": \"I20101\", \"name\": \"백반/한정식\", \"large\": \"음식\", \"words\": [\"백반\", \"한정식\", \"한식당\"]}, {\"code\": \"I20107\", \"name\": \"돼지고기 구이/찜\", \"large\": \"음식\", \"words\": [\"삼겹살\", \"돼지갈비\", \"고기집\"]}, {\"code\": \"I21001\", \"name\": \"빵/도넛\", \"large\": \"음식\", \"words\": [\"빵집\", \"베이커리\", \"도넛\"]}, {\"code\": \"I21006\", \"name\": \"치킨\", \"large\": \"음식\", \"words\": [\"치킨\"]}, {\"code\": \"I21007\", \"name\": \"김밥/만두/분식\", \"large\": \"음식\", \"words\": [\"분식\", \"김밥\", \"떡볶이\"]}, {\"code\": \"I21104\", \"name\": \"요리 주점\", \"large\": \"음식\", \"words\": [\"이자카야\", \"요리주점\", \"술집\"]}, {\"code\": \"I21201\", \"name\": \"카페\", \"large\": \"음식\", \"words\": [\"카페\"]}, {\"code\": \"P10501\", \"name\": \"입시·교과학원\", \"large\": \"교육\", \"words\": [\"입시학원\", \"수학학원\", \"영어학원\"]}, {\"code\": \"P10603\", \"name\": \"요가/필라테스 학원\", \"large\": \"교육\", \"words\": [\"요가\", \"필라테스\"]}, {\"code\": \"R10307\", \"name\": \"헬스장\", \"large\": \"예술·스포츠\", \"words\": [\"헬스장\", \"헬스클럽\"]}, {\"code\": \"S20701\", \"name\": \"미용실\", \"large\": \"수리·개인\", \"words\": [\"미용실\", \"헤어샵\"]}, {\"code\": \"S20702\", \"name\": \"피부 관리실\", \"large\": \"수리·개인\", \"words\": [\"피부관리\", \"에스테틱\"]}, {\"code\": \"S20703\", \"name\": \"네일숍\", \"large\": \"수리·개인\", \"words\": [\"네일\"]}];\nconst SUB = Object.fromEntries(SUBS.map((s) => [s.code, s]));\nconst GU = { '12210': '동구', '12240': '서구', '12270': '남구', '12300': '북구', '12330': '광산구' };\nconst INDUSTRY_OF = { '소매': '도매 및 소매업', '음식': '숙박 및 음식점업', '교육': '교육 서비스업',\n  '예술·스포츠': '예술, 스포츠 및 여가관련 서비스업', '수리·개인': '협회 및 단체, 수리 및 기타개인서비스업' };\n\n// ── 표 모으기 ──\nconst plan = $('읽을 목록 만들기').all();\nconst res = $input.all();\nconst T = {};\nres.forEach((it, i) => {\n  const table = plan[i].json.table;\n  const status = it.json.statusCode;\n  const body = it.json.body;\n  if (status !== 200 || !Array.isArray(body)) {\n    if (table === 'sns_keyword_stats') return;           // 선택 표: 없어도 진행\n    throw new Error(`${table} 읽기 실패(HTTP ${status}). 인증 정보와 주소를 확인하세요. ${JSON.stringify(body).slice(0, 200)}`);\n  }\n  (T[table] = T[table] || []).push(...body);\n});\nfor (const need of ['data_meta', 'metric_comp_summary', 'metric_lq', 'metric_diversity', 'dong_population', 'dong_population_age',\n  'dong_floating_population', 'dong_business_stats', 'gu_closure_stats']) {\n  if (!T[need] || !T[need].length) throw new Error(`${need} 에 읽은 행이 없습니다.`);\n}\nconst meta = Object.fromEntries(T.data_meta.map((r) => [r.key, r.value]));\nconst baseMonth = meta.base_month;\nif (!/^\\d{4}-\\d{2}$/.test(baseMonth || '')) throw new Error('data_meta 의 base_month 를 읽지 못했습니다.');\n\nconst num = (v) => (v == null ? null : Number(v));\nconst f0 = (v) => (v == null ? '–' : Math.round(Number(v)).toLocaleString('ko-KR'));\nconst f1 = (v) => (v == null ? '–' : (Math.round(Number(v) * 10) / 10).toLocaleString('ko-KR'));\nconst pct = (a, b) => (b ? (100 * a) / b : null);\nconst sgn = (v) => (v == null ? '–' : (v > 0 ? '+' : '') + f1(v) + '%');\n\nconst cs = {};\nfor (const r of T.metric_comp_summary) cs[`${r.scope_type}|${r.scope_code}|${r.sub_code}`] = r;\nconst lq = {};\nfor (const r of T.metric_lq) lq[`${r.sigungu_code}|${r.sub_code}`] = r.lq;\nconst div = Object.fromEntries(T.metric_diversity.map((r) => [r.adong_code, r]));\nconst pop = Object.fromEntries(T.dong_population.map((r) => [r.adong_code, r]));\nconst latest = (rows) => {                                  // 동마다 가장 최근 월 행\n  const m = {};\n  for (const r of rows) if (!m[r.adong_code] || r.base_month > m[r.adong_code].base_month) m[r.adong_code] = r;\n  return m;\n};\nconst age = latest(T.dong_population_age);\nconst flo = latest(T.dong_floating_population);\nconst biz = {};                                              // 동 → 산업 → 연도 → 행\nfor (const r of T.dong_business_stats) ((biz[r.adong_code] = biz[r.adong_code] || {})[r.industry] = (biz[r.adong_code][r.industry] || {}))[r.year] = r;\nconst closure = {};\nfor (const r of T.gu_closure_stats) (closure[r.sigungu_code] = closure[r.sigungu_code] || {})[r.year] = r;\nconst sns = {};                                              // 업종 → 출처 → 월 → 행\nfor (const r of (T.sns_keyword_stats || [])) (((sns[r.topic_key] = sns[r.topic_key] || {})[r.source] = sns[r.topic_key][r.source] || {})[r.period_end] = r);\n\nconst gradeText = {\n  '낮음': '경쟁이 약한 편입니다. 같은 업종 가게가 가까이에 적게 모여 있어 손님을 나눌 일이 비교적 적습니다.',\n  '보통': '경쟁이 중간 정도입니다. 같은 업종 가게가 어느 정도 있어 차별점(메뉴·서비스·홍보)이 필요합니다.',\n  '높음': '경쟁이 센 편입니다. 가까운 곳에 같은 업종 가게가 많아 손님을 나누게 됩니다. 뚜렷한 차별점이 없으면 어렵습니다.',\n};\nconst sourceName = { naver_blog: '네이버 블로그', insta: '인스타그램' };\nconst roundDeep = (v) => (typeof v === 'number' ? Math.round(v * 100) / 100\n  : Array.isArray(v) ? v.map(roundDeep)\n  : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, roundDeep(x)])) : v);\n\nconst reports = [];\nconst generatedAt = new Date().toISOString().replace('T', ' ').slice(0, 19);\nfor (const d of T.metric_comp_summary.filter((r) => r.scope_type === 'dong')) {\n  const code = d.scope_code, sub = SUB[d.sub_code];\n  if (!sub) throw new Error(`업종 코드 ${d.sub_code} 의 이름이 이 워크플로에 없습니다(SUBS를 고치세요).`);\n  const p = pop[code];\n  if (!p) throw new Error(`dong_population 에 ${code} 가 없습니다.`);\n  const gu = p.sigungu_code, guName = GU[gu] || gu, name = p.adong_name;\n  const city = cs[`city|GJ|${d.sub_code}`], guRow = cs[`gu|${gu}|${d.sub_code}`];\n  const L = lq[`${gu}|${d.sub_code}`] ?? null;\n  const dv = div[code], a = age[code], fl = flo[code];\n  const M = { 기준월: baseMonth, 동: { 코드: code, 이름: name, 구: guName }, 업종: { 코드: d.sub_code, 이름: sub.name, 대분류: sub.large } };\n\n  // 경쟁\n  M.경쟁 = { 점포수: d.n_stores, 주변점포_중앙값: d.median, 주변점포_평균: num(d.mean), 상위90값: d.p90, '5곳이상비중': d.share_ge5,\n    주변점포없는비중: d.share_zero, 백분위: d.percentile, 등급: d.grade,\n    광주중앙값: city ? city.median : null, 구중앙값: guRow ? guRow.median : null, 구점포수: guRow ? guRow.n_stores : null };\n  let S = '';\n  S += `# ${name} ${sub.name} 상권분석 (${guName})\\n\\n기준: 상가 자료 ${baseMonth}. 이 보고서는 DB의 통계로 자동 작성했습니다.\\n\\n`;\n  S += `## 1. 한눈에 보기\\n`;\n  const sum = [];\n  sum.push(`${name}(${guName})의 ${sub.name} 가게는 ${f0(d.n_stores)}곳이고, 경쟁 강도는 **${d.grade}**(광주 전체 기준 백분위 ${f1(d.percentile)})입니다.`);\n  S += `- ${sum[0]}\\n`;\n  S += `- 한 가게에서 300m 안에 있는 같은 업종 가게는 중앙값 ${f1(d.median)}곳, 가장 몰린 상위 10%는 ${f1(d.p90)}곳 이상입니다.\\n\\n`;\n  S += `## 2. 경쟁 상황\\n`;\n  S += `| 구분 | 점포 수 | 300m 안 같은 업종(중앙값) | 5곳 이상 몰린 가게 | 근처에 같은 업종이 없는 가게 |\\n|---|---|---|---|---|\\n`;\n  S += `| ${name} | ${f0(d.n_stores)} | ${f1(d.median)} | ${f1(100 * d.share_ge5)}% | ${f1(100 * d.share_zero)}% |\\n`;\n  if (guRow) S += `| ${guName} 전체 | ${f0(guRow.n_stores)} | ${f1(guRow.median)} | ${f1(100 * guRow.share_ge5)}% | ${f1(100 * guRow.share_zero)}% |\\n`;\n  if (city) S += `| 광주 전체 | ${f0(city.n_stores)} | ${f1(city.median)} | ${f1(100 * city.share_ge5)}% | ${f1(100 * city.share_zero)}% |\\n`;\n  S += `\\n${gradeText[d.grade] || ''}\\n\\n`;\n  S += `(등급은 이 동의 주변 점포 수 중앙값이 광주 전체 점포의 분포에서 어디쯤인지로 정했습니다: 백분위 33 미만 낮음, 67 이상 높음.)\\n\\n`;\n  if (d.n_stores < 5) S += `> 주의: ${name}의 ${sub.name} 점포가 ${d.n_stores}곳뿐이라 통계가 흔들릴 수 있습니다.\\n\\n`;\n\n  // 입지\n  S += `## 3. 입지와 업종 구성\\n`;\n  if (L != null) {\n    const t = L >= 1.2 ? '다른 구보다 이 업종이 몰려 있는 구입니다(경쟁도 함께 높을 수 있음).' : L <= 0.8 ? '광주 평균보다 이 업종이 적은 구입니다(수요가 적을 수도, 빈 시장일 수도 있음).' : '광주 평균과 비슷한 수준입니다.';\n    S += `- ${guName}의 ${sub.name} 입지계수는 **${f1(L)}** (1보다 크면 광주 평균보다 몰려 있음). ${t}\\n`;\n    M.입지 = { 구입지계수: L };\n  }\n  if (dv) {\n    const rk = dv.rank_city != null ? `광주 ${dv.rank_city}위(점포 300곳 이상인 동 기준)` : '점포가 300곳 미만이라 순위 대상이 아닙니다';\n    S += `- ${name}에는 업종이 ${f0(dv.n_mid)}종 있고 점포는 모두 ${f0(dv.n_stores)}곳입니다. 업종 다양성 지수 ${f1(dv.entropy)}, ${rk}.\\n`;\n    M.다양성 = { 지수: num(dv.entropy), 순위: dv.rank_city, 업종수: dv.n_mid, 전체점포수: dv.n_stores };\n  }\n  S += `\\n`;\n\n  // 사람\n  S += `## 4. 동네 사람들\\n`;\n  S += `- 주민등록 인구 ${f0(p.population)}명, ${f0(p.households)}세대 (${p.base_month}).\\n`;\n  M.주민 = { 인구: p.population, 세대: p.households, 기준월: p.base_month };\n  if (a && a.total) {\n    const young = a.age_20_29 + a.age_30_39, old = a.age_60_69 + a.age_70_79 + a.age_80_89 + a.age_90_up;\n    const groups = [['10대 미만', a.age_00_09], ['10대', a.age_10_19], ['20대', a.age_20_29], ['30대', a.age_30_39], ['40대', a.age_40_49], ['50대', a.age_50_59], ['60대 이상', old]];\n    const top = groups.slice().sort((x, y) => y[1] - x[1])[0];\n    S += `- 연령: 20~30대 ${f1(pct(young, a.total))}%, 60대 이상 ${f1(pct(old, a.total))}%. 가장 많은 연령대는 ${top[0]}(${f1(pct(top[1], a.total))}%).\\n`;\n    M.주민연령 = { '20_30대비중': pct(young, a.total), '60대이상비중': pct(old, a.total), 최다연령대: top[0], 기준월: a.base_month };\n  }\n  if (fl && fl.floating_total) {\n    const g = [['10대', fl.age_10s], ['20대', fl.age_20s], ['30대', fl.age_30s], ['40대', fl.age_40s], ['50대', fl.age_50s], ['60대 이상', fl.age_60_up]];\n    const top = g.slice().sort((x, y) => y[1] - x[1])[0];\n    const ratio = p.population ? fl.floating_total / p.population : null;\n    S += `- 유동인구(${fl.base_month}, 소상공인365): ${f0(fl.floating_total)} (주민 인구의 ${f1(ratio)}배), 남성 ${f1(pct(fl.male, fl.floating_total))}%, 가장 많은 연령대 ${top[0]}(${f1(pct(top[1], fl.floating_total))}%).\\n`;\n    M.유동 = { 합계: fl.floating_total, 주민대비배수: ratio, 남성비중: pct(fl.male, fl.floating_total), 최다연령대: top[0], 기준월: fl.base_month };\n  }\n  S += `\\n`;\n\n  // 장사 환경\n  S += `## 5. 장사 환경\\n`;\n  const ind = INDUSTRY_OF[sub.large];\n  const years = (rows) => Object.keys(rows || {}).map(Number).sort((x, y) => x - y);\n  const trend = (industry, label) => {\n    const r = (biz[code] || {})[industry]; const ys = years(r);\n    if (ys.length < 2) return null;\n    const y0 = ys[0], y1 = ys[ys.length - 1];\n    if (r[y0].establishments == null || r[y1].establishments == null) return null;\n    const dc = pct(r[y1].establishments - r[y0].establishments, r[y0].establishments);\n    const notes = ys.map((y) => r[y].note).filter(Boolean)[0];\n    return { label, y0, y1, e0: r[y0].establishments, e1: r[y1].establishments, w1: r[y1].workers, dc, note: notes || null };\n  };\n  const tAll = trend('합계', '전체 사업체'), tInd = trend(ind, `${ind}`);\n  M.사업체 = {};\n  for (const t of [tAll, tInd]) if (t) {\n    S += `- ${t.label}: ${t.y0}년 ${f0(t.e0)}곳 → ${t.y1}년 ${f0(t.e1)}곳 (${sgn(t.dc)}), ${t.y1}년 종사자 ${f0(t.w1)}명.${t.note ? ' ※ ' + t.note : ''}\\n`;\n    M.사업체[t.label] = { 시작연도: t.y0, 끝연도: t.y1, 시작: t.e0, 끝: t.e1, 증감률: t.dc };\n  }\n  if (!tAll && !tInd) S += `- 이 동의 사업체 통계가 부족합니다(비밀보장 등으로 비어 있음).\\n`;\n  const cl = closure[gu];\n  if (cl) {\n    const cy = years(cl), c0 = cl[cy[0]], c1 = cl[cy[cy.length - 1]];\n    S += `- ${guName} 전체 폐업자(모든 업종 합계, 연 단위): ${cy[0]}년 ${f0(c0.closed_total)}명 → ${cy[cy.length - 1]}년 ${f0(c1.closed_total)}명 (${sgn(pct(c1.closed_total - c0.closed_total, c0.closed_total))}). 동·업종별 폐업은 자료에 없습니다.\\n`;\n    M.폐업 = { 구: guName, 시작연도: cy[0], 끝연도: cy[cy.length - 1], 시작: c0.closed_total, 끝: c1.closed_total };\n  }\n  const sx = sns[d.sub_code];\n  if (sx) {\n    const parts = [];\n    M.SNS = {};\n    for (const src of ['naver_blog', 'insta']) {\n      const months = Object.keys(sx[src] || {}).sort();\n      if (!months.length) continue;\n      const cur = sx[src][months[months.length - 1]], prev = months.length > 1 ? sx[src][months[months.length - 2]] : null;\n      const ch = prev && prev.total_cnt ? pct(cur.total_cnt - prev.total_cnt, prev.total_cnt) : null;\n      parts.push(`${sourceName[src]} ${f0(cur.total_cnt)}건(${cur.period_days}일, ${cur.period_end}까지${ch != null ? ', 직전 수집 대비 ' + sgn(ch) : ''})`);\n      M.SNS[src] = { 기간끝: cur.period_end, 기간일수: cur.period_days, 게시물수: cur.total_cnt, 직전대비: ch };\n    }\n    if (parts.length) S += `- SNS 관심도(광주 + ${sub.name} 관련 게시물 수, 업종 수집 주기 2주): ${parts.join(', ')}.\\n`;\n  }\n  S += `\\n## 6. 읽을 때 주의\\n`;\n  S += `- 상가 자료는 ${baseMonth} 한 시점이라 가게가 늘고 준 변화는 보이지 않습니다.\\n`;\n  S += `- 경쟁 강도는 가게 수만 본 값이며 매출·임대료는 반영하지 않았습니다. 등급은 통계 초안 기준이라 참고용입니다.\\n`;\n  S += `- 폐업은 구 단위·연 단위·전 업종 합계입니다(폐업률이 아님). 유동인구는 한 달치 단위 불명 값이라 동끼리 비교에만 쓰세요.\\n`;\n  S += `- 사업체 증감은 행정동 개편의 영향을 받을 수 있습니다.\\n`;\n\n  if (fl) sum.push(`유동인구는 ${f0(fl.floating_total)}명(${fl.base_month})으로 ${name} 주민 ${f0(p.population)}명의 ${f1(fl.floating_total / p.population)}배입니다.`);\n  const summary = sum.join(' ').slice(0, 399);\n  reports.push({ json: {\n    adong_code: code, sub_code: d.sub_code, base_month: baseMonth, sigungu_code: gu, adong_name: name, sub_name: sub.name,\n    n_stores: d.n_stores, grade: d.grade, percentile: d.percentile, summary, report_md: S, metrics: roundDeep(M),\n    ai_commentary: null, llm_model: null, generator: 'n8n-rule-v1', generated_at: generatedAt,\n  } });\n}\nif (!reports.length) throw new Error('만든 보고서가 없습니다.');\nreturn reports;"
+      },
+      "id": "3fb31097-d63f-5b3f-917f-110e39021c1c",
+      "name": "보고서 만들기",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        90
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// 보고서마다 OpenAI(LLM)에 보낼 요청을 만든다. 아래 MODEL 과 MAX_REPORTS 를 고쳐 쓴다.\n// LLM에는 이 보고서의 통계(JSON)만 보낸다. 가게·개인 정보는 없다.\nconst MODEL = 'gpt-4o-mini';      // 쓸 모델 이름. 계정에서 쓸 수 있는 모델로 바꾸세요.\nconst MAX_REPORTS = 100000;       // 시험할 때는 5처럼 작게 두면 앞에서부터 이만큼만 요청합니다.\nconst SYSTEM = `당신은 광주광역시 소상공인을 돕는 상권 분석가입니다.\n- 사용자가 준 통계(JSON)에 있는 사실만 근거로 쓰세요. 통계에 없는 숫자나 사실을 만들지 마세요.\n- 매출·수익·폐업 가능성을 예측하거나 보장하지 마세요.\n- 자료의 한계를 기억하세요: 상가 자료는 한 시점, 폐업은 구 단위 합계, 유동인구는 단위가 불분명합니다.\n- 형식: 먼저 \"해설\" 3~4문장, 빈 줄 하나, 이어서 \"제안\" 3줄(각 줄은 \"- \"로 시작, 창업·운영자가 바로 해볼 수 있는 행동). 한국어 존댓말. 제목·굵은 글씨 없이.`;\nconst all = $input.all().slice(0, MAX_REPORTS);\nreturn all.map((it) => {\n  const r = it.json;\n  const facts = JSON.stringify({ 동: r.adong_name, 업종: r.sub_name, 통계: r.metrics });\n  const body = { model: MODEL, max_completion_tokens: 700, messages: [\n    { role: 'system', content: SYSTEM }, { role: 'user', content: '통계(JSON):\\n' + facts }] };\n  return { json: { model: MODEL, facts, body: JSON.stringify(body) } };\n});"
+      },
+      "id": "0cac56d9-d855-55b3-a12a-5a69ed1a7f79",
+      "name": "AI 해설 요청 만들기",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        90
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.body }}",
+        "options": {
+          "timeout": 90000,
+          "batching": {
+            "batch": {
+              "batchSize": 5,
+              "batchInterval": 1000
+            }
+          }
+        }
+      },
+      "id": "d17a0f16-0a78-5163-9454-9efff4439639",
+      "name": "OpenAI에 해설 요청",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1300,
+        90
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 4000,
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "ssg-openai",
+          "name": "OpenAI 키"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// LLM 답을 보고서에 붙인다. 답이 없거나(키·모델 문제) 통계에 없는 숫자가 있으면 그 보고서는 해설 없이 규칙 보고서만 저장한다.\n// LLM이 통계에 없는 숫자를 지어내지 않았는지 점검한다. 통계(facts)에 없는 두 자리 이상 숫자가 있으면 그 글은 버린다.\n// 글자를 자르다 이모지가 반쪽이 되면 Postgres가 거부한다. 반쪽 글자와 NUL을 지운다.\nconst fix = (s) => String(s).replace(/\\u0000/g, '').replace(/[\\uD800-\\uDBFF](?![\\uDC00-\\uDFFF])/g, '').replace(/(^|[^\\uD800-\\uDBFF])[\\uDC00-\\uDFFF]/g, '$1');\nconst numbersIn = (t) => (String(t).match(/\\d[\\d,]*\\.?\\d*/g) || []).map((x) => x.replace(/,/g, '')).filter((x) => x !== '' && x !== '.');\nfunction wrongNumbers(text, facts) {\n  const allowed = numbersIn(facts).map(Number).filter((v) => isFinite(v));\n  const fixed = new Set([33, 67, 250, 300]);               // 등급 기준·반경처럼 보고서에 항상 나오는 값\n  return numbersIn(text).map(Number).filter((v) => {\n    if (!isFinite(v) || v <= 10 || (v >= 2020 && v <= 2030) || fixed.has(v)) return false;\n    return !allowed.some((a) => Math.abs(a - v) <= 0.051 || Math.round(a) === v || Math.round(a * 10) / 10 === v);\n  });\n}\nconst reports = $('보고서 만들기').all().map((i) => i.json);\nconst reqs = $('AI 해설 요청 만들기').all().map((i) => i.json);\nconst res = $input.all();\nconst out = reports.map((r, i) => {\n  const q = reqs[i];\n  if (!q) return { json: r };\n  const j = (res[i] && res[i].json) || {};\n  let text = j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;\n  if (!text) return { json: r };\n  text = String(text).trim();\n  if (wrongNumbers(text, q.facts).length) return { json: { ...r, _dropped: true } };\n  return { json: { ...r, ai_commentary: fix(text.slice(0, 2000)), llm_model: q.model, generator: 'n8n-rule+llm-v1',\n    report_md: r.report_md + `\\n## 7. AI 해설 (참고용)\\n${text}\\n\\n> 위 해설은 AI(${q.model})가 이 보고서의 통계만 보고 쓴 글입니다. 통계에 없는 숫자는 걸러냈지만 판단은 참고용으로만 쓰세요.\\n` } };\n});\nreturn out.map((o) => { const { _dropped, ...row } = o.json; return { json: row }; });"
+      },
+      "id": "870ccc18-8019-5453-b820-29c72d5e8cbf",
+      "name": "해설 붙이기",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        90
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// 100개씩 묶어 Supabase에 보낸다(한 번에 너무 크지 않게).\nconst base = $('읽을 목록 만들기').first().json.base;\nconst rows = $input.all().map((i) => i.json);\nconst out = [];\nfor (let i = 0; i < rows.length; i += 100) out.push({ json: { base, rows: rows.slice(i, i + 100), total: rows.length } });\nreturn out;"
+      },
+      "id": "85cd52ea-49d5-568b-a2dd-249688f1e9ea",
+      "name": "100개씩 묶기",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        90
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.base + '/rest/v1/analysis_reports?on_conflict=adong_code,sub_code,base_month' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Prefer",
+              "value": "resolution=merge-duplicates,return=minimal"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.rows) }}",
+        "options": {
+          "timeout": 90000
+        }
+      },
+      "id": "547c4830-9afb-5e71-b68b-5e0ce15497f5",
+      "name": "Supabase에 저장",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2080,
+        90
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "ssg-supabase-secret",
+          "name": "Supabase secret 키"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const chunks = $('100개씩 묶기').all();\nconst total = chunks[0].json.total;\nconst rows = chunks.flatMap((c) => c.json.rows);\nconst grades = {};\nfor (const r of rows) grades[r.grade] = (grades[r.grade] || 0) + 1;\nconst ai = rows.filter((r) => r.ai_commentary).length;\nconst first = $('OpenAI에 해설 요청').all()[0];\nconst err = first && first.json && first.json.error ? JSON.stringify(first.json.error).slice(0, 200) : null;\nreturn [{ json: { 결과: '저장 완료', 기준월: rows[0].base_month, 보고서수: total, 등급별: grades,\n  AI해설: `${ai}/${total}개`, AI오류예시: err } }];"
+      },
+      "id": "8756baa8-669b-51ea-9740-2f02bb928fd1",
+      "name": "결과 남기기",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2340,
+        90
+      ]
+    }
+  ],
+  "connections": {
+    "수동 시험": {
+      "main": [
+        [
+          {
+            "node": "읽을 목록 만들기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "매달 실행": {
+      "main": [
+        [
+          {
+            "node": "읽을 목록 만들기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "읽을 목록 만들기": {
+      "main": [
+        [
+          {
+            "node": "Supabase에서 읽기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase에서 읽기": {
+      "main": [
+        [
+          {
+            "node": "보고서 만들기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "보고서 만들기": {
+      "main": [
+        [
+          {
+            "node": "AI 해설 요청 만들기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI 해설 요청 만들기": {
+      "main": [
+        [
+          {
+            "node": "OpenAI에 해설 요청",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI에 해설 요청": {
+      "main": [
+        [
+          {
+            "node": "해설 붙이기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "해설 붙이기": {
+      "main": [
+        [
+          {
+            "node": "100개씩 묶기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "100개씩 묶기": {
+      "main": [
+        [
+          {
+            "node": "Supabase에 저장",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase에 저장": {
+      "main": [
+        [
+          {
+            "node": "결과 남기기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Seoul"
+  },
+  "pinData": {},
+  "tags": []
+}

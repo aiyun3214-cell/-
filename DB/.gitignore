@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+*.db
+backups/
+
+# 원자료(이용 조건 확인 전이거나 개인정보가 섞여 있어 올리지 않는다. DB/README.md 의 "올리지 않은 파일" 참고)
+data/*.csv
+data/*.xlsx
+발표자료/
+_archive_sqlite/

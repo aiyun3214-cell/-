@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% import "_steps.html" as st %}
+{% block title %}{{ '동영상' if video else '사진' }} 올리기 - 소성공인{% endblock %}
+{% block content %}
+<section class="hero small">
+  <h1>{{ '찍은 동영상을 올려 주세요' if video else '사진을 올려 주세요' }}</h1>
+  <p>{% if video %}안내대로 찍은 동영상을 올려 주세요.{% elif c.media_type == '동영상' %}동영상으로 만들 사진을 여러 장 올려 주세요.{% else %}게시글에 쓸 가게 사진을 여러 장 올려 주세요.{% endif %}</p>
+</section>
+{{ st.steps(4) }}
+{{ st.picked(c, gu_name, platform_names) }}
+<section class="card apply-card">
+  {% if errors %}<ul class="errors" role="alert">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+  <form method="post" action="/app/c/{{ c.id }}/upload" enctype="multipart/form-data" class="form">
+    <label>{{ '동영상 파일' if video else '사진 파일' }} <span class="hint">(여러 개를 한 번에 고를 수 있습니다)</span>
+      <input type="file" name="files" id="upload-files" accept="{{ accept }}" multiple required>
+    </label>
+    <button type="submit" class="btn">올리기</button>
+  </form>
+  <p class="hint">{{ '동영상' if video else '사진' }}은 한 개에 {{ max_mb }}MB까지, 모두 {{ max_count }}개까지 올릴 수 있습니다.</p>
+</section>
+
+<section class="card apply-card">
+  <h2>올린 파일 <span class="hint">{{ files|length }}개</span></h2>
+  {% if files %}
+  <table>
+    <tbody>
+    {% for f in files %}
+    <tr><td>{{ f.original_name }}</td><td class="r">{{ '%.1f'|format(f.size / 1048576) }}MB</td>
+        <td class="r"><form method="post" action="/app/c/{{ c.id }}/files/{{ f.id }}/delete"><button type="submit" class="link-btn">지우기</button></form></td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <form method="post" action="/app/c/{{ c.id }}/finish" class="actions">
+    <button type="submit" class="btn">다 올렸어요</button>
+  </form>
+  {% else %}
+  <p class="muted">아직 올린 파일이 없습니다.</p>
+  {% endif %}
+</section>
+<p><a href="/app/c/{{ c.id }}/{{ 'guide' if video else 'video' if c.media_type == '동영상' else 'media' }}">← 이전 단계로</a></p>
+{% endblock %}
