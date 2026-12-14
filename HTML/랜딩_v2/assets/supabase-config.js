@@ -11,6 +11,6 @@
  * 두 값이 비어 있으면 화면은 지금까지처럼 동구 예시 숫자를 보여 줍니다.
  */
 window.SSG_SUPABASE = {
-  url: '',
-  anonKey: ''
+  url: 'https://wgkbpjhcnevlewqcavya.supabase.co',   // -데이터 분석 실전프로젝트 최종
+  anonKey: 'sb_publishable_IeMWLyTtDczwzOzkY3QlWQ_9JIRhOoL'   // publishable(공개) 키
 };

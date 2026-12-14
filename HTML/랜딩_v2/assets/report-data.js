@@ -44,12 +44,18 @@
     return !!(c.url && c.anonKey);
   }
 
+  function headers(key) {   // 새 publishable 키(sb_publishable_)는 apikey만, 예전 anon 키(JWT)는 Authorization도 함께 보낸다
+    var h = { apikey: key, 'Content-Type': 'application/json' };
+    if (key.split('.').length === 3) h.Authorization = 'Bearer ' + key;
+    return h;
+  }
+
   function load(gu) {
     if (!configured()) return Promise.resolve(DEMO);
     var c = window.SSG_SUPABASE;
     return fetch(c.url.replace(/\/+$/, '') + '/rest/v1/rpc/landing_report', {
       method: 'POST',
-      headers: { apikey: c.anonKey, Authorization: 'Bearer ' + c.anonKey, 'Content-Type': 'application/json' },
+      headers: headers(c.anonKey),
       body: JSON.stringify({ p_gu: gu || '12210' })
     }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
