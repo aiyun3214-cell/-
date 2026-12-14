@@ -23,6 +23,7 @@ from .pages import templates
 
 router = APIRouter()
 templates.env.filters["n"] = lambda v, d=0: "-" if v is None else f"{v:,.{d}f}"
+templates.env.filters["j"] = R._j        # 받침에 맞는 조사: {{ ind|j("가") }} → 카페가, 백반/한정식이
 
 _BROWSERS = (
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",

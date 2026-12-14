@@ -96,8 +96,52 @@
   .toolbar .primary:hover { background: #A4F4FD; border-color: #A4F4FD; color: #000; }
   .toolbar div { display: flex; gap: 8px; flex-wrap: wrap; }
   @media print { .toolbar { display: none; } }
+  @media screen { .newpage { margin-top: 30px; } }
+
+  /* 한눈에 보는 결론 */
+  :root { --hot: #e8590c; --hot-wash: #fff1e8; --mid: #d99a00; --mid-wash: #fff8e1; --cool: #2f9e6e; --cool-wash: #e8f6ef; }
+  .verdict { display: grid; grid-template-columns: 210px 1fr; gap: 18px; align-items: center; border: 1px solid var(--line);
+    border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; }
+  .gauge svg { display: block; width: 100%; height: auto; }
+  .gauge .cap { text-align: center; margin-top: -6px; font-size: 8.5pt; color: var(--ink-2); }
+  .gauge .word { display: block; font-size: 17pt; font-weight: 700; line-height: 1.2; }
+  .verdict .head { font-size: 13pt; font-weight: 700; line-height: 1.45; margin: 0 0 6px; }
+  .verdict .why { font-size: 9pt; color: var(--ink-2); margin: 0; }
+  .t-hot { color: var(--hot); } .t-mid { color: var(--mid); } .t-cool { color: var(--cool); }
+  .diag div { border-left: 4px solid var(--mute); }
+  .diag div.hot { border-left-color: var(--hot); background: var(--hot-wash); }
+  .diag div.mid { border-left-color: var(--mid); background: var(--mid-wash); }
+  .diag div.cool { border-left-color: var(--cool); background: var(--cool-wash); }
+  .mini { height: 6px; background: var(--wash); border-radius: 3px; margin-top: 8px; position: relative; overflow: hidden; }
+  .mini i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); border-radius: 3px; }
+  .mini b { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--ink); }
+  .say { display: flex; gap: 8px; align-items: flex-start; background: var(--accent-wash); border-radius: 8px; padding: 9px 12px;
+    margin: 12px 0 0; font-size: 9.5pt; line-height: 1.55; }
+  .say::before { content: "→"; font-weight: 700; color: var(--accent); }
+  .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 14px; }
+  .cmp h3 { font-size: 9.5pt; margin: 0 0 6px; color: var(--ink-2); font-weight: 600; }
+  .chip { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 8pt; font-weight: 600; background: var(--wash); color: var(--ink-2); }
+  .chip.up { background: var(--hot-wash); color: var(--hot); }
+  .maprow { display: grid; gap: 10px; }
+  .spots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .spot { border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; font-size: 9pt; }
+  .spot .no { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); color: #fff;
+    font-size: 8pt; font-weight: 700; margin-right: 6px; }
+  .spot b { font-size: 10pt; }
+  .spot .bar { height: 5px; background: var(--wash); border-radius: 3px; margin-top: 6px; }
+  .spot .bar i { display: block; height: 100%; background: var(--hot); border-radius: 3px; }
+  .attr { font-size: 7.5pt; color: var(--ink-3); text-align: right; margin-top: 4px; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .fact { border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .fact .label { font-size: 8.5pt; color: var(--ink-2); }
+  .fact .value { font-size: 18pt; font-weight: 700; line-height: 1.25; margin-top: 2px; }
+  .fact .value em { font-size: 9.5pt; font-style: normal; font-weight: 500; margin-left: 2px; }
+  .fact .sub { font-size: 8.5pt; color: var(--ink-3); }
+  .dots { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--accent); }
+  .dots i.me { background: var(--ink); }
   @media screen and (max-width: 720px) { .sheet { padding: 20px 16px; margin: 0; } .tiles { grid-template-columns: 1fr 1fr; }
-    .diag, .two { grid-template-columns: 1fr; } .bar-row { grid-template-columns: 96px 1fr; } .bar-row .val { grid-column: 1 / -1; text-align: left; }
+    .diag, .two, .verdict, .cmp, .spots, .facts { grid-template-columns: 1fr; } .gauge { max-width: 220px; margin: 0 auto; } .bar-row { grid-template-columns: 96px 1fr; } .bar-row .val { grid-column: 1 / -1; text-align: left; }
     section { overflow-x: auto; } h1 { font-size: 22px; } }
 </style>
 </head>
@@ -128,29 +172,65 @@
   </dl>
 </header>
 
+{% set v = visual %}{% set lv = v.level %}
 <section style="margin-top:0">
+  <div class="verdict">
+    <div class="gauge">
+      <svg viewBox="0 0 200 116" role="img" aria-label="{{ ind }} 경쟁 강도 {{ lv.word }}">
+        {% for tone, d in lv.arcs %}<path d="{{ d }}" fill="none" stroke="var(--{{ tone }})" stroke-width="16" opacity="{{ 1 if tone == lv.tone else 0.28 }}"/>{% endfor %}
+        {% for p, val in lv.ticks %}<text x="{{ p[0] }}" y="{{ p[1] }}" font-size="8" fill="#8a8f98" text-anchor="middle">{{ val }}</text>{% endfor %}
+        <line x1="100" y1="100" x2="{{ lv.needle[0] }}" y2="{{ lv.needle[1] }}" stroke="#191919" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="100" cy="100" r="6" fill="#191919"/>
+      </svg>
+      <div class="cap">{{ ind }} 경쟁 강도<span class="word t-{{ lv.tone }}">{{ lv.word }}</span>입지계수 {{ s.lq|n(2) }}배</div>
+    </div>
+    <div>
+      <p class="kicker" style="margin:0 0 4px">한눈에 보는 결론</p>
+      <p class="head">{{ plain.head }}</p>
+      <p class="why">입지계수는 이 동의 {{ ind }} 비중을 광주광역시 평균과 나눈 값입니다. {{ rules.lq_low }}배보다 작으면 경쟁 약함, {{ rules.lq_high }}배 이상이면 경쟁 강함으로 봅니다.</p>
+    </div>
+  </div>
   <div class="tiles">
     <div class="tile"><div class="label">{{ ind }} 점포</div>
       <div class="value">{{ s.same|n }}<em>곳</em></div>
-      <div class="sub">광주광역시 {{ s.n_dong }}개 행정동 중 {{ s.rank_same }}위</div></div>
+      <div class="sub">광주광역시 {{ s.n_dong }}개 동 중 {{ s.rank_same }}위{% if v.top_pct %} · 상위 {{ v.top_pct }}%{% endif %}</div>
+      <div class="mini" aria-hidden="true"><i style="width:{{ [100 - (v.top_pct or 100), 2]|max }}%"></i></div></div>
     <div class="tile"><div class="label">전체 점포</div>
       <div class="value">{{ s.total|n }}<em>곳</em></div>
-      <div class="sub">{{ s.n_dong }}개 행정동 중 {{ s.rank_total }}위</div></div>
+      <div class="sub">{{ s.n_dong }}개 동 중 {{ s.rank_total }}위{% if v.top_pct_total %} · 상위 {{ v.top_pct_total }}%{% endif %}</div>
+      <div class="mini" aria-hidden="true"><i style="width:{{ [100 - (v.top_pct_total or 100), 2]|max }}%"></i></div></div>
     <div class="tile"><div class="label">{{ ind }} 입지계수</div>
       <div class="value">{{ s.lq|n(2) }}<em>배</em></div>
-      <div class="sub">비중 {{ s.share|n(1) }}% · 광주광역시 {{ s.city_share|n(1) }}%</div></div>
+      <div class="sub">비중 {{ s.share|n(1) }}% · 광주광역시 {{ s.city_share|n(1) }}%</div>
+      <div class="mini" aria-hidden="true"><i style="width:{{ (lv.pos * 100)|round(1) }}%;background:var(--{{ lv.tone }})"></i><b style="left:{{ (1 / lv.top * 100)|round(1) }}%"></b></div></div>
     <div class="tile"><div class="label">{{ ind }} 1곳당 주민</div>
       <div class="value">{{ s.res_per_store|n }}{% if s.res_per_store is not none %}<em>명</em>{% endif %}</div>
-      <div class="sub">광주광역시 행정동 중앙값 {{ s.city_res_per_store_median|n }}명</div></div>
+      <div class="sub">광주광역시 보통 동네 {{ s.city_res_per_store_median|n }}명</div>
+      {% if v.rps_ratio is not none %}<div class="mini" aria-hidden="true"><i style="width:{{ ([v.rps_ratio, 2]|min / 2 * 100)|round(1) }}%"></i><b style="left:50%"></b></div>{% endif %}</div>
   </div>
   <div class="diag">
-    {% for d in diagnosis %}<div><b>{{ d.title }}</b><p>{{ d.body }}</p></div>{% endfor %}
+    {% for d in diagnosis %}<div class="{{ d.tone }}"><b>{{ d.title }}</b><p>{{ d.body }}</p></div>{% endfor %}
   </div>
 </section>
 
 <section>
   <h2><small>1</small>한눈에 비교</h2>
   <p class="lead">{{ meta.dong }}을 {{ meta.gu }} 전체, 광주광역시 5개 구와 같은 기준으로 놓고 봅니다.</p>
+  <div class="cmp">
+    {% set smax = scopes|map(attribute='share')|max %}
+    <div><h3>점포 100곳 중 {{ ind }}</h3><div class="bars">
+    {% for x in scopes %}<div class="bar-row" style="grid-template-columns:118px 1fr 52px"><div class="name">{{ x.label }}</div>
+      <div class="track"><div class="fill{% if loop.first %} on{% endif %}" style="width:{{ (x.share / (smax or 1) * 100)|round(1) }}%"></div></div>
+      <div class="val">{{ x.share|n(1) }}곳</div></div>{% endfor %}
+    </div></div>
+    {% set rvals = scopes|selectattr('res_per_store')|map(attribute='res_per_store')|list %}
+    {% if rvals %}{% set rmax2 = rvals|max %}
+    <div><h3>{{ ind }} 1곳이 나눠 갖는 주민</h3><div class="bars">
+    {% for x in scopes %}<div class="bar-row" style="grid-template-columns:118px 1fr 52px"><div class="name">{{ x.label }}</div>
+      <div class="track"><div class="fill{% if loop.first %} on{% endif %}" style="width:{{ ((x.res_per_store or 0) / rmax2 * 100)|round(1) }}%"></div></div>
+      <div class="val">{{ x.res_per_store|n }}명</div></div>{% endfor %}
+    </div></div>{% endif %}
+  </div>
   <table>
     <thead><tr><th>범위</th><th>전체 점포</th><th>{{ ind }} 점포</th><th>{{ ind }} 비중</th><th>주민등록 인구</th><th>인구 1천 명당 {{ ind }}</th><th>{{ ind }} 1곳당 주민</th></tr></thead>
     <tbody>
@@ -160,6 +240,7 @@
     {% endfor %}
     </tbody>
   </table>
+  {% if plain.compare %}<p class="say">{{ plain.compare }}</p>{% endif %}
 </section>
 
 {% if tier == 'free' %}
@@ -192,19 +273,23 @@
   {% endfor %}
   </div>
   <div class="legend"><span><i class="sw"></i>비중이 가장 큰 업종</span><span><i class="sw mute"></i>그 밖의 업종</span><span><i class="sw tick-key"></i>광주광역시 5개 구 비중</span></div>
+  {% if plain.composition %}<p class="say">{{ plain.composition }}</p>{% endif %}
 </section>
 
 <section>
   <h2><small>3</small>이 동에 많은 업종</h2>
   <p class="lead">업종 소분류 기준 상위 10개입니다. 함께 모여 있는 업종이 이 상권을 찾는 손님의 성격을 보여 줍니다.</p>
-  <table>
-    <thead><tr><th>업종(소분류)</th><th>점포</th><th>{{ meta.dong }} 비중</th><th>광주광역시 비중</th><th>광주광역시 대비</th></tr></thead>
-    <tbody>
-    {% for x in top_subs %}
-      <tr{% if x.is_target %} class="me"{% endif %}><td>{{ x.name }}</td><td>{{ x.n|n }}</td><td>{{ x.share|n(1) }}%</td><td>{{ x.city|n(1) }}%</td><td>{{ (x.share / x.city)|n(1) }}배</td></tr>
-    {% endfor %}
-    </tbody>
-  </table>
+  {% set tmax = top_subs|map(attribute='share')|max if top_subs else 1 %}
+  <div class="bars">
+  {% for x in top_subs %}{% set ratio = x.share / x.city if x.city else 0 %}
+    <div class="bar-row"><div class="name">{% if x.is_target %}<b>{{ x.name }}</b>{% else %}{{ x.name }}{% endif %}</div>
+      <div class="track"><div class="fill{% if x.is_target %} on{% endif %}" style="width:{{ (x.share / (tmax or 1) * 100)|round(2) }}%"></div>
+        <div class="tick" style="left:{{ ([x.city / (tmax or 1) * 100, 100]|min)|round(2) }}%"></div></div>
+      <div class="val">{{ x.n|n }}곳 <span class="chip{% if ratio >= 1.3 %} up{% endif %}">광주 대비 {{ ratio|n(1) }}배</span></div></div>
+  {% endfor %}
+  </div>
+  <div class="legend"><span><i class="sw"></i>{{ ind }}</span><span><i class="sw mute"></i>다른 업종(동 안 비중)</span><span><i class="sw tick-key"></i>광주광역시 비중</span><span><span class="chip up">1.3배 이상</span> 광주 평균보다 특히 많음</span></div>
+  {% if plain.top_subs %}<p class="say">{{ plain.top_subs }}</p>{% endif %}
 </section>
 
 <section class="newpage">
@@ -219,53 +304,76 @@
   {% endfor %}
   </div>
   <div class="legend"><span><i class="sw"></i>{{ meta.dong }}</span><span><i class="sw mute"></i>다른 행정동</span></div>
+  <p class="say">{{ plain.ranking }}</p>
 </section>
 
 <section>
   <h2><small>5</small>{{ ind }} 분포와 밀집 구역</h2>
-  <p class="lead">점 하나가 점포 한 곳입니다. 배경 지도 없이 점포 위치만 찍었으며, 점이 늘어선 선이 상가가 있는 길입니다.</p>
+  <p class="lead">파란 점 하나가 {{ ind }} 한 곳, 회색 점은 같은 동의 다른 가게입니다. 주황색이 진할수록 {{ ind|j("가") }} 촘촘히 모인 곳이고, 번호 원은 가장 많이 모인 구역입니다.</p>
+  <div class="maprow">
+  <div>
   <div class="map">
-    <svg viewBox="0 0 {{ map.w }} {{ map.h }}" role="img" aria-label="{{ meta.dong }} {{ ind }} 점포 분포">
-      <rect width="{{ map.w }}" height="{{ map.h }}" fill="#fbfcfd"/>
-      <g fill="#e3e6ea">{% for p in map.around %}<circle cx="{{ p[0] }}" cy="{{ p[1] }}" r="1.3"/>{% endfor %}</g>
-      <g fill="#aeb4bd">{% for p in map.other %}<circle cx="{{ p[0] }}" cy="{{ p[1] }}" r="1.7"/>{% endfor %}</g>
-      <g fill="#257de0" stroke="#fff" stroke-width="1">{% for p in map.same %}<circle cx="{{ p[0] }}" cy="{{ p[1] }}" r="3.6"/>{% endfor %}</g>
+    <svg viewBox="0 0 {{ map.w }} {{ map.h }}" role="img" aria-label="{{ meta.dong }} {{ ind }} 점포 분포 지도">
+      <defs>
+        <clipPath id="mclip"><rect width="{{ map.w }}" height="{{ map.h }}"/></clipPath>
+        <filter id="heat" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="{{ (map.heat_r / 2)|round(1) }}"/>
+          <feComponentTransfer><feFuncA type="table" tableValues="0 .55 .8 .9 .95"/></feComponentTransfer></filter>
+      </defs>
+      <g clip-path="url(#mclip)">
+      <rect width="{{ map.w }}" height="{{ map.h }}" fill="#f2f3f5"/>
+      {% for t in map.tiles %}<image href="{{ t.url }}" x="{{ t.x }}" y="{{ t.y }}" width="{{ t.s }}" height="{{ t.s }}" preserveAspectRatio="none"/>{% endfor %}
+      <rect width="{{ map.w }}" height="{{ map.h }}" fill="#fff" opacity=".18"/>
+      <g fill="#ff7a1a" filter="url(#heat)">{% for p in map.same %}<circle cx="{{ p[0] }}" cy="{{ p[1] }}" r="{{ (map.heat_r * 0.55)|round(1) }}" opacity=".35"/>{% endfor %}</g>
+      <g fill="#7d848e" opacity=".55">{% for p in map.other %}<circle cx="{{ p[0] }}" cy="{{ p[1] }}" r="1.5"/>{% endfor %}</g>
+      <g fill="#257de0" stroke="#fff" stroke-width="1.2">{% for p in map.same %}<circle cx="{{ p[0] }}" cy="{{ p[1] }}" r="3.8"/>{% endfor %}</g>
       {% for h in map.hotspots %}
-      <circle cx="{{ h.xy[0] }}" cy="{{ h.xy[1] }}" r="{{ h.r }}" fill="none" stroke="#191919" stroke-width="1.2"/>
-      <circle cx="{{ h.xy[0] + h.r * 0.71 }}" cy="{{ h.xy[1] - h.r * 0.71 }}" r="8" fill="#191919"/>
-      <text x="{{ h.xy[0] + h.r * 0.71 }}" y="{{ h.xy[1] - h.r * 0.71 + 3.4 }}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">{{ h.no }}</text>
+      <circle cx="{{ h.xy[0] }}" cy="{{ h.xy[1] }}" r="{{ h.r }}" fill="none" stroke="#191919" stroke-width="2" stroke-dasharray="5 3"/>
+      <circle cx="{{ h.xy[0] + h.r * 0.71 }}" cy="{{ h.xy[1] - h.r * 0.71 }}" r="11" fill="#191919" stroke="#fff" stroke-width="2"/>
+      <text x="{{ h.xy[0] + h.r * 0.71 }}" y="{{ h.xy[1] - h.r * 0.71 + 4.2 }}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">{{ h.no }}</text>
       {% endfor %}
-      <g transform="translate(16 {{ map.h - 18 }})"><rect width="{{ map.bar_px }}" height="3" fill="#191919"/>
-        <text x="{{ map.bar_px + 6 }}" y="5" font-size="10" fill="#4d5560">{{ map.bar_m }}m</text></g>
+      <g transform="translate(14 {{ map.h - 22 }})"><rect x="-6" y="-8" width="{{ map.bar_px + 52 }}" height="22" rx="4" fill="#fff" opacity=".85"/>
+        <rect width="{{ map.bar_px }}" height="4" fill="#191919"/>
+        <text x="{{ map.bar_px + 6 }}" y="6" font-size="11" fill="#191919">{{ map.bar_m }}m</text></g>
+      </g>
     </svg>
   </div>
-  <div class="legend"><span><i class="sw dot"></i>{{ ind }} ({{ s.same|n }}곳)</span><span><i class="sw dot mute"></i>{{ meta.dong }}의 다른 업종</span><span><i class="sw dot ctx"></i>이웃 행정동 점포</span>{% if geo.hotspots %}<span><i class="sw ring"></i>밀집 구역</span>{% endif %}</div>
+  {% if map.tiles %}<div class="attr">바탕 지도 {{ map.attr }}</div>{% endif %}
+  </div>
+  <div class="spots">
+    {% for h in geo.hotspots %}
+    <div class="spot"><span class="no">{{ h.no }}</span><b>{{ h.road }} 주변</b>
+      <div style="margin-top:3px">{{ ind }} <b>{{ h.n }}곳</b> · 동 안 {{ h.share|n(0) }}%</div>
+      <div class="bar"><i style="width:{{ (h.n / geo.hotspots[0].n * 100)|round(1) }}%"></i></div></div>
+    {% else %}
+    <div class="spot">한 변 {{ rules.cell_m }}m 칸에 {{ ind }} {{ rules.cell_min }}곳 이상 모인 구역이 없습니다.</div>
+    {% endfor %}
+  </div>
+    <div class="legend" style="margin:0">
+      <span><i class="sw dot"></i>{{ ind }} ({{ s.same|n }}곳)</span>
+      <span><i class="sw dot" style="background:#ff7a1a;opacity:.6"></i>{{ ind|j("가") }} 촘촘한 곳</span>
+      <span><i class="sw dot mute"></i>{{ meta.dong }}의 다른 가게</span>
+      {% if geo.hotspots %}<span><i class="sw ring" style="border-style:dashed"></i>밀집 구역(한 변 {{ rules.cell_m }}m)</span>{% endif %}
+    </div>
+  </div>
+  {% if plain.map %}<p class="say">{{ plain.map }}</p>{% endif %}
 </section>
 
 <section class="newpage">
   <h2><small>6</small>경쟁 밀도</h2>
-  <div class="two">
-    <div>
-      <table>
-        <thead><tr><th>밀집 구역</th><th>대표 도로</th><th>{{ ind }}</th><th>동 안 비중</th></tr></thead>
-        <tbody>
-        {% for h in geo.hotspots %}<tr><td>{{ h.no }}번</td><td>{{ h.road }}</td><td>{{ h.n }}곳</td><td>{{ h.share|n(0) }}%</td></tr>
-        {% else %}<tr><td colspan="4" style="text-align:left">한 변 {{ rules.cell_m }}m 격자에 {{ ind }} {{ rules.cell_min }}곳 이상 모인 구역이 없습니다.</td></tr>{% endfor %}
-        </tbody>
-      </table>
-    </div>
-    <div>
-      <table>
-        <thead><tr><th>근접 경쟁 지표</th><th>값</th></tr></thead>
-        <tbody>
-          <tr><td>가장 가까운 {{ ind }}까지 거리(중앙값)</td><td>{{ geo.nn_median|n }}{% if geo.nn_median is not none %}m{% endif %}</td></tr>
-          <tr><td>반경 {{ rules.near_m }}m 안 다른 {{ ind }}(평균)</td><td>{{ geo.near_mean|n(1) }}{% if geo.near_mean is not none %}곳{% endif %}</td></tr>
-          <tr><td>지점명이 적힌 {{ ind }}</td><td>{{ multi.n }}곳 ({{ multi.share|n(0) }}%)</td></tr>
-          <tr><td>광주광역시 {{ ind }} 중 지점명이 적힌 비율</td><td>{{ multi.city_share|n(0) }}%</td></tr>
-        </tbody>
-      </table>
-    </div>
+  <p class="lead">우리 가게 바로 옆에 같은 업종이 얼마나 있는지 봅니다.</p>
+  <div class="facts">
+    <div class="fact"><div class="label">가장 가까운 다른 {{ ind }}</div>
+      <div class="value">{{ geo.nn_median|n }}{% if geo.nn_median is not none %}<em>m</em>{% endif %}</div>
+      <div class="sub">{% if v.walk %}걸어서 약 {{ v.walk }} · 중앙값{% else %}비교할 점포가 부족합니다{% endif %}</div></div>
+    <div class="fact"><div class="label">반경 {{ rules.near_m }}m 안 다른 {{ ind }}</div>
+      <div class="value">{{ geo.near_mean|n(1) }}{% if geo.near_mean is not none %}<em>곳</em>{% endif %}</div>
+      {% if v.near_dots is not none %}<div class="dots" aria-hidden="true"><i class="me" title="우리 가게"></i>{% for i in range(v.near_dots) %}<i></i>{% endfor %}</div>{% endif %}</div>
+    <div class="fact"><div class="label">지점명이 적힌 {{ ind }}(가맹 추정)</div>
+      <div class="value">{{ multi.share|n(0) }}<em>%</em></div>
+      <div class="sub">{{ multi.n }}곳 · 광주광역시 {{ multi.city_share|n(0) }}%</div>
+      <div class="mini" aria-hidden="true"><i style="width:{{ [multi.share, 100]|min|round(1) }}%"></i><b style="left:{{ [multi.city_share, 100]|min|round(1) }}%"></b></div></div>
   </div>
+  {% if plain.density %}<p class="say">{{ plain.density }}</p>{% endif %}
   <p class="note">지점명은 상가정보에 "○○점"처럼 지점 이름이 적힌 점포를 센 것입니다. 가맹점·다점포일 가능성이 높지만 가맹 여부를 확인한 값은 아닙니다.{% if multi.names %} 해당 점포: {% for x in multi.names %}{{ x.name }}{% if x.n > 1 %} {{ x.n }}곳{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</p>
 </section>
 
