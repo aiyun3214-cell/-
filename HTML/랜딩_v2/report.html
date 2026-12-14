@@ -46,6 +46,15 @@ ul.notes{margin:10px 0 0;padding-left:18px;font-size:13px;color:var(--mute);line
 .ask input:focus{outline:2px solid rgba(0,210,255,.5);outline-offset:1px;border-color:transparent}
 .ask input:disabled{opacity:.5}
 @media (max-width:760px){.msgs{height:340px}.msg{max-width:92%}}
+.dong-pick{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-top:12px}
+.dong-pick .field{min-width:180px}
+.grade{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--line)}
+.grade.g-낮음{color:#7CF3B0;border-color:rgba(124,243,176,.4)}.grade.g-보통{color:#FFD27A;border-color:rgba(255,210,122,.4)}.grade.g-높음{color:#FF8A8A;border-color:rgba(255,138,138,.4)}
+.md{margin-top:10px;font-size:14px;line-height:1.75}
+.md h3,.md h4{margin:18px 0 6px;font-size:16px}.md h3:first-child{margin-top:0}
+.md ul{margin:6px 0;padding-left:18px}.md p{margin:6px 0}.md table{margin:8px 0;font-size:13px}
+.md blockquote{margin:8px 0;padding:8px 12px;border-left:3px solid var(--cyan);background:rgba(0,210,255,.06);color:var(--mute)}
+.ai{margin-top:14px;padding:16px 18px;border-radius:14px;border:1px solid rgba(0,210,255,.3);background:rgba(0,210,255,.05)}
 @media print{body::before,.top,.demo-bar,.pick,.cta-row,footer,.chat{display:none!important}body{background:#fff;color:#000}.glass{box-shadow:none;border:1px solid #ccc}.glass::before{display:none}.muted,.faint,.src{color:#444}.shiny{-webkit-text-fill-color:#000;color:#000}}
 </style>
 </head>
@@ -93,6 +102,13 @@ ul.notes{margin:10px 0 0;padding-left:18px;font-size:13px;color:var(--mute);line
       <p class="line" id="comp-line"></p>
     </section>
 
+    <!-- n8n '상권분석보고서 자동 생성'이 만든 동별 보고서 (DB 연결 때만 보임) -->
+    <section class="sec card glass" id="dong-sec" hidden>
+      <h2>우리 동 상권분석 <small id="dong-sub"></small></h2>
+      <div class="dong-pick"><div class="field"><label for="dong">행정동</label><select id="dong"></select></div><span id="dong-grade"></span></div>
+      <p class="line" id="dong-sum"></p>
+    </section>
+
     <!-- ② 유료: 상세 (무료는 모자이크) -->
     <div class="divider">상세 · 라이트·기본 플랜</div>
     <div id="detail-wrap">
@@ -115,6 +131,11 @@ ul.notes{margin:10px 0 0;padding-left:18px;font-size:13px;color:var(--mute);line
           <table style="margin-top:8px"><thead><tr><th>구역 중심(위도, 경도)</th><th class="r">점포</th><th class="r">음식점</th><th>많은 업종</th></tr></thead>
             <tbody id="t-hot"></tbody></table>
           <p class="line" style="margin-top:12px" id="hot-food"></p>
+        </section>
+        <section class="sec card glass" id="dong-full-sec" hidden>
+          <h2>동별 보고서 전문 <small id="dong-full-sub"></small></h2>
+          <div class="ai" id="dong-ai" hidden></div>
+          <div class="md" id="dong-full"></div>
         </section>
       </div>
     </div>
@@ -161,12 +182,13 @@ ul.notes{margin:10px 0 0;padding-left:18px;font-size:13px;color:var(--mute);line
 <script src="assets/app.js"></script>
 <script src="assets/supabase-config.js"></script>
 <script src="assets/report-data.js"></script>
+<script src="assets/n8n-data.js"></script>
 <script>
 SSG.ready(function () {
   var m = SSG.member(), paid = SSG.isPaid(), e = SSG.esc;
   var R = window.SSG_REPORT, GU_CODE = R.GU.map(function (g) { return g[0]; }), GU = R.GU.map(function (g) { return g[1]; });
   var D = R.DEMO, G = 0;             // D: 지금 보여 주는 자료(함수 결과 모양), G: 선택한 구의 순서(0=동구)
-  var COMP = {}, LQ = [];            // 챗봇도 같이 쓴다. COMP[업종] = [광주, 동구, 서구, 남구, 북구, 광산구, 광주 점포 수, 상위 10%]
+  var COMP = {}, LQ = [], CODE = {};   // CODE[업종 이름] = 소분류 코드(DB 결과에만 있음, n8n 동별 보고서를 찾을 때 씀)            // 챗봇도 같이 쓴다. COMP[업종] = [광주, 동구, 서구, 남구, 북구, 광산구, 광주 점포 수, 상위 10%]
   var guSel = document.getElementById('gu'), ind = document.getElementById('ind');
   function n(v) { return Number(v).toLocaleString(); }
   function pct(a, b) { return b ? Math.round(a / b * 1000) / 10 : 0; }
@@ -186,9 +208,10 @@ SSG.ready(function () {
   function apply(d) {   // 읽어 온 자료를 화면 전체에 넣는다
     D = d; G = Math.max(0, GU_CODE.indexOf(d.gu_code));
     var live = d.source === 'db', gn = d.gu_name || GU[G];
-    COMP = {}; LQ = [];
+    COMP = {}; LQ = []; CODE = {};
     (d.comp || []).forEach(function (c) {
       if (!c.name) return;
+      if (c.code) CODE[c.name] = c.code;
       if (c.lq != null) LQ.push([c.name, c.lq]);
       if (c.city && c.gus) COMP[c.name] = [med(c.city.median)].concat(GU_CODE.map(function (g) { return med(c.gus[g]); }), [c.city.n_stores, med(c.city.p90)]);
     });
@@ -248,7 +271,40 @@ SSG.ready(function () {
     document.getElementById('t-lq').innerHTML = LQ.map(function (r) {
       return '<tr' + (r[0] === k ? ' class="me"' : '') + '><td>' + e(r[0]) + '</td><td class="r">' + Number(r[1]).toFixed(2) + '</td></tr>';
     }).join('');
+    loadDong();
   }
+
+  /* ── n8n 동별 상권분석보고서 (analysis_reports) ── */
+  var N = window.SSG_N8N, DR = [], dongSel = document.getElementById('dong'), dongReq = 0;
+  function loadDong() {
+    var code = CODE[ind.value], gu = GU_CODE[G], my = ++dongReq;
+    if (!N || !N.configured() || !code || D.source !== 'db') { showDong(null); return; }
+    N.dongReports(gu, code).then(function (r) { if (my === dongReq) showDong(r); });
+  }
+  function showDong(r) {
+    DR = (r && r.reports) || [];
+    document.getElementById('dong-sec').hidden = !DR.length;
+    document.getElementById('dong-full-sec').hidden = !DR.length;
+    if (!DR.length) return;
+    var names = DR.map(function (x) { return x.adong_name; });   // 보던 동 → 가입할 때 등록한 동 → 점포가 가장 많은 동 순으로 고른다
+    var ki = names.indexOf(dongSel.dataset.name || ''); if (ki < 0) ki = names.indexOf(m.dong); if (ki < 0) ki = 0;
+    dongSel.innerHTML = DR.map(function (x, i) { return '<option value="' + i + '">' + e(x.adong_name) + ' (' + n(x.n_stores) + '곳)</option>'; }).join('');
+    dongSel.value = String(ki);
+    document.getElementById('dong-sub').textContent = GU[G] + ' · ' + ind.value + ' · 기준 ' + (r.base_month || '-') + ' · n8n 자동 생성';
+    renderDong();
+  }
+  function renderDong() {
+    var x = DR[+dongSel.value]; if (!x) return;
+    dongSel.dataset.name = x.adong_name;
+    document.getElementById('dong-grade').innerHTML = x.grade ? '<span class="grade g-' + e(x.grade) + '">경쟁 ' + e(x.grade) + (x.percentile != null ? ' · 백분위 ' + Math.round(x.percentile) : '') + '</span>' : '';
+    document.getElementById('dong-sum').innerHTML = N.md(x.summary).replace(/^<p>|<\/p>$/g, '');
+    document.getElementById('dong-full-sub').textContent = x.adong_name + ' · ' + x.sub_name;
+    var ai = document.getElementById('dong-ai');
+    ai.hidden = !x.ai_commentary;
+    ai.innerHTML = x.ai_commentary ? '<b>AI 해설</b> <span class="faint" style="font-size:12px">(' + e(x.llm_model || 'AI') + ', 보고서 통계만 보고 쓴 참고용 글)</span>' + N.md(x.ai_commentary) : '';
+    document.getElementById('dong-full').innerHTML = N.md(String(x.report_md || '').split(/\n## 7\. AI 해설/)[0]);
+  }
+  dongSel.addEventListener('change', renderDong);
   ind.addEventListener('change', render);
   guSel.addEventListener('change', function () { R.load(guSel.value).then(apply); });
   var SRC = '';
