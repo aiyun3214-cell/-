@@ -37,7 +37,9 @@
 .trend .md h3,.trend .md h4{margin:14px 0 4px;font-size:15px}.trend .md ul{margin:6px 0;padding-left:18px}.trend .md p{margin:6px 0}
 .vids{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .vids li{border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:12px}
-.vids .th{display:block;aspect-ratio:9/12;background:rgba(255,255,255,.05) center/cover no-repeat}
+.vids .th{display:flex;align-items:center;justify-content:center;aspect-ratio:9/12;background:rgba(255,255,255,.05);overflow:hidden;color:var(--faint);font-size:12px;text-decoration:none}
+.vids .th img{width:100%;height:100%;object-fit:cover;display:block}
+.vids .th.noimg{aspect-ratio:auto;height:44px}
 .vids .tx{padding:8px 10px;line-height:1.45}
 .vids .tx a{color:#fff;text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media (max-width:760px){.rank{grid-template-columns:1fr}}
@@ -90,7 +92,9 @@ SSG.ready(function () {
       }).join('') +
       (d.videos.length ? '<ul class="vids">' + d.videos.map(function (v) {
         var safe = /^https:\/\//.test(v.url || '') ? v.url : '#', th = /^https:\/\//.test(v.thumbnail_url || '') ? v.thumbnail_url : '';
-        return '<li><a class="th" href="' + e(safe) + '" target="_blank" rel="noopener" aria-label="원본 영상"' + (th ? ' style="background-image:url(\'' + th.replace(/['"()\\\s]/g, '') + '\')"' : '') + '></a>' +
+        // 인스타그램 썸네일 주소는 며칠 지나면 만료돼 안 열립니다. 못 열면 작은 칸으로 줄이고 플랫폼 이름만 보입니다.
+        return '<li><a class="th' + (th ? '' : ' noimg') + '" href="' + e(safe) + '" target="_blank" rel="noopener" aria-label="원본 영상">' +
+          (th ? '<img src="' + e(th) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'noimg\');this.replaceWith(\'원본 보기 ↗\')">' : '원본 보기 ↗') + '</a>' +
           '<div class="tx"><a href="' + e(safe) + '" target="_blank" rel="noopener">' + e(v.title || '(제목 없음)') + '</a>' +
           '<div class="faint">' + e(PN[v.platform] || v.platform) + (v.view_count != null ? ' · 조회 ' + num(v.view_count) : '') + (v.like_count != null ? ' · 좋아요 ' + num(v.like_count) : '') + '</div></div></li>';
       }).join('') + '</ul>' : '') +
