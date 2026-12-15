@@ -1,6 +1,6 @@
 ﻿# 소성공인 시연 시작 (GitHub에서 받은 폴더에서 시연_시작.bat을 더블클릭하면 이 파일이 실행된다)
 # 처음 한 번만 패키지 설치와 DB 만들기를 하고(수 분), 그 뒤에는 바로 켜진다.
-#   메인 http://127.0.0.1:8765  (랜딩 v2 화면 + 릴스 제작기를 서버 한 개가 함께 낸다)
+#   메인 http://127.0.0.1:8000  (랜딩 v2 화면 + 릴스 제작기를 서버 한 개가 함께 낸다)
 #     가입 -> 상권 보고서 -> 게시글 -> 릴스 제작기(트렌드 랭킹 -> 촬영 가이드 -> 촬영 -> 만든 영상)
 # 끄려면 새로 열린 검은 창을 닫는다.
 $ErrorActionPreference = 'Stop'
@@ -52,22 +52,22 @@ if (-not (Test-Path (Join-Path $web 'data\sosung.db'))) {
 function Port-Open($port) { return [bool](Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue) }
 Step '[3/3] 서버를 켭니다.'
 $env:SSG_UNLOCK_ALL = '1'   # 시연에서는 상세 보고서를 바로 보여 준다
-if (Port-Open 8765) { Write-Host '8765번은 이미 켜져 있어 건너뜁니다.' }
-else { Start-Process -FilePath $vpy -ArgumentList '-m', 'uvicorn', 'app.main:app', '--port', '8765' -WorkingDirectory $web | Out-Null }
+if (Port-Open 8000) { Write-Host '8000번은 이미 켜져 있어 건너뜁니다.' }
+else { Start-Process -FilePath $vpy -ArgumentList '-m', 'uvicorn', 'app.main:app', '--port', '8000' -WorkingDirectory $web | Out-Null }
 
 # 5) 준비될 때까지 기다린 뒤 브라우저 열기
 $ok = $false
 for ($i = 0; $i -lt 40; $i++) {
     try {
-        $a = (Invoke-WebRequest 'http://127.0.0.1:8765/ranking' -UseBasicParsing -TimeoutSec 3).StatusCode
-        $b = (Invoke-WebRequest 'http://127.0.0.1:8765/index.html' -UseBasicParsing -TimeoutSec 3).StatusCode
+        $a = (Invoke-WebRequest 'http://127.0.0.1:8000/ranking' -UseBasicParsing -TimeoutSec 3).StatusCode
+        $b = (Invoke-WebRequest 'http://127.0.0.1:8000/index.html' -UseBasicParsing -TimeoutSec 3).StatusCode
         if ($a -eq 200 -and $b -eq 200) { $ok = $true; break }
     } catch { }
     Start-Sleep -Seconds 1
 }
 if (-not $ok) { Fail '서버가 켜지지 않았습니다. 새로 열린 검은 창의 메시지를 확인하세요.' }
-Write-Host "`n켜졌습니다.  http://127.0.0.1:8765/" -ForegroundColor Green
+Write-Host "`n켜졌습니다.  http://127.0.0.1:8000/" -ForegroundColor Green
 if (-not $env:SSG_NO_BROWSER) {
-    Start-Process 'http://127.0.0.1:8765/'
+    Start-Process 'http://127.0.0.1:8000/'
 }
 exit 0
