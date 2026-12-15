@@ -35,6 +35,13 @@
   #top .me .who,#top .me > .tag{display:none}
 }
 @media (max-width:980px){
+  #top .wrap{gap:8px}
+  #top nav{font-size:13px;gap:0}
+  #top nav a{padding:7px 7px;gap:4px}
+  #top nav a .tag{display:none}
+  #top .me .who{display:none}
+}
+@media (max-width:800px){
   #top nav,#top .me .who{display:none}
   #top .burger{display:flex}
   #top .mnav.open{display:flex;flex-direction:column;padding:8px 16px 14px;border-top:1px solid var(--line)}

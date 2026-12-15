@@ -8,6 +8,7 @@
 from .config import BASE_DIR
 
 DESIGN_PAGE = BASE_DIR / "templates" / "sosunggongin_landing.html"
+PICKER_PAGE = BASE_DIR / "templates" / "ranking_picker.html"   # 형식 고르기(썸네일 카드 → 누르면 촬영 가이드 요약)
 
 M_NAV = "<!-- 1 NAV -->"
 M_HERO = "<!-- 2 HERO -->"
@@ -34,6 +35,17 @@ SITE_HEADER = '<header id="top"></header>\n'
 SITE_SCRIPT = '<script src="/assets/app.js"></script>\n<script>SSG.ready();</script>\n'
 
 
+def _picker(block: str) -> str:
+    """시안의 랭킹 묶음(3단 화면 모형)을 썸네일 카드 형식 고르기로 바꾼다. 파일이 없거나 자리를 못 찾으면 시안 그대로 둔다."""
+    if not PICKER_PAGE.exists():
+        return block
+    start = block.find('<section id="ranking"')
+    end = block.find("</section>", start) + len("</section>") if start >= 0 else -1
+    if start < 0 or end < start:
+        return block
+    return block[:start] + PICKER_PAGE.read_text(encoding="utf-8") + block[end:]
+
+
 def _design() -> str:
     return DESIGN_PAGE.read_text(encoding="utf-8") if DESIGN_PAGE.exists() else ""
 
@@ -52,7 +64,7 @@ def trends_html() -> str | None:
     # 시안의 자체 메뉴(NAV~HERO)는 떼고, 메인 화면과 같은 메뉴를 맨 위(시안 바탕 상자 밖)에 둔다.
     # 바탕 상자가 overflow:hidden이라 안에 두면 스크롤할 때 메뉴가 따라오지 않는다.
     page = (page[:head_end] + SITE_HEAD + page[head_end:nav].replace("<body>", '<body data-page="reels">\n' + SITE_HEADER, 1)
-            + TRENDS_HEAD + page[ranking:story] + TRENDS_FOOT + page[end:body_end] + SITE_SCRIPT + page[body_end:])
+            + TRENDS_HEAD + _picker(page[ranking:story]) + TRENDS_FOOT + page[end:body_end] + SITE_SCRIPT + page[body_end:])
     # 떼어 낸 구역을 가리키던 메뉴는 랜딩의 같은 자리로 보낸다
     for name in ("top", "report", "contact"):
         page = page.replace(f'href="#{name}"', f'href="/#{name}"' if name != "top" else 'href="/"')
