@@ -2,7 +2,8 @@
 # 처음 한 번만 패키지 설치와 DB 만들기를 하고(수 분), 그 뒤에는 바로 켜진다.
 #   메인 http://127.0.0.1:8000  (랜딩 v2 화면 + 릴스 제작기를 서버 한 개가 함께 낸다)
 #     가입 -> 상권 보고서 -> 게시글 -> 릴스 제작기(트렌드 랭킹 -> 촬영 가이드 -> 촬영 -> 만든 영상)
-# 끄려면 새로 열린 검은 창을 닫는다.
+#   폰 촬영 서버 8001번(Cloudflare 임시 주소)도 함께 켠다. cloudflared가 없으면 winget으로 설치한다.
+# 끄려면 새로 열린 검은 창을 모두 닫는다.
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 $env:PYTHONIOENCODING = 'utf-8'
@@ -55,6 +56,35 @@ $env:SSG_UNLOCK_ALL = '1'   # 시연에서는 상세 보고서를 바로 보여 
 if (Port-Open 8000) { Write-Host '8000번은 이미 켜져 있어 건너뜁니다.' }
 else { Start-Process -FilePath $vpy -ArgumentList '-m', 'uvicorn', 'app.main:app', '--port', '8000' -WorkingDirectory $web | Out-Null }
 
+# 4-2) 폰 촬영 서버(8001번 + Cloudflare 임시 주소). 가이드 화면의 QR이 이 주소를 따라간다.
+#      cloudflared가 없으면 winget으로 설치한다. 설치나 실행이 안 돼도 시연은 계속하고(폰 촬영만 빠진다) 안내만 한다.
+function Find-Cloudflared {
+    $c = Get-Command cloudflared -ErrorAction SilentlyContinue
+    if ($c) { return $c.Source }
+    foreach ($p in @("${env:ProgramFiles(x86)}\cloudflared\cloudflared.exe", "$env:ProgramFiles\cloudflared\cloudflared.exe")) {
+        if (Test-Path $p) { return $p }
+    }
+    return $null
+}
+$phoneOn = $false
+if (Port-Open 8001) { Write-Host '8001번(폰 서버)은 이미 켜져 있어 건너뜁니다.'; $phoneOn = $true }
+else {
+    if (-not (Find-Cloudflared)) {
+        if (Get-Command winget -ErrorAction SilentlyContinue) {
+            Step 'cloudflared가 없어 설치합니다(폰 촬영용 바깥 주소). 승인 창이 뜨면 허용해 주세요.'
+            try { & winget install --id Cloudflare.cloudflared -e --source winget --accept-package-agreements --accept-source-agreements } catch { }
+            # 방금 설치한 프로그램을 이 창에서도 찾을 수 있게 PATH를 다시 읽는다
+            $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
+        }
+    }
+    if (Find-Cloudflared) {
+        Start-Process -FilePath $vpy -ArgumentList 'scripts\phone_server.py' -WorkingDirectory $web | Out-Null
+        $phoneOn = $true
+    } else {
+        Write-Host '[안내] cloudflared를 설치하지 못해 폰 촬영 서버는 켜지 않았습니다. 터미널에서 winget install --id Cloudflare.cloudflared 후 다시 실행하세요.' -ForegroundColor Yellow
+    }
+}
+
 # 5) 준비될 때까지 기다린 뒤 브라우저 열기
 $ok = $false
 for ($i = 0; $i -lt 40; $i++) {
@@ -67,6 +97,7 @@ for ($i = 0; $i -lt 40; $i++) {
 }
 if (-not $ok) { Fail '서버가 켜지지 않았습니다. 새로 열린 검은 창의 메시지를 확인하세요.' }
 Write-Host "`n켜졌습니다.  http://127.0.0.1:8000/" -ForegroundColor Green
+if ($phoneOn) { Write-Host '폰 촬영: 새로 열린 창에 폰 주소와 접속 암호가 나옵니다. 가이드 화면(/guide/번호)의 QR로도 열립니다.' -ForegroundColor Green }
 if (-not $env:SSG_NO_BROWSER) {
     Start-Process 'http://127.0.0.1:8000/'
 }
