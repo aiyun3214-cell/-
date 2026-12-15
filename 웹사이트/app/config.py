@@ -4,6 +4,7 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent          # 웹사이트\
 PROJECT_DIR = BASE_DIR.parent                               # 소성공인\
+V2_DIR = PROJECT_DIR / "HTML" / "랜딩_v2"                    # 메인 화면(랜딩·상권 보고서·게시글 만들기). 파일은 여기 한 벌만 둔다
 
 # --- 환경변수 (모두 선택. 없으면 기본값) ---
 # SSG_DATABASE_URL : DB 접속 문자열 (기본 SQLite, 웹사이트\data\sosung.db)
@@ -16,6 +17,11 @@ DEFAULT_STORE_CSV = (
     / "소상공인시장진흥공단_상가(상권)정보_전남광주_202609.csv"
 )
 STORE_CSV = Path(os.environ.get("SSG_STORE_CSV") or DEFAULT_STORE_CSV)
+# 원본 CSV(105MB, 저장소에 없음)가 없으면 저장소에 들어 있는 광주 5개 구 시드를 쓴다.
+# 같은 점포 76,445곳이고, 지점명이 없는 점포의 상호만 ***로 가렸다.
+SEED_STORE_CSV = BASE_DIR / "data" / "seed" / "stores_gwangju.csv.gz"
+if not STORE_CSV.exists() and SEED_STORE_CSV.exists():
+    STORE_CSV = SEED_STORE_CSV
 
 DATA_BASE_MONTH = "2026-09"   # 상가(상권)정보 기준 시점
 POPULATION_CSV = Path(os.environ.get("SSG_POPULATION_CSV") or BASE_DIR / "data" / "dong_population.csv")

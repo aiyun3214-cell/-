@@ -184,7 +184,7 @@ SSG.ready(function () {
 
   function dlabel(iso, plus) { var p = iso.split('-').map(Number), d = new Date(p[0], p[1] - 1, p[2] + (plus || 0)); return (d.getMonth() + 1) + '/' + d.getDate(); }
   function range(iso) { return dlabel(iso) + '~' + dlabel(iso, 6); }
-  function postUrl(a) { return a.kind === '릴스' ? 'reels.html' : 'posts.html?from=weekly&ch=' + encodeURIComponent(a.ch) + '&note=' + encodeURIComponent(a.note || ''); }
+  function postUrl(a) { return a.kind === '릴스' ? '/ranking' : 'posts.html?from=weekly&ch=' + encodeURIComponent(a.ch) + '&note=' + encodeURIComponent(a.note || ''); }
 
   /* ---------- 시안 목록 + 손해·이익 ---------- */
   var GROUPS = [

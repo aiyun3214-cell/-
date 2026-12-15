@@ -55,8 +55,10 @@ details summary{cursor:pointer;font-weight:600}
 @media (max-width:700px){.grid3,.grid2{grid-template-columns:1fr}.shot{grid-template-columns:1fr}.phone{max-width:230px;margin:0 auto}}
 @media print{body{background:#fff;color:#000}.card{background:#fff;border-color:#bbb;break-inside:avoid}.dim,th,h4,.badge{color:#444}h2,a{color:#000}nav,.btn,.qr,.stores{display:none}.phone{background:#fff;border-color:#333}.phone i{color:#000}.warn{border-color:#000}}
 </style>
+<link rel="stylesheet" href="/assets/site-header.css">
 </head>
-<body>
+<body data-page="reels">
+<header id="top"></header>
 <main>
 <nav><b>소성공인</b><span>›</span><a href="/ranking#ranking">트렌드 랭킹</a><span>›</span><span id="crumb">촬영 가이드</span></nav>
 <div id="root"><p class="dim">가이드를 불러오는 중입니다.</p></div>
@@ -216,5 +218,7 @@ details summary{cursor:pointer;font-weight:600}
     .catch(function () { fail('이 영상의 촬영 가이드를 불러오지 못했습니다.'); });
 })();
 </script>
+<script src="/assets/app.js"></script>
+<script>SSG.ready();</script>
 </body>
 </html>

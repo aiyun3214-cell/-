@@ -4,6 +4,7 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
+from .config import V2_DIR
 from .db import init_db
 from .routers import api, auth, campaign, cards, content, home, pages, pay, report, stock, trends
 
@@ -28,3 +29,6 @@ app.include_router(stock.router)
 app.include_router(api.router, prefix="/api")
 app.include_router(trends.router, prefix="/api")
 app.include_router(trends.page_router)
+# 랜딩 v2의 화면(report.html, posts.html …)과 assets/ 를 /report.html, /assets/… 로 낸다. 다른 길이 없을 때만 걸리도록 맨 뒤에 둔다.
+if V2_DIR.is_dir():
+    app.mount("/", StaticFiles(directory=V2_DIR, html=True), name="v2")

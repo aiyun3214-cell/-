@@ -5,7 +5,7 @@ import secrets
 from pathlib import Path
 
 from fastapi import APIRouter, Depends, Form, Request
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
 
@@ -13,7 +13,7 @@ from .. import queries as Q
 from .. import report as R
 from .. import supa
 from ..access import LEAD_COOKIE, LEAD_COOKIE_DAYS, detail_unlocked
-from ..config import COMP_SUB_CODES, GWANGJU_GU
+from ..config import COMP_SUB_CODES, GWANGJU_GU, V2_DIR
 from ..db import get_db
 from ..members import member_of
 from ..models import Lead
@@ -115,6 +115,10 @@ def _landing(request: Request, db: Session, dongs: dict | None = None, form: dic
 
 @router.get("/")
 def landing(request: Request, need: str = "", db: Session = Depends(get_db)):
+    # 메인은 랜딩 v2(HTML/랜딩_v2/index.html). 그 폴더가 없는 사본에서만 예전 랜딩을 낸다.
+    if (V2_DIR / "index.html").is_file():
+        return FileResponse(V2_DIR / "index.html", media_type="text/html; charset=utf-8",
+                            headers={"Cache-Control": "no-store"})
     return _landing(request, db, need=need)
 
 

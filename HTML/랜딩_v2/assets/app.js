@@ -116,29 +116,29 @@
     var m = S.member();
     var lock = m && !S.isPaid() ? ' <span class="tag lock">유료</span>' : (m ? '' : ' <span class="tag paid">유료</span>');   // 게시글·릴스는 라이트부터
     var links = [
-      m ? ['app', 'app.html', '내 가게'] : null,
-      ['report', 'report.html', '상권 보고서'],
-      ['posts', 'posts.html', '게시글 만들기' + lock],
-      ['reels', 'reels.html', '릴스 제작기' + lock],
-      ['weekly', 'weekly.html', '이번 주 서비스' + lock],
-      ['plans', 'plans.html', '요금제']
+      m ? ['app', '/app.html', '내 가게'] : null,
+      ['report', '/report.html', '상권 보고서'],
+      ['posts', '/posts.html', '게시글 만들기' + lock],
+      ['reels', '/ranking', '릴스 제작기' + lock],       // 릴스 제작기는 서버 화면(트렌드 랭킹 → 촬영 가이드 → 촬영 → 만든 영상)
+      ['weekly', '/weekly.html', '이번 주 서비스' + lock],
+      ['plans', '/plans.html', '요금제']
     ].filter(Boolean).map(function (l) {
       return '<a href="' + l[1] + '"' + (page === l[0] ? ' aria-current="page"' : '') + '>' + l[2] + '</a>';
     }).join('');
     var right = m
-      ? (S.isPaid() ? '<a class="tok-pill" href="posts.html" title="이번 주 남은 게시글 토큰"><i></i>토큰 ' + S.left() + ' / ' + S.quota() + '</a>' : '') +
+      ? (S.isPaid() ? '<a class="tok-pill" href="/posts.html" title="이번 주 남은 게시글 토큰"><i></i>토큰 ' + S.left() + ' / ' + S.quota() + '</a>' : '') +
         S.planTag() +
         '<span class="who faint">' + S.esc(m.name) + ' 님</span>' +
         '<button type="button" class="btn ghost sm" data-logout>로그아웃</button>'
-      : '<a class="btn sm" href="login.html">로그인</a>';
+      : '<a class="btn sm" href="/login.html">로그인</a>';
     el.className = 'top';
-    el.innerHTML = '<div class="wrap"><a class="brand" href="index.html">' + SYM + '소성공인</a><nav aria-label="서비스 메뉴">' + links +
+    el.innerHTML = '<div class="wrap"><a class="brand" href="/">' + SYM + '소성공인</a><nav aria-label="서비스 메뉴">' + links +
       '</nav><div class="me">' + right + '<button type="button" class="burger" aria-label="메뉴 열기" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div>' +
-      '<div class="mnav">' + links + (m ? '<a href="#" data-logout>로그아웃</a>' : '<a href="login.html">로그인</a>') + '</div>';
+      '<div class="mnav">' + links + (m ? '<a href="#" data-logout>로그아웃</a>' : '<a href="/login.html">로그인</a>') + '</div>';
     var b = el.querySelector('.burger'), mn = el.querySelector('.mnav');
     b.addEventListener('click', function () { var o = mn.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
     el.querySelectorAll('[data-logout]').forEach(function (lo) {
-      lo.addEventListener('click', function (ev) { ev.preventDefault(); S.logout(); location.href = 'index.html'; });
+      lo.addEventListener('click', function (ev) { ev.preventDefault(); S.logout(); location.href = '/'; });
     });
   }
 
@@ -153,7 +153,7 @@
     }).join('') + '<button type="button" data-reset>처음부터</button>';
     d.addEventListener('click', function (e) {
       var t = e.target.closest('button'); if (!t) return;
-      if (t.hasAttribute('data-reset')) { S.reset(); location.href = 'index.html'; return; }
+      if (t.hasAttribute('data-reset')) { S.reset(); location.href = '/'; return; }
       S.setPlan(t.getAttribute('data-p')); location.reload();
     });
     document.body.appendChild(d);
@@ -166,7 +166,7 @@
     var name = document.body.getAttribute('data-title') || '이 기능';
     main.innerHTML = '<div class="wrap narrow"><div class="gate glass"><svg class="sym" viewBox="11 11.5 42 42" aria-hidden="true"><circle cx="32" cy="20.5" r="6.2" fill="#00d2ff"/><path d="M18 47.5 32 33.5l14 14" fill="none" stroke="#fff" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
       '<div class="eyebrow" style="margin-top:16px">' + S.esc(name) + '</div><h2 style="margin-top:6px">가입하면 바로 쓸 수 있어요</h2><p>가입은 무료예요. 내 가게를 한 번 등록하면 모든 기능이 우리 가게 기준으로 열려요.</p>' +
-      '<div class="row"><a class="btn" href="signup.html">무료로 가입</a><a class="btn ghost" href="login.html">로그인</a></div></div></div>';
+      '<div class="row"><a class="btn" href="/signup.html">무료로 가입</a><a class="btn ghost" href="/login.html">로그인</a></div></div></div>';
     return false;
   }
 

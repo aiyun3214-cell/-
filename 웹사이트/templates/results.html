@@ -25,8 +25,10 @@ ul{margin:6px 0 10px;padding-left:18px;font-size:13px}
 .btn{display:inline-block;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:8px 16px;font:600 13px inherit;cursor:pointer;text-decoration:none;margin:0 6px 6px 0}
 .btn:disabled{opacity:.4;cursor:default}
 </style>
+<link rel="stylesheet" href="/assets/site-header.css">
 </head>
-<body>
+<body data-page="reels">
+<header id="top"></header>
 <main>
 <nav><b>소성공인</b><span>›</span><a href="/ranking#ranking">트렌드 랭킹</a><span>›</span><span>만든 영상</span></nav>
 <h1>만든 영상</h1>
@@ -110,5 +112,7 @@ ul{margin:6px 0 10px;padding-left:18px;font-size:13px}
   load();
 })();
 </script>
+<script src="/assets/app.js"></script>
+<script>SSG.ready();</script>
 </body>
 </html>

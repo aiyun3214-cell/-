@@ -9,6 +9,7 @@ from .config import BASE_DIR
 
 DESIGN_PAGE = BASE_DIR / "templates" / "sosunggongin_landing.html"
 
+M_NAV = "<!-- 1 NAV -->"
 M_HERO = "<!-- 2 HERO -->"
 M_RANKING = "<!-- 3 PRODUCT MOCKUP"
 M_STORY = "<!-- 6 사장님 고민 -->"
@@ -27,6 +28,12 @@ TRENDS_FOOT = """<footer style="position:relative;max-width:1152px;margin:0 auto
 """
 
 
+# 위쪽 메뉴는 메인 화면(랜딩 v2)과 같은 것을 쓴다. 메뉴는 assets/app.js가 <header id="top">에 그린다.
+SITE_HEAD = '<link rel="stylesheet" href="/assets/site-header.css">\n'
+SITE_HEADER = '<header id="top"></header>\n'
+SITE_SCRIPT = '<script src="/assets/app.js"></script>\n<script>SSG.ready();</script>\n'
+
+
 def _design() -> str:
     return DESIGN_PAGE.read_text(encoding="utf-8") if DESIGN_PAGE.exists() else ""
 
@@ -35,13 +42,17 @@ def trends_html() -> str | None:
     """트렌드 랭킹: 첫 화면·서비스 카드와 뒤쪽 소개 구역(사장님 고민 ~ 마지막 안내)을 떼어 낸다."""
     page = _design()
     try:
-        hero, ranking, story, hooks = (page.index(m) for m in (M_HERO, M_RANKING, M_STORY, M_HOOKS))
+        nav, hero, ranking, story, hooks = (page.index(m) for m in (M_NAV, M_HERO, M_RANKING, M_STORY, M_HOOKS))
         end = page.rindex("</section>", story, hooks) + len("</section>\n")
+        body, head_end, body_end = page.index("<body>") + len("<body>"), page.index("</head>"), page.rindex("</body>")
     except ValueError:
         return None
-    if not hero < ranking < story < end <= hooks:
+    if not nav < hero < ranking < story < end <= hooks < body_end or not head_end < body:
         return None
-    page = page[:hero] + TRENDS_HEAD + page[ranking:story] + TRENDS_FOOT + page[end:]
+    # 시안의 자체 메뉴(NAV~HERO)는 떼고, 메인 화면과 같은 메뉴를 맨 위(시안 바탕 상자 밖)에 둔다.
+    # 바탕 상자가 overflow:hidden이라 안에 두면 스크롤할 때 메뉴가 따라오지 않는다.
+    page = (page[:head_end] + SITE_HEAD + page[head_end:nav].replace("<body>", '<body data-page="reels">\n' + SITE_HEADER, 1)
+            + TRENDS_HEAD + page[ranking:story] + TRENDS_FOOT + page[end:body_end] + SITE_SCRIPT + page[body_end:])
     # 떼어 낸 구역을 가리키던 메뉴는 랜딩의 같은 자리로 보낸다
     for name in ("top", "report", "contact"):
         page = page.replace(f'href="#{name}"', f'href="/#{name}"' if name != "top" else 'href="/"')
